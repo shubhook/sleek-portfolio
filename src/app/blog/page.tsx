@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { BlogIndex, BlogList } from "@/components/blog-index";
-import { QuoteCard, SiteFooter } from "@/components/quote-card";
+import { QuoteCard } from "@/components/quote-card";
 import { getPosts, getTags } from "@/lib/posts";
-import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -23,10 +22,6 @@ export default function BlogPage() {
         <BlogIndex posts={posts} tags={tags} />
       </Suspense>
       <QuoteCard />
-      <SiteFooter
-        left={`${posts.length} ${posts.length === 1 ? "post" : "posts"}`}
-        right={SITE.email}
-      />
     </>
   );
 }

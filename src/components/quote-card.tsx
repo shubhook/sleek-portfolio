@@ -1,5 +1,3 @@
-import type { ReactNode } from "react";
-
 export function QuoteCard() {
   return (
     <div className="qcard">
@@ -25,14 +23,5 @@ export function QuoteCard() {
       </p>
       <div className="attr">a note to myself</div>
     </div>
-  );
-}
-
-export function SiteFooter({ left, right }: { left: ReactNode; right: ReactNode }) {
-  return (
-    <footer className="foot">
-      <span>{left}</span>
-      <span>{right}</span>
-    </footer>
   );
 }

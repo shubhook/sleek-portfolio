@@ -12,7 +12,8 @@ import { Anvil } from "@/components/anvil";
 import { Heatmap } from "@/components/heatmap";
 import { OpenSource } from "@/components/open-source";
 import { PostRow } from "@/components/post-row";
-import { QuoteCard, SiteFooter } from "@/components/quote-card";
+import { QuoteCard } from "@/components/quote-card";
+import { StatusPill } from "@/components/status-pill";
 import { WORK } from "@/lib/content";
 import { getPosts } from "@/lib/posts";
 import { SITE } from "@/lib/site";
@@ -33,13 +34,11 @@ export default function HomePage() {
         I build things until I understand them. {"I still don't share food."}
       </p>
       <ul className="facts">
-        <li>
-          <strong>Helm</strong> is a Rust code editor for macOS. Agents write the code
-          and I review every PR.
-        </li>
-        <li>
-          <strong>Milo</strong> runs AI teammates on your own machine, each with its own
-          memory and a computer it can use.
+        <li className="fact-status">
+          <StatusPill status="building" />
+          <span>
+            <strong>Helm</strong> is a Rust code editor for macOS.
+          </span>
         </li>
       </ul>
       <div className="cta">
@@ -105,14 +104,6 @@ export default function HomePage() {
         <Heatmap />
       </section>
       <QuoteCard />
-      <SiteFooter
-        left="© 2026 Shubham Khakha"
-        right={
-          <a href={SITE.github} target="_blank" rel="noreferrer">
-            GitHub
-          </a>
-        }
-      />
     </main>
   );
 }

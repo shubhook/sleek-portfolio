@@ -27,12 +27,7 @@
   --chip: #efefef;
   --accent: #6b75f0;
   --accent-ink: #ffffff;
-  --ok: #1f7a4d;
-  --ok-bg: #e5f3ea;
   --warn: #9a5b14;
-  --warn-bg: #f6e9d8;
-  --dead: #a33d38;
-  --dead-bg: #f6e4e2;
   --soft: #ebebeb;
   --heat-0: #ececec;
   --heat-1: color-mix(in oklab, var(--ink) 28%, var(--heat-0));
@@ -56,12 +51,7 @@
   --chip: #1c1c1c;
   --accent: #8b93f2;
   --accent-ink: #0c0c0c;
-  --ok: #6fcb9a;
-  --ok-bg: #163024;
   --warn: #e0a56b;
-  --warn-bg: #2e2314;
-  --dead: #e08b84;
-  --dead-bg: #301616;
   --soft: #1c1c1c;
   --heat-0: #242424;
   --heat-1: color-mix(in oklab, var(--ink) 28%, var(--heat-0));
@@ -106,7 +96,7 @@ button:focus-visible {
 .wrap {
   width: min(640px, 100%);
   margin: 0 auto;
-  padding: 12px 20px 72px;
+  padding: 12px 20px 0;
 }
 
 .site-header {
@@ -277,16 +267,26 @@ button:focus-visible {
   box-shadow: none;
 }
 
+/* Tinted chip: a faint yellow fill, a yellow border, a yellow icon and plain text. */
 .btn.coffee {
-  background: #ffdd00;
-  color: #0d0c22;
-  border-color: #ffdd00;
+  --coffee: #d4b000;
+  background: color-mix(in oklab, var(--coffee) 14%, transparent);
+  color: var(--ink);
+  border-color: var(--coffee);
   box-shadow: none;
+  transition: background-color 150ms ease;
+}
+
+.dark .btn.coffee {
+  --coffee: #e6c700;
+}
+
+.btn.coffee svg {
+  color: var(--coffee);
 }
 
 .btn.coffee:hover {
-  background: #ffe433;
-  border-color: #ffe433;
+  background: color-mix(in oklab, var(--coffee) 24%, transparent);
 }
 
 .pills {
@@ -356,7 +356,6 @@ h1 {
 
 .facts {
   margin-top: 14px;
-  padding-left: 18px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -370,6 +369,19 @@ h1 {
 
 .facts strong {
   font-weight: 600;
+}
+
+.facts .fact-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+/* Tighter than the card pill, so the Helm line fits on one line on 375px phones.
+   The negative margin lines the 24px pill up with the first 22px line when the sentence wraps. */
+.facts .fact-status .status {
+  margin-top: -1px;
+  padding: 4px 8px;
 }
 
 .cta {
@@ -467,37 +479,44 @@ h1 {
   white-space: nowrap;
 }
 
-.chip {
-  height: 20px;
-  padding: 0 8px;
-  border-radius: 999px;
-  background: var(--chip);
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 20px;
-  font-weight: 500;
+/* Project status pill: a tinted chip with a dot. */
+.status {
+  --dot: #22c55e;
   display: inline-flex;
   align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgb(34 197 94 / 0.1);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
 }
 
-.chip.ok {
-  background: var(--ok-bg);
-  color: var(--ok);
+.status-building {
+  --dot: var(--warn);
+  background: color-mix(in oklab, var(--warn) 12%, transparent);
 }
 
-.chip.warn {
-  background: var(--warn-bg);
-  color: var(--warn);
+.status-archived {
+  --dot: #a1a1aa;
+  background: rgb(113 113 122 / 0.1);
+  color: #52525b;
 }
 
-.chip.dead {
-  background: var(--dead-bg);
-  color: var(--dead);
+.dark .status-archived {
+  color: #a1a1aa;
 }
 
-.chip.accent {
-  background: var(--chip);
-  color: var(--accent);
+.status-dot {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--dot);
 }
 
 .more {
@@ -759,6 +778,10 @@ h1 {
   vertical-align: top;
 }
 
+.article td.nowrap {
+  white-space: nowrap;
+}
+
 .article th {
   font-weight: 600;
   color: var(--muted);
@@ -795,25 +818,65 @@ h1 {
   color: var(--ink);
 }
 
-.foot {
-  margin-top: 48px;
-  padding-top: 16px;
+.site-footer {
+  margin-top: 32px;
+  padding-bottom: 32px;
   border-top: 1px solid var(--line);
+}
+
+.footer-base {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--faint);
+  gap: 16px;
+  padding-top: 24px;
 }
 
-.foot a {
-  color: inherit;
-  text-decoration: none;
-  transition: color 160ms ease;
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.foot a:hover {
+.footer-social a {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--ink) 3%, transparent);
+  color: var(--muted);
+  transition:
+    color 150ms ease,
+    border-color 150ms ease;
+}
+
+.footer-social a:hover {
   color: var(--ink);
+  border-color: color-mix(in oklab, var(--line), var(--ink) 20%);
+}
+
+.footer-copy {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--muted);
+}
+
+/* Keeps the copyright line on one line on 320px phones. */
+@media (max-width: 359px) {
+  .footer-copy {
+    font-size: 13px;
+  }
+}
+
+/* Below Tailwind's sm breakpoint: icons first, then the copyright line. */
+@media (max-width: 639px) {
+  .footer-base {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
 }
 
 .pgrid {
@@ -883,6 +946,20 @@ h1 {
   display: flex;
   gap: 8px;
   margin-top: 12px;
+}
+
+/* Live is the inverted primary (--ink on --bg, so it flips with the theme). Code stays quiet. */
+.pcard-links .btn.solid {
+  transition: opacity 150ms ease;
+}
+
+.pcard-links .btn.solid:hover {
+  opacity: 0.9;
+}
+
+.pcard-links .btn.soft {
+  border-color: var(--line);
+  color: var(--muted);
 }
 
 /* A band along the bottom of the screen. Text blurs and fades into the page before it reaches the pill. */

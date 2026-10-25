@@ -1,12 +1,13 @@
 import { ArrowLeft, Calendar } from "lucide-react";
 import type { Metadata } from "next";
 import { MDXRemote } from "next-mdx-remote/rsc";
+import type { ComponentProps } from "react";
 import { Link } from "next-view-transitions";
 import { notFound } from "next/navigation";
 import remarkGfm from "remark-gfm";
 
 import { PostRow } from "@/components/post-row";
-import { QuoteCard, SiteFooter } from "@/components/quote-card";
+import { QuoteCard } from "@/components/quote-card";
 import { ReadingProgress } from "@/components/reading-progress";
 import { getNextPost, getPost, getPosts } from "@/lib/posts";
 import { postSlugSchema } from "@/lib/schemas";
@@ -17,6 +18,19 @@ type Props = {
 };
 
 export const dynamicParams = false;
+
+// Short plain-text cells such as "NF-3" or "T-101" stay on one line, so a narrow table
+// doesn't break them at the hyphen. Long cells still wrap.
+function Cell({ children, className, ...props }: ComponentProps<"td">) {
+  const short = typeof children === "string" && children.length <= 8;
+  return (
+    <td className={short ? [className, "nowrap"].filter(Boolean).join(" ") : className} {...props}>
+      {children}
+    </td>
+  );
+}
+
+const MDX_COMPONENTS = { td: Cell };
 
 export function generateStaticParams() {
   return getPosts().map((post) => ({ slug: post.slug }));
@@ -79,6 +93,7 @@ export default async function PostPage({ params }: Props) {
         </div>
         <MDXRemote
           options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
+          components={MDX_COMPONENTS}
           source={post.content}
         />
       </article>
@@ -90,7 +105,6 @@ export default async function PostPage({ params }: Props) {
         </section>
       ) : null}
       <QuoteCard />
-      <SiteFooter left={post.dateLabel} right={SITE.email} />
     </>
   );
 }

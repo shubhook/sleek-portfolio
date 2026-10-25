@@ -5,11 +5,12 @@ import skillsyncPreview from "@/assets/projects/skillsync.png";
 import { SITE } from "@/lib/site";
 import type { TechKey } from "@/lib/tech";
 
+export type ProjectStatus = "live" | "building" | "archived";
+
 export type Project = {
   slug: string;
   name: string;
-  status: string;
-  statusKind: "ok" | "accent" | "warn" | "dead" | "";
+  status: ProjectStatus;
   dek: string;
   about: string;
   highlights: string[];
@@ -57,8 +58,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "huddle",
     name: "Huddle",
-    status: "now",
-    statusKind: "ok",
+    status: "live",
     dek: "A live team chat I built to understand websockets.",
     about: "A team chat where messages show up the moment they are sent.",
     highlights: [
@@ -77,7 +77,6 @@ export const PROJECTS: Project[] = [
     slug: "skillsync",
     name: "SkillSync",
     status: "live",
-    statusKind: "accent",
     dek: "Project ideas matched to a stack, not another CRUD app.",
     about: "Pick your stack and get project ideas that actually use it.",
     highlights: [

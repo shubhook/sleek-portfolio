@@ -7,10 +7,10 @@ import { getImageProps } from "next/image";
 import * as React from "react";
 
 import { Anvil } from "@/components/anvil";
+import { StatusPill } from "@/components/status-pill";
 import { TechList, TechRow } from "@/components/tech";
 import type { Project } from "@/lib/content";
 import type { TechKey } from "@/lib/tech";
-import { cn } from "@/lib/utils";
 
 const SPRING = { type: "spring", stiffness: 520, damping: 40, mass: 0.8 } as const;
 const SHRINK = { type: "tween", duration: 0.1, ease: [0.4, 0, 0.2, 1] } as const;
@@ -41,7 +41,7 @@ function Links({ project }: { project: Project }) {
     <div className="pcard-links">
       {project.liveUrl ? (
         <a
-          className="btn accent"
+          className="btn solid"
           href={project.liveUrl}
           target="_blank"
           rel="noreferrer"
@@ -152,7 +152,7 @@ function Expanded({
                 {project.name}
                 {project.inDevelopment ? <Anvil /> : null}
               </span>{" "}
-              <span className={cn("chip", project.statusKind)}>{project.status}</span>
+              <StatusPill status={project.status} />
             </m.h3>
             <m.div
               initial={{ opacity: 0 }}
@@ -323,7 +323,7 @@ export function ProjectIndex({ projects }: Props) {
                     {project.name}
                     {project.inDevelopment ? <Anvil /> : null}
                   </span>{" "}
-                  <span className={cn("chip", project.statusKind)}>{project.status}</span>
+                  <StatusPill status={project.status} />
                 </m.h3>
                 <p>{project.dek}</p>
                 <TechRow stack={project.stack} limit={6} />

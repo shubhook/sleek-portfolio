@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { ViewTransitions } from "next-view-transitions";
 
 import { Providers } from "@/components/providers";
+import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getPosts } from "@/lib/posts";
 import { SITE } from "@/lib/site";
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <div className="wrap">
               <SiteHeader posts={getPosts()} />
               {children}
+              <SiteFooter />
             </div>
           </Providers>
         </ViewTransitions>
