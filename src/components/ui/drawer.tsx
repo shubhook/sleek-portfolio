@@ -45,12 +45,12 @@ function DrawerContent({
       <DrawerOverlay />
       <DrawerPrimitive.Content
         className={cn(
-          "drawer-panel fixed inset-x-0 bottom-0 z-50 mt-24 flex max-h-[85vh] flex-col rounded-t-2xl p-4",
+          "drawer-panel fixed inset-x-0 bottom-0 z-50 mt-24 flex max-h-[85vh] flex-col rounded-t-lg p-4",
           className,
         )}
         {...props}
       >
-        <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-[var(--line)]" />
+        <div className="mx-auto mb-4 h-1 w-12 rounded-full bg-[var(--line)]" />
         {children}
       </DrawerPrimitive.Content>
     </DrawerPortal>
@@ -63,7 +63,7 @@ function DrawerTitle({
 }: React.ComponentProps<typeof DrawerPrimitive.Title>) {
   return (
     <DrawerPrimitive.Title
-      className={cn("text-[15px] font-semibold", className)}
+      className={cn("text-base font-semibold", className)}
       {...props}
     />
   );

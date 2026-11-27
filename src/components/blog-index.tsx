@@ -45,21 +45,21 @@ export function BlogList({ posts, tags, active }: Props & { active: string | nul
                 className={cn("btn soft", active && "accent")}
                 aria-label={active ? `Filtered by ${active}. Change filter` : "Filter by tag"}
               >
-                <ListFilter size={14} /> {active ? `#${active}` : "Filter"}
+                <ListFilter size={16} /> {active ? `#${active}` : "Filter"}
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="filter-menu">
               <DropdownMenuItem onSelect={() => setTag(null)}>
                 <span>All posts</span>
                 <span className="n">{posts.length}</span>
-                <span className="check">{active ? null : <Check size={14} />}</span>
+                <span className="check">{active ? null : <Check size={16} />}</span>
               </DropdownMenuItem>
               {tags.map((tag) => (
                 <DropdownMenuItem key={tag.name} onSelect={() => setTag(tag.name)}>
                   <span>#{tag.name}</span>
                   <span className="n">{tag.count}</span>
                   <span className="check">
-                    {active === tag.name ? <Check size={14} /> : null}
+                    {active === tag.name ? <Check size={16} /> : null}
                   </span>
                 </DropdownMenuItem>
               ))}
@@ -72,12 +72,12 @@ export function BlogList({ posts, tags, active }: Props & { active: string | nul
               onClick={() => setTag(null)}
               aria-label="Clear filter"
             >
-              <X size={14} />
+              <X size={16} />
             </button>
           ) : null}
         </div>
         <a className="btn soft" href="/feed.xml">
-          <Rss size={14} /> RSS
+          <Rss size={16} /> RSS
         </a>
       </div>
       {shown.map((post) => (

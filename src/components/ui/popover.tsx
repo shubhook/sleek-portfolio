@@ -28,7 +28,7 @@ function PopoverContent({
         align={align}
         sideOffset={sideOffset}
         className={cn(
-          "dialog-panel z-50 w-64 rounded-xl p-3 text-sm shadow-md outline-none",
+          "dialog-panel z-50 w-64 rounded-lg p-3 text-base shadow-md outline-none",
           className,
         )}
         {...props}

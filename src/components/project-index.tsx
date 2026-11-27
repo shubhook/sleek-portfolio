@@ -29,7 +29,7 @@ function previewProps(project: Project, eager = false) {
   const { props } = getImageProps({
     src: project.previewImage,
     alt: "",
-    sizes: "(max-width: 540px) 100vw, 500px",
+    sizes: "(max-width: 680px) 100vw, 640px",
     loading: eager ? "eager" : "lazy",
   });
   const { src, srcSet, sizes, width, height, loading, decoding, alt } = props;
@@ -47,7 +47,7 @@ function Links({ project }: { project: Project }) {
           rel="noreferrer"
           onClick={(event) => event.stopPropagation()}
         >
-          Live <ArrowUpRight size={13} weight="bold" />
+          Live <ArrowUpRight size={12} weight="bold" />
         </a>
       ) : null}
       <a
@@ -57,7 +57,7 @@ function Links({ project }: { project: Project }) {
         rel="noreferrer"
         onClick={(event) => event.stopPropagation()}
       >
-        Code <ArrowUpRight size={13} weight="bold" />
+        Code <ArrowUpRight size={12} weight="bold" />
       </a>
     </div>
   );
@@ -81,6 +81,15 @@ function Expanded({
   const closeRef = React.useRef<HTMLButtonElement>(null);
   const present = useIsPresent();
 
+  // The card that opened a peek stays a safe zone: the panel animates out from under the
+  // pointer, and that must not count as leaving it.
+  const overOrigin = (event: React.PointerEvent) =>
+    !!origin &&
+    event.clientX >= origin.left &&
+    event.clientX <= origin.right &&
+    event.clientY >= origin.top &&
+    event.clientY <= origin.bottom;
+
   React.useEffect(() => {
     if (!peek) closeRef.current?.focus({ preventScroll: true });
   }, [peek]);
@@ -100,13 +109,7 @@ function Expanded({
       onClick={onClose}
       onPointerMove={(event) => {
         if (!peek || event.pointerType !== "mouse" || event.target !== event.currentTarget) return;
-        const overOrigin =
-          origin &&
-          event.clientX >= origin.left &&
-          event.clientX <= origin.right &&
-          event.clientY >= origin.top &&
-          event.clientY <= origin.bottom;
-        if (!overOrigin) onClose(event);
+        if (!overOrigin(event)) onClose(event);
       }}
     >
       <m.article
@@ -116,13 +119,13 @@ function Expanded({
         layoutId={`pcard-${project.slug}`}
         layoutCrossfade={false}
         className="pcard pcard-open"
-        style={{ borderRadius: 20 }}
+        style={{ borderRadius: 8 }}
         role="dialog"
         aria-modal="true"
         aria-labelledby={`pcard-title-${project.slug}`}
         onClick={(event) => event.stopPropagation()}
         onPointerLeave={(event) => {
-          if (peek && event.pointerType === "mouse") onClose(event);
+          if (peek && event.pointerType === "mouse" && !overOrigin(event)) onClose(event);
         }}
       >
         <button
@@ -132,7 +135,7 @@ function Expanded({
           onClick={onClose}
           aria-label="Close"
         >
-          <X size={14} weight="bold" />
+          <X size={16} weight="bold" />
         </button>
         <m.div className="pcard-scroll" layoutScroll data-lenis-prevent>
           <m.img
@@ -140,7 +143,7 @@ function Expanded({
             layoutCrossfade={false}
             className="preview"
             {...previewProps(project, true)}
-            style={{ borderRadius: 12 }}
+            style={{ borderRadius: 4 }}
           />
           <div className="body">
             <m.h3
@@ -185,19 +188,24 @@ export function ProjectIndex({ projects }: Props) {
   const peekRef = React.useRef(false);
   const originRef = React.useRef<DOMRect | null>(null);
   const pointer = React.useRef<At | null>(null);
-  // A peek closed while the pointer is still over its card stays shut until the pointer leaves that card.
+  // A peek closed while the pointer is over a card (its own or another one the panel was covering)
+  // keeps that card shut until the pointer leaves it, so closing one panel never opens the next.
   const suppressed = React.useRef<string | null>(null);
   const refocus = React.useRef<string | null>(null);
   const triggers = React.useRef(new Map<string, HTMLButtonElement>());
   const lenis = useLenis();
+  const cardRect = (slug: string) =>
+    triggers.current.get(slug)?.closest(".pcard")?.getBoundingClientRect() ?? null;
   const open = projects.find((project) => project.slug === active);
 
   React.useEffect(() => {
     function onMove(event: PointerEvent) {
       pointer.current = { clientX: event.clientX, clientY: event.clientY };
       const slug = suppressed.current;
-      const rect = originRef.current;
-      if (!slug || !rect) return;
+      if (!slug) return;
+      // Measure on every move: a card can still be mid layout animation when the panel closes.
+      const rect = cardRect(slug);
+      if (!rect) return;
       const inside =
         event.clientX >= rect.left &&
         event.clientX <= rect.right &&
@@ -229,18 +237,28 @@ export function ProjectIndex({ projects }: Props) {
     setActive(null);
     setReturning(slug);
     if (peekRef.current) {
-      // The panel covers the card, so the card's pointerleave has usually fired already.
-      // Suppressing after the pointer has left would block the next hover with nothing to clear it.
-      const rect = originRef.current;
+      // The panel covers the grid, so the cards' pointerleave has usually fired already.
+      // Suppress only the card the pointer is actually over; anything else would block the
+      // next hover with nothing to clear it.
       const point = at ?? pointer.current;
-      const overCard =
-        rect &&
-        point &&
-        point.clientX >= rect.left &&
-        point.clientX <= rect.right &&
-        point.clientY >= rect.top &&
-        point.clientY <= rect.bottom;
-      suppressed.current = overCard ? slug : null;
+      let hit: string | null = null;
+      if (point) {
+        for (const key of triggers.current.keys()) {
+          // The open card is still animating, so use the box it had when the peek opened.
+          const rect = key === slug ? originRef.current : cardRect(key);
+          if (
+            rect &&
+            point.clientX >= rect.left &&
+            point.clientX <= rect.right &&
+            point.clientY >= rect.top &&
+            point.clientY <= rect.bottom
+          ) {
+            hit = key;
+            break;
+          }
+        }
+      }
+      suppressed.current = hit;
     } else {
       refocus.current = slug;
     }
@@ -291,7 +309,7 @@ export function ProjectIndex({ projects }: Props) {
               layoutId={`pcard-${project.slug}`}
               layoutCrossfade={false}
               className="pcard"
-              style={{ borderRadius: 16, zIndex: returning === project.slug ? 30 : undefined }}
+              style={{ borderRadius: 8, zIndex: returning === project.slug ? 30 : undefined }}
               onLayoutAnimationComplete={() =>
                 setReturning((slug) => (slug === project.slug ? null : slug))
               }
@@ -315,7 +333,7 @@ export function ProjectIndex({ projects }: Props) {
                 layoutCrossfade={false}
                 className="preview"
                 {...previewProps(project, index < 2)}
-                style={{ borderRadius: 10 }}
+                style={{ borderRadius: 4 }}
               />
               <div className="body">
                 <m.h3 layoutId={`pcard-title-${project.slug}`} layoutCrossfade={false}>

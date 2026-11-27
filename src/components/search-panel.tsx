@@ -72,15 +72,15 @@ function SearchResults({
 }) {
   if (!query.trim()) return null;
   if (items.length === 0) {
-    return <p className="mt-4 text-sm text-[var(--muted)]">Nothing matches.</p>;
+    return <p className="mt-4 text-base text-[var(--muted)]">Nothing matches.</p>;
   }
   return (
     <div className="mt-3 flex flex-col">
       {items.map((item, index) => (
         <Link key={item.href + item.title} href={item.href} className="search-hit" onClick={onPick}>
           <span className="kicker">{item.kicker}</span>
-          <span className="text-[14px] font-medium">{item.title}</span>
-          <span className="text-[13px] text-[var(--muted)]">{item.dek}</span>
+          <span className="text-base font-medium">{item.title}</span>
+          <span className="text-xs text-[var(--muted)]">{item.dek}</span>
           {index < 9 ? (
             <kbd className="hit-key" aria-label={`Shortcut ${MODIFIER_LABEL[platform]}${index + 1}`}>
               {MODIFIER_LABEL[platform]}

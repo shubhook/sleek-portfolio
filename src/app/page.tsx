@@ -43,16 +43,16 @@ export default function HomePage() {
       </ul>
       <div className="cta">
         <a className="btn solid" href={`mailto:${SITE.email}`}>
-          <EnvelopeSimple size={14} /> Send an email
+          <EnvelopeSimple size={16} /> Send an email
         </a>
         <a className="btn" href={SITE.github} target="_blank" rel="noreferrer">
-          <GithubLogo size={14} /> GitHub
+          <GithubLogo size={16} /> GitHub
         </a>
         <a className="btn" href={SITE.twitter} target="_blank" rel="noreferrer">
-          <XLogo size={14} /> Twitter
+          <XLogo size={16} /> Twitter
         </a>
         <a className="btn" href={SITE.linkedin} target="_blank" rel="noreferrer">
-          <LinkedinLogo size={14} /> LinkedIn
+          <LinkedinLogo size={16} /> LinkedIn
         </a>
         <a className="btn coffee" href={SITE.buyMeACoffee} target="_blank" rel="noreferrer">
           <svg width={14} height={14} viewBox="0 0 24 24" fill="currentColor" aria-hidden>

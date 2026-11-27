@@ -20,10 +20,10 @@ const SOCIAL: { label: string; href: string; icon: ReactNode; external: boolean 
   {
     label: "LinkedIn",
     href: SITE.linkedin,
-    icon: <LinkedinLogo size={15} weight="fill" aria-hidden />,
+    icon: <LinkedinLogo size={16} weight="fill" aria-hidden />,
     external: true,
   },
-  { label: "Email", href: `mailto:${SITE.email}`, icon: <Mail size={15} aria-hidden />, external: false },
+  { label: "Email", href: `mailto:${SITE.email}`, icon: <Mail size={16} aria-hidden />, external: false },
   {
     label: "Buy me a coffee",
     href: SITE.buyMeACoffee,

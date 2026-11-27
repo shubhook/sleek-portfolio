@@ -40,7 +40,7 @@ export function SearchButton({ posts }: { posts: PostMeta[] }) {
         onPointerEnter={() => void loadPanel()}
         onFocus={() => void loadPanel()}
       >
-        <MagnifyingGlass size={14} />
+        <MagnifyingGlass size={16} />
         <kbd>⌘K</kbd>
       </button>
       {open ? <SearchPanel posts={posts} onClose={close} /> : null}

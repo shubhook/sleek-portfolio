@@ -94,9 +94,9 @@ button:focus-visible {
 }
 
 .wrap {
-  width: min(640px, 100%);
+  width: min(880px, 100%);
   margin: 0 auto;
-  padding: 12px 20px 0;
+  padding: 12px 16px 0;
 }
 
 .site-header {
@@ -144,8 +144,8 @@ button:focus-visible {
 .nav a {
   color: var(--muted);
   text-decoration: none;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 16px;
+  line-height: 24px;
   font-weight: 500;
 }
 
@@ -169,14 +169,14 @@ button:focus-visible {
   background: var(--paper);
   color: var(--ink);
   font-family: inherit;
-  font-size: 13px;
-  line-height: 18px;
+  font-size: 12px;
+  line-height: 16px;
   font-weight: 500;
   letter-spacing: -0.005em;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 4px;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -189,8 +189,8 @@ button:focus-visible {
 .btn svg,
 .pill svg,
 .search svg {
-  width: 13px;
-  height: 13px;
+  width: 12px;
+  height: 12px;
   flex-shrink: 0;
 }
 
@@ -225,15 +225,15 @@ button:focus-visible {
 }
 
 .search {
-  padding: 0 8px 0 10px;
-  border-radius: 999px;
+  padding: 0 8px 0 12px;
+  border-radius: 6px;
   color: var(--muted);
   min-width: 80px;
 }
 
 .search kbd {
   font-family: inherit;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   border: 1px solid var(--line);
   border-radius: 4px;
@@ -247,17 +247,17 @@ button:focus-visible {
 .icon-btn {
   width: 28px;
   padding: 0;
-  border-radius: 999px;
+  border-radius: 6px;
 }
 
 .icon-btn svg {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
 }
 
 .btn {
-  padding: 0 11px;
-  border-radius: 999px;
+  padding: 0 12px;
+  border-radius: 6px;
 }
 
 .btn.solid {
@@ -298,8 +298,8 @@ button:focus-visible {
 }
 
 .pill {
-  padding: 0 11px;
-  border-radius: 999px;
+  padding: 0 12px;
+  border-radius: 6px;
 }
 
 .pill .n {
@@ -340,30 +340,30 @@ h1 {
 }
 
 .role {
-  margin-top: 2px;
-  font-size: 14px;
-  line-height: 20px;
+  margin-top: 4px;
+  font-size: 16px;
+  line-height: 24px;
   font-weight: 500;
   color: var(--muted);
 }
 
 .lede {
   margin-top: 20px;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 24px;
   color: var(--ink);
 }
 
 .facts {
-  margin-top: 14px;
+  margin-top: 16px;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
 .facts li {
-  font-size: 15px;
-  line-height: 22px;
+  font-size: 16px;
+  line-height: 24px;
   color: var(--ink);
 }
 
@@ -374,7 +374,7 @@ h1 {
 .facts .fact-status {
   display: flex;
   align-items: flex-start;
-  gap: 6px;
+  gap: 8px;
 }
 
 /* Tighter than the card pill, so the Helm line fits on one line on 375px phones.
@@ -411,7 +411,7 @@ h1 {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .home-page .job .roleline,
@@ -464,14 +464,14 @@ h1 {
 }
 
 .job .roleline {
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 16px;
+  line-height: 24px;
   color: var(--muted);
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 .job .when {
-  font-size: 13px;
+  font-size: 12px;
   line-height: 24px;
   color: var(--muted);
   text-align: right;
@@ -484,10 +484,10 @@ h1 {
   --dot: #22c55e;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-shrink: 0;
-  padding: 4px 10px;
-  border-radius: 999px;
+  padding: 4px 12px;
+  border-radius: 4px;
   background: rgb(34 197 94 / 0.1);
   color: var(--ink);
   font-size: 12px;
@@ -513,8 +513,8 @@ h1 {
 
 .status-dot {
   position: relative;
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   border-radius: 999px;
   background: var(--dot);
 }
@@ -548,9 +548,9 @@ h1 {
 }
 
 .card .dek {
-  margin-top: 2px;
-  font-size: 14px;
-  line-height: 20px;
+  margin-top: 4px;
+  font-size: 16px;
+  line-height: 24px;
   color: var(--muted);
 }
 
@@ -565,8 +565,8 @@ h1 {
 .date {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13px;
+  gap: 8px;
+  font-size: 12px;
   line-height: 20px;
   color: var(--faint);
   font-variant-numeric: tabular-nums;
@@ -575,13 +575,13 @@ h1 {
 .filter {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .filter-clear {
   width: 24px;
   height: 24px;
-  border-radius: 999px;
+  border-radius: 6px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -609,7 +609,7 @@ h1 {
 }
 
 .filter-menu .check {
-  width: 14px;
+  width: 16px;
   display: inline-flex;
   color: var(--accent);
 }
@@ -617,7 +617,7 @@ h1 {
 .tag {
   height: 20px;
   padding: 0 8px;
-  border-radius: 999px;
+  border-radius: 4px;
   display: inline-flex;
   align-items: center;
   font-size: 12px;
@@ -640,7 +640,7 @@ h1 {
 }
 
 .page-head > p {
-  margin-top: 6px;
+  margin-top: 8px;
   font-size: 16px;
   line-height: 24px;
   color: var(--muted);
@@ -648,8 +648,8 @@ h1 {
 
 .page-head > p.subtle {
   margin-top: 4px;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 16px;
+  line-height: 24px;
   color: var(--faint);
 }
 
@@ -666,12 +666,12 @@ h1 {
 }
 
 .article .byline {
-  margin-top: 10px;
+  margin-top: 12px;
   display: flex;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  font-size: 14px;
+  font-size: 12px;
   line-height: 20px;
   color: var(--muted);
 }
@@ -684,12 +684,12 @@ h1 {
 }
 
 .article p {
-  margin-top: 18px;
+  margin-top: 20px;
 }
 
 .article ul,
 .article ol {
-  margin-top: 18px;
+  margin-top: 20px;
   padding-left: 20px;
 }
 
@@ -702,7 +702,7 @@ h1 {
 }
 
 .article li + li {
-  margin-top: 6px;
+  margin-top: 8px;
 }
 
 .article li::marker {
@@ -718,7 +718,7 @@ h1 {
 
 .article h3 {
   margin-top: 28px;
-  font-size: 17px;
+  font-size: 16px;
   line-height: 24px;
   font-weight: 600;
 }
@@ -734,8 +734,8 @@ h1 {
 }
 
 .article blockquote {
-  margin-top: 18px;
-  padding-left: 14px;
+  margin-top: 20px;
+  padding-left: 16px;
   border-left: 2px solid var(--line);
   color: var(--muted);
 }
@@ -745,29 +745,29 @@ h1 {
   width: 100%;
   height: auto;
   margin-top: 24px;
-  border-radius: 12px;
+  border-radius: 8px;
   border: 1px solid var(--line);
 }
 
 .article p:has(> img) + p > em:only-child {
   display: block;
-  font-size: 14px;
-  line-height: 22px;
+  font-size: 12px;
+  line-height: 20px;
   color: var(--muted);
 }
 
 .article p:has(> img) + p {
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
 .article table {
   display: block;
   width: 100%;
-  margin-top: 18px;
+  margin-top: 20px;
   overflow-x: auto;
   border-collapse: collapse;
-  font-size: 14px;
-  line-height: 22px;
+  font-size: 16px;
+  line-height: 24px;
 }
 
 .article th,
@@ -789,16 +789,16 @@ h1 {
 
 .article code {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.9em;
-  padding: 1px 5px;
-  border-radius: 6px;
+  font-size: 16px;
+  padding: 0 4px;
+  border-radius: 4px;
   background: var(--chip);
 }
 
 .article pre {
-  margin-top: 18px;
-  padding: 14px 16px;
-  border-radius: 12px;
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 8px;
   background: var(--chip);
   border: 1px solid var(--line);
   overflow-x: auto;
@@ -814,7 +814,7 @@ h1 {
   padding: 16px 0 16px 16px;
   border-left: 2px solid var(--accent);
   font-size: 16px;
-  line-height: 26px;
+  line-height: 28px;
   color: var(--ink);
 }
 
@@ -845,7 +845,7 @@ h1 {
   align-items: center;
   justify-content: center;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 6px;
   background: color-mix(in oklab, var(--ink) 3%, transparent);
   color: var(--muted);
   transition:
@@ -859,7 +859,7 @@ h1 {
 }
 
 .footer-copy {
-  font-size: 14px;
+  font-size: 12px;
   line-height: 20px;
   color: var(--muted);
 }
@@ -867,7 +867,7 @@ h1 {
 /* Keeps the copyright line on one line on 320px phones. */
 @media (max-width: 359px) {
   .footer-copy {
-    font-size: 13px;
+    font-size: 12px;
   }
 }
 
@@ -883,7 +883,7 @@ h1 {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: start;
-  gap: 14px;
+  gap: 16px;
   margin-top: 24px;
 }
 
@@ -914,7 +914,7 @@ h1 {
 
   .card {
     grid-template-columns: 1fr;
-    gap: 10px;
+    gap: 12px;
   }
 }
 
@@ -922,7 +922,7 @@ h1 {
   position: relative;
   background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 8px;
   padding: 8px;
   cursor: pointer;
   transition: box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -1006,10 +1006,10 @@ h1 {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   height: 28px;
   padding: 0 12px;
-  border-radius: 999px;
+  border-radius: 6px;
   background: var(--paper);
   border: 1px solid var(--line);
   transform: translateY(8px);
@@ -1023,7 +1023,7 @@ h1 {
 .reading-track {
   position: relative;
   width: 64px;
-  height: 3px;
+  height: 4px;
   border-radius: 999px;
   background: var(--line);
   overflow: hidden;
@@ -1070,7 +1070,7 @@ h1 {
 }
 
 .pcard.pcard-open {
-  width: min(500px, 100%);
+  width: min(640px, 100%);
   overflow: hidden;
   padding: 8px;
   cursor: default;
@@ -1085,7 +1085,7 @@ h1 {
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--line) transparent;
-  border-radius: 12px;
+  border-radius: 8px;
 }
 
 .pcard.pcard-open .preview {
@@ -1094,30 +1094,30 @@ h1 {
 }
 
 .pcard.pcard-open .body {
-  padding: 12px 8px 6px;
+  padding: 16px 12px 12px;
 }
 
 .pcard.pcard-open h3 {
-  font-size: 17px;
-  line-height: 22px;
+  font-size: 20px;
+  line-height: 28px;
   justify-content: flex-start;
 }
 
 .pcard .about {
   margin-top: 4px;
-  font-size: 13px;
-  line-height: 19px;
+  font-size: 16px;
+  line-height: 24px;
   color: var(--ink);
 }
 
 .pcard .highlights {
-  margin-top: 10px;
+  margin-top: 16px;
   padding-left: 16px;
   list-style: disc;
   display: grid;
-  gap: 2px;
-  font-size: 12.5px;
-  line-height: 18px;
+  gap: 4px;
+  font-size: 16px;
+  line-height: 24px;
   color: var(--muted);
 }
 
@@ -1126,8 +1126,8 @@ h1 {
 }
 
 .pcard .label {
-  margin-top: 12px;
-  font-size: 10.5px;
+  margin-top: 16px;
+  font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--faint);
@@ -1137,34 +1137,34 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
-  margin-top: 6px;
+  margin-top: 8px;
 }
 
 .tech-list li {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  height: 24px;
+  gap: 4px;
+  height: 28px;
   padding: 0 8px;
-  border-radius: 999px;
+  border-radius: 4px;
   border: 1px solid var(--line);
   background: var(--bg);
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--ink);
 }
 
 .pcard.pcard-open .pcard-links {
-  margin-top: 12px;
+  margin-top: 16px;
 }
 
 .pcard-close {
   position: absolute;
-  top: 14px;
-  right: 14px;
+  top: 16px;
+  right: 16px;
   z-index: 2;
-  width: 26px;
-  height: 26px;
-  border-radius: 999px;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1187,11 +1187,11 @@ h1 {
   object-position: top;
   background: var(--bg);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 4px;
 }
 
 .pcard .body {
-  padding: 12px 6px 6px;
+  padding: 12px 8px 8px;
 }
 
 @media (hover: hover) {
@@ -1201,8 +1201,8 @@ h1 {
 }
 
 .pcard h3 {
-  font-size: 15px;
-  line-height: 20px;
+  font-size: 16px;
+  line-height: 24px;
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -1213,27 +1213,27 @@ h1 {
 .pcard-name {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .pcard p {
   margin-top: 4px;
-  font-size: 13px;
-  line-height: 18px;
+  font-size: 16px;
+  line-height: 24px;
   color: var(--muted);
 }
 
 .techs {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
+  gap: 8px;
+  margin-top: 12px;
 }
 
 .tech {
   width: 32px;
   height: 32px;
-  border-radius: 9px;
+  border-radius: 6px;
   border: 1px dashed var(--line);
   background: var(--bg);
   display: inline-flex;
@@ -1254,7 +1254,7 @@ h1 {
   overflow-x: auto;
   background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 8px;
   padding: 16px;
 }
 
@@ -1272,7 +1272,7 @@ h1 {
 
 .heat-count {
   margin-top: 8px;
-  font-size: 13px;
+  font-size: 12px;
   line-height: 20px;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
@@ -1375,9 +1375,9 @@ h1 {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 2px;
-  font-size: 14px;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 12px;
   line-height: 20px;
   color: var(--muted);
 }
@@ -1397,7 +1397,7 @@ h1 {
 }
 
 .pr .when {
-  font-size: 13px;
+  font-size: 12px;
   line-height: 24px;
   color: var(--muted);
   text-align: right;
@@ -1420,7 +1420,7 @@ h1 {
 
 .heat-caption {
   margin-top: 12px;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -1428,8 +1428,8 @@ h1 {
   margin-top: 40px;
   background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 22px 20px 18px;
+  border-radius: 8px;
+  padding: 24px 20px 20px;
   position: relative;
 }
 
@@ -1451,8 +1451,8 @@ h1 {
 }
 
 .qcard p {
-  font-size: 14px;
-  line-height: 22px;
+  font-size: 16px;
+  line-height: 24px;
   font-style: italic;
   color: var(--summary);
   text-align: center;
@@ -1478,11 +1478,11 @@ h1 {
   width: 100%;
   height: 40px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 6px;
   background: var(--bg);
   color: var(--ink);
   font-family: inherit;
-  font-size: 14px;
+  font-size: 16px;
   padding: 0 12px;
 }
 
@@ -1490,9 +1490,9 @@ h1 {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 10px 64px 10px 8px;
-  border-radius: 10px;
+  gap: 4px;
+  padding: 8px 64px 8px 8px;
+  border-radius: 6px;
   text-decoration: none;
   color: inherit;
 }
@@ -1503,7 +1503,7 @@ h1 {
 }
 
 .search-hit .kicker {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--faint);
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -1514,14 +1514,14 @@ h1 {
   top: 50%;
   right: 8px;
   transform: translateY(-50%);
-  height: 18px;
-  padding: 0 5px;
+  height: 20px;
+  padding: 0 4px;
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: 4px;
   display: inline-flex;
   align-items: center;
   font-family: inherit;
-  font-size: 11px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
   color: var(--faint);
 }

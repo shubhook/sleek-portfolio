@@ -97,7 +97,7 @@ function CarouselPrevious({ className, ...props }: React.ComponentProps<"button"
       onClick={scrollPrev}
       {...props}
     >
-      <ArrowLeft size={14} />
+      <ArrowLeft size={16} />
       <span className="sr-only">Previous</span>
     </button>
   );
@@ -113,7 +113,7 @@ function CarouselNext({ className, ...props }: React.ComponentProps<"button">) {
       onClick={scrollNext}
       {...props}
     >
-      <ArrowRight size={14} />
+      <ArrowRight size={16} />
       <span className="sr-only">Next</span>
     </button>
   );

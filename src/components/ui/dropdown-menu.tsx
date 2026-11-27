@@ -30,7 +30,7 @@ function DropdownMenuContent({
         data-slot="dropdown-menu-content"
         sideOffset={sideOffset}
         className={cn(
-          "dialog-panel z-50 min-w-40 rounded-xl p-1 text-sm shadow-md",
+          "dialog-panel z-50 min-w-40 rounded-lg p-1 text-base shadow-md",
           className,
         )}
         {...props}
@@ -47,7 +47,7 @@ function DropdownMenuItem({
     <DropdownMenuPrimitive.Item
       data-slot="dropdown-menu-item"
       className={cn(
-        "flex cursor-pointer items-center rounded-lg px-2 py-1.5 outline-none data-[highlighted]:bg-[var(--soft)]",
+        "flex cursor-pointer items-center rounded-md px-2 py-2 outline-none data-[highlighted]:bg-[var(--soft)]",
         className,
       )}
       {...props}

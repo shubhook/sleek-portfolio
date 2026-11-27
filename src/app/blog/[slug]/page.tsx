@@ -75,7 +75,7 @@ export default async function PostPage({ params }: Props) {
     <>
       <div className="page-head">
         <Link className="btn soft" href="/blog">
-          <ArrowLeft size={14} /> Blog
+          <ArrowLeft size={16} /> Blog
         </Link>
         <h1 style={{ marginTop: 24 }}>{post.title}</h1>
       </div>

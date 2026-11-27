@@ -46,14 +46,14 @@ function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          "dialog-panel fixed top-1/2 left-1/2 z-50 w-[min(480px,calc(100%-32px))] -translate-x-1/2 -translate-y-1/2 rounded-2xl p-4 shadow-lg",
+          "dialog-panel fixed top-1/2 left-1/2 z-50 w-[min(480px,calc(100%-32px))] -translate-x-1/2 -translate-y-1/2 rounded-lg p-4 shadow-lg",
           className,
         )}
         {...props}
       >
         {children}
         <DialogPrimitive.Close className="icon-btn absolute top-3 right-3">
-          <X size={14} />
+          <X size={16} />
           <span className="sr-only">Close</span>
         </DialogPrimitive.Close>
       </DialogPrimitive.Content>
@@ -67,7 +67,7 @@ function DialogTitle({
 }: React.ComponentProps<typeof DialogPrimitive.Title>) {
   return (
     <DialogPrimitive.Title
-      className={cn("text-[15px] font-semibold", className)}
+      className={cn("text-base font-semibold", className)}
       {...props}
     />
   );
