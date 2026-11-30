@@ -438,6 +438,23 @@ h1 {
   text-decoration: none;
 }
 
+.job.has-icon {
+  grid-template-columns: 32px 1fr auto;
+  column-gap: 12px;
+}
+
+.row-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+
 .job:hover .org-name {
   text-decoration: underline;
   text-underline-offset: 3px;

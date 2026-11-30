@@ -13,6 +13,7 @@ import { OpenSource } from "@/components/open-source";
 import { PostRow } from "@/components/post-row";
 import { SectionLabel } from "@/components/section-label";
 import { StatusPill } from "@/components/status-pill";
+import { WorkExperience } from "@/components/work-experience";
 import { WORK } from "@/lib/content";
 import { getPosts } from "@/lib/posts";
 import { SITE } from "@/lib/site";
@@ -82,9 +83,10 @@ export default function HomePage() {
           Buy me a coffee
         </a>
       </div>
+      <WorkExperience />
       <section className="section">
         <SectionLabel
-          title="Work"
+          title="Projects"
           count={WORK.length}
           href="/projects"
           linkLabel="All projects"
