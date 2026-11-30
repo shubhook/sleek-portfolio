@@ -1,3 +1,4 @@
+import { GitMergeIcon, GitPullRequestIcon } from "@primer/octicons-react";
 import Image from "next/image";
 
 import { SectionLabel } from "@/components/section-label";
@@ -146,10 +147,20 @@ export async function OpenSource() {
                         </span>
                       </>
                     ) : null}
-                    {pr.status === "open" ? <span>open</span> : null}
                   </span>
                 </span>
-                <span className="os-date">{shortDate(pr.date)}</span>
+                <span className="os-side">
+                  <span className="os-date">{shortDate(pr.date)}</span>
+                  {pr.status === "merged" ? (
+                    <span className="os-status merged">
+                      <GitMergeIcon size={12} aria-hidden /> Merged
+                    </span>
+                  ) : (
+                    <span className="os-status open">
+                      <GitPullRequestIcon size={12} aria-hidden /> Open
+                    </span>
+                  )}
+                </span>
               </a>
             </li>
           );

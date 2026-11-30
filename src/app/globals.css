@@ -54,8 +54,8 @@
   --warn: #e0a56b;
   --soft: #1a1a1a;
   --heat: #39d353;
-  --pr-merged: #a371f7;
-  --pr-open: #3fb950;
+  --pr-merged: #bc8cff;
+  --pr-open: #56d364;
   --diff-add: #3fb950;
   --diff-del: #f85149;
 }
@@ -1432,9 +1432,40 @@ h1 {
   color: var(--diff-del);
 }
 
+.os-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  align-self: start;
+}
+
+/* The date sits on the title's line, the status on the repo line below it. */
 .os-date {
+  line-height: 24px;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
+}
+
+.os-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.os-status.merged {
+  color: var(--pr-merged);
+}
+
+.os-status.open {
+  color: var(--pr-open);
+}
+
+.os-status svg {
+  fill: currentColor;
 }
 
 .os-all {
@@ -1457,8 +1488,10 @@ h1 {
     align-items: start;
   }
 
-  .os-date {
+  .os-side {
     grid-column: 2;
+    flex-direction: row;
+    gap: 8px;
   }
 }
 
