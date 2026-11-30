@@ -1408,6 +1408,103 @@ h1 {
   background: var(--heat);
 }
 
+/* Off the grid: a bento grid. Watching is the large tile; reading and playing stack beside it. */
+.otg-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-auto-rows: auto;
+  gap: 12px;
+}
+
+.otg-grid[data-count="1"] {
+  grid-template-columns: 1fr;
+}
+
+.otg-grid[data-count="3"] .otg-tile:first-child {
+  grid-row: span 2;
+}
+
+.otg-tile {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 160ms ease;
+}
+
+a.otg-tile:hover {
+  border-color: var(--line-strong);
+}
+
+.otg-media {
+  position: relative;
+  flex: 1;
+  min-height: 120px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--chip);
+}
+
+.otg-media img {
+  object-fit: cover;
+}
+
+.otg-caption {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 8px 4px;
+}
+
+.otg-label {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 16px;
+  text-transform: lowercase;
+  color: var(--faint);
+}
+
+.otg-title {
+  margin-top: 4px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.otg-note {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--muted);
+}
+
+.otg-arrow {
+  flex-shrink: 0;
+  margin-bottom: 4px;
+  color: var(--muted);
+  transition: color 160ms ease;
+}
+
+a.otg-tile:hover .otg-arrow {
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .otg-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .otg-grid[data-count="3"] .otg-tile:first-child {
+    grid-row: auto;
+  }
+}
+
 /* Open source: avatars of every account I have shipped into, then recent PRs in one card. */
 .os-orgs {
   display: flex;

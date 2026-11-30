@@ -9,6 +9,7 @@ import { siBuymeacoffee } from "simple-icons";
 
 import { Anvil } from "@/components/anvil";
 import { Heatmap } from "@/components/heatmap";
+import { OffTheGrid } from "@/components/off-the-grid";
 import { OpenSource } from "@/components/open-source";
 import { PostRow } from "@/components/post-row";
 import { SectionLabel } from "@/components/section-label";
@@ -124,6 +125,7 @@ export default function HomePage() {
         ))}
       </section>
       <OpenSource />
+      <OffTheGrid />
       <Heatmap />
     </main>
   );
