@@ -4,8 +4,8 @@ import { Link } from "next-view-transitions";
 import { SectionLabel } from "@/components/section-label";
 import { GRID_KINDS, OFF_THE_GRID } from "@/lib/off-the-grid";
 
-// Bento grid on the home page: one tile per kind with the latest entry's image as the
-// banner and its title in a strip along the bottom. Each tile opens that kind's page.
+// Bento grid on the home page: one vertical tile per kind showing the latest entry's full
+// cover, with its title in a strip along the bottom. Each tile opens that kind's page.
 export function OffTheGrid() {
   const tiles = GRID_KINDS.flatMap((kind) => {
     const item = OFF_THE_GRID[kind.key][0];
@@ -17,7 +17,7 @@ export function OffTheGrid() {
     <section className="section">
       <SectionLabel title="Off the grid" />
       <div className="otg-grid" data-count={tiles.length}>
-        {tiles.map(({ kind, item }, index) => (
+        {tiles.map(({ kind, item }) => (
           <Link
             key={kind.key}
             className="otg-tile"
@@ -28,11 +28,7 @@ export function OffTheGrid() {
               src={`/off-the-grid/${item.image}`}
               alt=""
               fill
-              sizes={
-                index === 0
-                  ? "(max-width: 640px) 100vw, 480px"
-                  : "(max-width: 640px) 100vw, 240px"
-              }
+              sizes="(max-width: 480px) 50vw, 240px"
             />
             <span className="otg-strip">
               <span className="otg-label">
