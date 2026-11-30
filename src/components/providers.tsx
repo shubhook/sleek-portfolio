@@ -1,6 +1,7 @@
 "use client";
 
 import { ReactLenis, useLenis } from "lenis/react";
+import { LazyMotion, MotionConfig } from "motion/react";
 import { usePathname } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 
@@ -22,7 +23,9 @@ function ViewTransitionGuard() {
   useEffect(() => {
     if (!("startViewTransition" in document)) return;
     const original = document.startViewTransition;
-    document.startViewTransition = (...args: Parameters<Document["startViewTransition"]>) => {
+    document.startViewTransition = (
+      ...args: Parameters<Document["startViewTransition"]>
+    ) => {
       const transition = original.apply(document, args);
       // The browser skips transitions in hidden tabs and rejects these; the DOM update still runs.
       const ignore = () => {};
@@ -39,13 +42,22 @@ function ViewTransitionGuard() {
   return null;
 }
 
+// Motion's animation code loads after the page, so it never blocks the first paint.
+const loadFeatures = () =>
+  import("@/components/motion-features").then((mod) => mod.default);
+
 export function Providers({ children }: { children: ReactNode }) {
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
   return (
-    <ReactLenis root options={{ lerp: 0.08, duration: 1.1, smoothWheel: !reduced }}>
+    <ReactLenis
+      root
+      options={{ lerp: 0.08, duration: 1.1, smoothWheel: !reduced }}
+    >
       <ViewTransitionGuard />
       <ScrollReset />
-      {children}
+      <LazyMotion features={loadFeatures} strict>
+        <MotionConfig reducedMotion="user">{children}</MotionConfig>
+      </LazyMotion>
     </ReactLenis>
   );
 }

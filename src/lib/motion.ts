@@ -1,0 +1,24 @@
+// Shared Motion (Framer Motion) settings, so every animation on the site moves the same way.
+
+// Fast start, long soft landing. Used for hovers and fades.
+export const EASE_OUT = [0.23, 1, 0.32, 1] as const;
+
+// Opening and closing panels: settles in about 0.45s with a small, barely visible bounce.
+export const SPRING = {
+  type: "spring",
+  visualDuration: 0.45,
+  bounce: 0.12,
+} as const;
+
+// Entrances that should land with a little snap.
+export const SNAP = {
+  type: "spring",
+  visualDuration: 0.6,
+  bounce: 0.3,
+} as const;
+
+// Hover zooms and lifts.
+export const HOVER = { type: "tween", duration: 0.4, ease: EASE_OUT } as const;
+
+// Quick fades for things that appear and disappear.
+export const FADE = { type: "tween", duration: 0.2, ease: EASE_OUT } as const;

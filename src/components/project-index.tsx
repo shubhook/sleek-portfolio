@@ -2,13 +2,7 @@
 
 import { ArrowUpRight, X } from "@phosphor-icons/react";
 import { useLenis } from "lenis/react";
-import {
-  AnimatePresence,
-  LazyMotion,
-  m,
-  MotionConfig,
-  useIsPresent,
-} from "motion/react";
+import { AnimatePresence, m, MotionConfig, useIsPresent } from "motion/react";
 import { preload } from "react-dom";
 import { getImageProps } from "next/image";
 import * as React from "react";
@@ -17,31 +11,12 @@ import { Anvil } from "@/components/anvil";
 import { StatusPill } from "@/components/status-pill";
 import { TechList, TechRow } from "@/components/tech";
 import type { Project } from "@/lib/content";
+import { FADE, HOVER, SPRING } from "@/lib/motion";
 import type { TechKey } from "@/lib/tech";
-
-const SPRING = {
-  type: "spring",
-  stiffness: 520,
-  damping: 40,
-  mass: 0.8,
-} as const;
-const SHRINK = {
-  type: "tween",
-  duration: 0.1,
-  ease: [0.4, 0, 0.2, 1],
-} as const;
-const HOVER = {
-  type: "tween",
-  duration: 0.4,
-  ease: [0.23, 1, 0.32, 1],
-} as const;
 
 type Props = {
   projects: Project[];
 };
-
-const loadFeatures = () =>
-  import("@/components/motion-features").then((mod) => mod.default);
 
 // The preview only shows in the opened panel.
 function previewProps(project: Project) {
@@ -144,8 +119,8 @@ function Expanded({
             {...previewProps(project)}
             style={{ borderRadius: 4 }}
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1, transition: { duration: 0.16 } }}
-            exit={{ opacity: 0, transition: { duration: 0.06 } }}
+            animate={{ opacity: 1, transition: { ...FADE, duration: 0.3 } }}
+            exit={{ opacity: 0, transition: { ...FADE, duration: 0.12 } }}
           />
           <div className="body">
             <m.h3
@@ -161,8 +136,8 @@ function Expanded({
             </m.h3>
             <m.div
               initial={{ opacity: 0 }}
-              animate={{ opacity: 1, transition: { duration: 0.12 } }}
-              exit={{ opacity: 0, transition: { duration: 0.06 } }}
+              animate={{ opacity: 1, transition: { ...FADE, delay: 0.08 } }}
+              exit={{ opacity: 0, transition: { ...FADE, duration: 0.12 } }}
             >
               <p className="about">{project.about}</p>
               <ul className="highlights">
@@ -220,71 +195,76 @@ export function ProjectIndex({ projects }: Props) {
   }, [active]);
 
   return (
-    <LazyMotion features={loadFeatures} strict>
-      <MotionConfig
-        transition={returning ? SHRINK : SPRING}
-        reducedMotion="user"
-      >
-        <div className="pgrid">
-          {projects.map((project) => (
-            <m.article
-              key={project.slug}
-              layoutId={`pcard-${project.slug}`}
-              layoutCrossfade={false}
-              className="pcard"
-              style={{
-                borderRadius: 8,
-                zIndex: returning === project.slug ? 30 : undefined,
+    <MotionConfig transition={SPRING}>
+      <div className="pgrid">
+        {projects.map((project) => (
+          <m.article
+            key={project.slug}
+            layoutId={`pcard-${project.slug}`}
+            layoutCrossfade={false}
+            className="pcard"
+            style={{
+              borderRadius: 8,
+              zIndex: returning === project.slug ? 30 : undefined,
+            }}
+            onLayoutAnimationComplete={() =>
+              setReturning((slug) => (slug === project.slug ? null : slug))
+            }
+            onClick={() => setActive(project.slug)}
+            // The same slight zoom as the off the grid tiles on the home page.
+            whileHover={{ scale: 1.03, transition: HOVER }}
+            onPointerEnter={() => preloadPreview(project)}
+            onFocus={() => preloadPreview(project)}
+          >
+            <button
+              type="button"
+              className="pcard-trigger"
+              aria-haspopup="dialog"
+              aria-label={`Open ${project.name} details`}
+              ref={(node) => {
+                if (node) triggers.current.set(project.slug, node);
+                else triggers.current.delete(project.slug);
               }}
-              onLayoutAnimationComplete={() =>
-                setReturning((slug) => (slug === project.slug ? null : slug))
-              }
-              onClick={() => setActive(project.slug)}
-              // The same slight zoom as the off the grid tiles on the home page.
-              whileHover={{ scale: 1.03, transition: HOVER }}
-              onPointerEnter={() => preloadPreview(project)}
-              onFocus={() => preloadPreview(project)}
-            >
-              <button
-                type="button"
-                className="pcard-trigger"
-                aria-haspopup="dialog"
-                aria-label={`Open ${project.name} details`}
-                ref={(node) => {
-                  if (node) triggers.current.set(project.slug, node);
-                  else triggers.current.delete(project.slug);
-                }}
-              />
-              <div className="body">
-                <m.h3
-                  layoutId={`pcard-title-${project.slug}`}
-                  layoutCrossfade={false}
-                >
-                  <span className="pcard-name">
-                    {project.name}
-                    {project.inDevelopment ? <Anvil /> : null}
-                  </span>{" "}
-                  <StatusPill status={project.status} />
-                </m.h3>
-                <p>{project.dek}</p>
-                <TechRow stack={project.stack} limit={6} />
-                <Links project={project} />
-              </div>
-            </m.article>
-          ))}
-        </div>
-        {open ? <div className="pcard-backdrop" /> : null}
-        <AnimatePresence>
-          {open ? (
-            <Expanded
-              key={open.slug}
-              project={open}
-              stack={open.stack}
-              onClose={close}
             />
-          ) : null}
-        </AnimatePresence>
-      </MotionConfig>
-    </LazyMotion>
+            <div className="body">
+              <m.h3
+                layoutId={`pcard-title-${project.slug}`}
+                layoutCrossfade={false}
+              >
+                <span className="pcard-name">
+                  {project.name}
+                  {project.inDevelopment ? <Anvil /> : null}
+                </span>{" "}
+                <StatusPill status={project.status} />
+              </m.h3>
+              <p>{project.dek}</p>
+              <TechRow stack={project.stack} limit={6} />
+              <Links project={project} />
+            </div>
+          </m.article>
+        ))}
+      </div>
+      <AnimatePresence>
+        {open ? (
+          <m.div
+            key="backdrop"
+            className="pcard-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1, transition: FADE }}
+            exit={{ opacity: 0, transition: FADE }}
+          />
+        ) : null}
+      </AnimatePresence>
+      <AnimatePresence>
+        {open ? (
+          <Expanded
+            key={open.slug}
+            project={open}
+            stack={open.stack}
+            onClose={close}
+          />
+        ) : null}
+      </AnimatePresence>
+    </MotionConfig>
   );
 }
