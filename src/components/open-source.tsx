@@ -1,6 +1,7 @@
 import { GitMergeIcon, GitPullRequestIcon } from "@primer/octicons-react";
 import Image from "next/image";
 
+import { LiftLink } from "@/components/motion-links";
 import { SectionLabel } from "@/components/section-label";
 import {
   EXCLUDED_OWNERS,
@@ -75,7 +76,7 @@ export async function OpenSource() {
         <div className="os-orgs">
           <div className="os-avatars">
             {owners.slice(0, AVATARS).map((owner) => (
-              <a
+              <LiftLink
                 key={owner}
                 href={`https://github.com/${owner}`}
                 target="_blank"
@@ -89,7 +90,7 @@ export async function OpenSource() {
                   height={40}
                   unoptimized
                 />
-              </a>
+              </LiftLink>
             ))}
           </div>
           <p className="os-caption">

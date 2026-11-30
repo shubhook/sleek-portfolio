@@ -494,17 +494,14 @@ h1 {
   background: var(--chip);
 }
 
+/* Width, opacity and padding are animated by Motion (components/motion-links.tsx). */
 .repo-chip-name {
-  max-width: 0;
+  width: 0;
   overflow: hidden;
   white-space: nowrap;
   font-size: 12px;
   line-height: 16px;
   opacity: 0;
-  transition:
-    max-width 240ms cubic-bezier(0.23, 1, 0.32, 1),
-    opacity 160ms ease,
-    padding 240ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .repo-chip:hover,
@@ -512,18 +509,7 @@ h1 {
   border-color: var(--line-strong);
 }
 
-.repo-chip:hover .repo-chip-name,
-.repo-chip:focus-visible .repo-chip-name {
-  max-width: 200px;
-  padding: 0 4px 0 8px;
-  opacity: 1;
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .repo-chip-name {
-    transition: none;
-  }
-}
 
 .job:hover .org-name {
   text-decoration: underline;
@@ -1531,12 +1517,10 @@ h1 {
   margin-left: -8px;
   border-radius: 8px;
   box-shadow: 0 0 0 2px var(--bg);
-  transition: transform 160ms ease;
 }
 
 .os-avatars a:hover {
   position: relative;
-  transform: translateY(-2px);
 }
 
 .os-avatars img {

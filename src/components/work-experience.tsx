@@ -1,6 +1,7 @@
 import { MarkGithubIcon } from "@primer/octicons-react";
 import Image from "next/image";
 
+import { RepoChip } from "@/components/motion-links";
 import { SectionLabel } from "@/components/section-label";
 import { getPullRequests } from "@/lib/open-source";
 import { SITE } from "@/lib/site";
@@ -42,9 +43,9 @@ export async function WorkExperience() {
           <div className="roleline repo-line">
             {repos.size > 0 ? "Contributed in" : "Contributor"}
             {[...repos.values()].map(({ owner, repo }) => (
-              <a
+              <RepoChip
                 key={`${owner}/${repo}`}
-                className="repo-chip"
+                name={repo}
                 href={`https://github.com/${owner}/${repo}`}
                 target="_blank"
                 rel="noreferrer"
@@ -57,8 +58,7 @@ export async function WorkExperience() {
                   height={20}
                   unoptimized
                 />
-                <span className="repo-chip-name">{repo}</span>
-              </a>
+              </RepoChip>
             ))}
           </div>
         </div>
