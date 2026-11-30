@@ -1,13 +1,9 @@
 import {
-  ChatsCircle,
-  Code,
   EnvelopeSimple,
   GithubLogo,
-  Lightbulb,
   LinkedinLogo,
   XLogo,
 } from "@phosphor-icons/react/dist/ssr";
-import type { Icon } from "@phosphor-icons/react";
 import Image from "next/image";
 import { siBuymeacoffee } from "simple-icons";
 
@@ -20,13 +16,6 @@ import { StatusPill } from "@/components/status-pill";
 import { WORK } from "@/lib/content";
 import { getPosts } from "@/lib/posts";
 import { SITE } from "@/lib/site";
-
-// One icon per work row, keyed by org name.
-const WORK_ICON: Record<string, Icon> = {
-  Helm: Code,
-  Huddle: ChatsCircle,
-  SkillSync: Lightbulb,
-};
 
 export default function HomePage() {
   const posts = getPosts();
@@ -101,7 +90,6 @@ export default function HomePage() {
           linkLabel="All projects"
         />
         {WORK.map((job) => {
-          const JobIcon = WORK_ICON[job.org] ?? Code;
           return (
             <a
               className="job"
@@ -110,9 +98,6 @@ export default function HomePage() {
               target="_blank"
               rel="noreferrer"
             >
-              <span className="row-icon" aria-hidden>
-                <JobIcon size={16} />
-              </span>
               <div>
                 <div className="org">
                   <span className="org-name">{job.org}</span>
