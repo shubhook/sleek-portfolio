@@ -1359,20 +1359,12 @@ h1 {
   gap: 3px;
 }
 
+/* Cells start hidden; Motion grows them in when the graph scrolls into view. */
 .heat-cell {
   width: 100%;
   aspect-ratio: 1;
   border-radius: 2px;
   opacity: 0;
-  scale: 0.6;
-  transition-property: opacity, scale;
-  transition-duration: 300ms;
-  transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.heat-grid[data-shown="true"] .heat-cell {
-  opacity: 1;
-  scale: 1;
 }
 
 .heat-cell:hover {
@@ -1380,13 +1372,6 @@ h1 {
   outline-offset: 1px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .heat-cell {
-    opacity: 1;
-    scale: 1;
-    transition: none;
-  }
-}
 
 .heat-l0 {
   background: color-mix(in oklab, var(--ink) 7%, transparent);
