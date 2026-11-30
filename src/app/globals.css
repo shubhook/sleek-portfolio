@@ -1052,8 +1052,6 @@ h1 {
   height: calc(112px + env(safe-area-inset-bottom));
   padding-bottom: calc(16px + env(safe-area-inset-bottom));
   pointer-events: none;
-  opacity: 0;
-  transition: opacity 200ms ease;
 }
 
 .reading::before {
@@ -1077,10 +1075,6 @@ h1 {
   mask-image: linear-gradient(to top, rgb(0 0 0 / 1) 0%, rgb(0 0 0 / 1) 30%, rgb(0 0 0 / 0.85) 45%, rgb(0 0 0 / 0.6) 60%, rgb(0 0 0 / 0.35) 75%, rgb(0 0 0 / 0.12) 88%, rgb(0 0 0 / 0) 100%);
 }
 
-.reading.shown {
-  opacity: 1;
-}
-
 .reading-pill {
   position: relative;
   display: flex;
@@ -1091,12 +1085,6 @@ h1 {
   border-radius: 6px;
   background: var(--paper);
   border: 1px solid var(--line);
-  transform: translateY(8px);
-  transition: transform 200ms ease;
-}
-
-.reading.shown .reading-pill {
-  transform: none;
 }
 
 .reading-track {
@@ -1122,13 +1110,6 @@ h1 {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
   text-align: right;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reading,
-  .reading-pill {
-    transition: none;
-  }
 }
 
 .pcard-backdrop {
