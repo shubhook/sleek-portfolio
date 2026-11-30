@@ -1408,16 +1408,18 @@ h1 {
   background: var(--heat);
 }
 
-/* Off the grid: a bento grid. Watching is the large tile; reading and playing stack beside it. */
+/* Off the grid: a bento grid. Each tile is the entry's image as a full banner, with the
+   title in a dark strip along the bottom. Text on the strip stays light in both themes. */
 .otg-grid {
   display: grid;
   grid-template-columns: 2fr 1fr;
-  grid-auto-rows: auto;
+  grid-auto-rows: 200px;
   gap: 12px;
 }
 
 .otg-grid[data-count="1"] {
   grid-template-columns: 1fr;
+  grid-auto-rows: 320px;
 }
 
 .otg-grid[data-count="3"] .otg-tile:first-child {
@@ -1425,41 +1427,33 @@ h1 {
 }
 
 .otg-tile {
-  display: flex;
-  flex-direction: column;
-  padding: 8px;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-  background: var(--paper);
-  color: inherit;
-  text-decoration: none;
-  transition: border-color 160ms ease;
-}
-
-a.otg-tile:hover {
-  border-color: var(--line-strong);
-}
-
-.otg-media {
   position: relative;
-  flex: 1;
-  min-height: 120px;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-radius: 4px;
-  background: var(--chip);
-}
-
-.otg-media img {
-  object-fit: cover;
-}
-
-.otg-caption {
   display: flex;
   align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 8px 4px;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--chip);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.otg-tile img {
+  object-fit: cover;
+  transition: scale 400ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.otg-tile:hover img {
+  scale: 1.03;
+}
+
+.otg-strip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 32px 16px 12px;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.6) 60%, transparent);
 }
 
 .otg-label {
@@ -1467,32 +1461,26 @@ a.otg-tile:hover {
   font-size: 12px;
   line-height: 16px;
   text-transform: lowercase;
-  color: var(--faint);
+  color: rgb(255 255 255 / 0.7);
 }
 
 .otg-title {
   margin-top: 4px;
   font-size: 16px;
   line-height: 24px;
-  font-weight: 500;
-  color: var(--ink);
+  font-weight: 600;
 }
 
 .otg-note {
-  font-size: 16px;
-  line-height: 24px;
-  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+  color: rgb(255 255 255 / 0.7);
 }
 
-.otg-arrow {
-  flex-shrink: 0;
-  margin-bottom: 4px;
-  color: var(--muted);
-  transition: color 160ms ease;
-}
-
-a.otg-tile:hover .otg-arrow {
-  color: var(--ink);
+@media (prefers-reduced-motion: reduce) {
+  .otg-tile img {
+    transition: none;
+  }
 }
 
 @media (max-width: 640px) {
@@ -1501,60 +1489,63 @@ a.otg-tile:hover .otg-arrow {
   }
 
   .otg-grid[data-count="3"] .otg-tile:first-child {
-    grid-row: auto;
+    grid-row: span 1;
   }
 }
 
-/* Off the grid page: one list per kind, each row a small image with title and note. */
-.otg-list.section {
-  margin-top: 48px;
+/* Off the grid pages: a cover grid with the title under each cover. */
+.otg-covers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 24px;
+  margin-top: 32px;
 }
 
-.otg-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 8px 0;
-  color: inherit;
-  text-decoration: none;
+.otg-covers[data-kind="games"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.otg-thumb {
+.otg-cover-image {
   position: relative;
-  flex-shrink: 0;
-  width: 64px;
-  height: 40px;
+  display: block;
+  aspect-ratio: 2 / 3;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: 8px;
   background: var(--chip);
 }
 
-.otg-thumb img {
+.otg-covers[data-kind="games"] .otg-cover-image {
+  aspect-ratio: 16 / 9;
+}
+
+.otg-cover-image img {
   object-fit: cover;
 }
 
-.otg-row-title {
+.otg-cover-title {
   display: block;
-  font-size: 16px;
-  line-height: 24px;
-  font-weight: 500;
-}
-
-a.otg-row:hover .otg-row-title {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.otg-row-note {
-  display: block;
+  margin-top: 12px;
   font-size: 16px;
   line-height: 24px;
   color: var(--muted);
 }
 
-.otg-empty {
-  margin-top: 32px;
-  color: var(--muted);
+.otg-cover-note {
+  display: block;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--faint);
+}
+
+@media (max-width: 640px) {
+  .otg-covers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+
+  .otg-covers[data-kind="games"] {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Open source: avatars of every account I have shipped into, then recent PRs in one card. */
