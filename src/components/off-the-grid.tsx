@@ -2,13 +2,12 @@ import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 
 import { SectionLabel } from "@/components/section-label";
-import { type GridItem, OFF_THE_GRID } from "@/lib/off-the-grid";
-
-const SLOTS = [
-  { key: "watching", label: "Watching" },
-  { key: "reading", label: "Reading" },
-  { key: "playing", label: "Playing now" },
-] as const;
+import {
+  GRID_SLOTS,
+  gridCount,
+  type GridItem,
+  OFF_THE_GRID,
+} from "@/lib/off-the-grid";
 
 function Tile({
   item,
@@ -61,15 +60,20 @@ function Tile({
 }
 
 export function OffTheGrid() {
-  const tiles = SLOTS.flatMap(({ key, label }) => {
-    const item = OFF_THE_GRID[key];
+  const tiles = GRID_SLOTS.flatMap(({ key, label }) => {
+    const item = OFF_THE_GRID[key][0];
     return item ? [{ key, label, item }] : [];
   });
   if (tiles.length === 0) return null;
 
   return (
     <section className="section">
-      <SectionLabel title="Off the grid" />
+      <SectionLabel
+        title="Off the grid"
+        count={gridCount()}
+        href="/off-the-grid"
+        linkLabel="All"
+      />
       <div className="otg-grid" data-count={tiles.length}>
         {tiles.map(({ key, label, item }) => (
           <Tile key={key} item={item} label={label} slot={key} />

@@ -1505,6 +1505,58 @@ a.otg-tile:hover .otg-arrow {
   }
 }
 
+/* Off the grid page: one list per kind, each row a small image with title and note. */
+.otg-list.section {
+  margin-top: 48px;
+}
+
+.otg-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.otg-thumb {
+  position: relative;
+  flex-shrink: 0;
+  width: 64px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--chip);
+}
+
+.otg-thumb img {
+  object-fit: cover;
+}
+
+.otg-row-title {
+  display: block;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+}
+
+a.otg-row:hover .otg-row-title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.otg-row-note {
+  display: block;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--muted);
+}
+
+.otg-empty {
+  margin-top: 32px;
+  color: var(--muted);
+}
+
 /* Open source: avatars of every account I have shipped into, then recent PRs in one card. */
 .os-orgs {
   display: flex;

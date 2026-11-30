@@ -1,9 +1,9 @@
-// What I'm watching, reading and playing right now, shown as the "off the grid" section on
-// the home page. Edit this file by hand.
+// Films and series I've watched, books I've read and games I've played. This file is the
+// only source: edit it by hand. Each list is newest first. The home page shows the first
+// entry of each list as a bento tile; /off-the-grid shows every entry.
 //
-// Images: put the file in public/off-the-grid/ and write its name here, for example
-// "dune.jpg". Wide images (16:9) suit watching and playing; a portrait cover suits reading.
-// Leave a slot as null to hide its tile. The section is hidden when all three are null.
+// Images: put the file in public/off-the-grid/ and write its name here, e.g. "dune.jpg".
+// Wide images (16:9) suit watching and playing; a portrait cover suits reading.
 
 export type GridItem = {
   title: string;
@@ -16,11 +16,21 @@ export type GridItem = {
 };
 
 export const OFF_THE_GRID: {
-  watching: GridItem | null;
-  reading: GridItem | null;
-  playing: GridItem | null;
+  watching: GridItem[];
+  reading: GridItem[];
+  playing: GridItem[];
 } = {
-  watching: null,
-  reading: null,
-  playing: null,
+  watching: [],
+  reading: [],
+  playing: [],
 };
+
+export const GRID_SLOTS = [
+  { key: "watching", label: "Watching", heading: "Watched" },
+  { key: "reading", label: "Reading", heading: "Read" },
+  { key: "playing", label: "Playing now", heading: "Played" },
+] as const;
+
+export function gridCount() {
+  return GRID_SLOTS.reduce((sum, { key }) => sum + OFF_THE_GRID[key].length, 0);
+}
