@@ -65,7 +65,7 @@ export default function HomePage() {
           <LinkedinLogo size={16} /> LinkedIn
         </a>
         <a
-          className="btn coffee"
+          className="btn"
           href={SITE.buyMeACoffee}
           target="_blank"
           rel="noreferrer"
