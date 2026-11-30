@@ -9,7 +9,7 @@ export function SectionLabel({
   linkLabel,
 }: {
   title: string;
-  count?: number;
+  count?: number | string;
   href?: string;
   linkLabel?: string;
 }) {
@@ -17,7 +17,11 @@ export function SectionLabel({
     <div className="section-label">
       <h2>
         {title}
-        {count != null ? <span className="count">{String(count).padStart(2, "0")}</span> : null}
+        {count != null ? (
+          <span className="count">
+            {typeof count === "number" ? String(count).padStart(2, "0") : count}
+          </span>
+        ) : null}
       </h2>
       {href && linkLabel ? (
         <Link className="section-more" href={href}>

@@ -83,3 +83,23 @@ export async function getPullRequests(
     (a, b) => rank(a) - rank(b) || group(a) - group(b) || b.date.localeCompare(a.date),
   );
 }
+
+export type DiffStat = { additions: number; deletions: number };
+
+// Lines added and removed in one PR. The search API leaves these out, so each PR needs its own call.
+export async function getDiffStat(pr: PullRequest): Promise<DiffStat | null> {
+  const headers: HeadersInit = {
+    Accept: "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28",
+  };
+  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  const res = await fetch(`https://api.github.com/repos/${pr.owner}/${pr.repo}/pulls/${pr.number}`, {
+    headers,
+    next: { revalidate: REVALIDATE },
+    signal: AbortSignal.timeout(5000),
+  }).catch(() => null);
+  if (!res?.ok) return null;
+  const data = (await res.json().catch(() => null)) as Partial<DiffStat> | null;
+  if (typeof data?.additions !== "number" || typeof data?.deletions !== "number") return null;
+  return { additions: data.additions, deletions: data.deletions };
+}

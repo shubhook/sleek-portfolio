@@ -37,6 +37,8 @@
   --heat-4: var(--ink);
   --pr-merged: #8250df;
   --pr-open: #1a7f37;
+  --diff-add: #1a7f37;
+  --diff-del: #cf222e;
   --background: var(--bg);
   --foreground: var(--ink);
 }
@@ -62,6 +64,8 @@
   --heat-4: var(--ink);
   --pr-merged: #a371f7;
   --pr-open: #3fb950;
+  --diff-add: #86c99a;
+  --diff-del: #e59a92;
 }
 
 @theme inline {
@@ -438,7 +442,6 @@ h1 {
 }
 
 .home-page .job .roleline,
-.home-page .pr-repo,
 .post-row .dek {
   color: var(--summary);
 }
@@ -1360,88 +1363,144 @@ h1 {
   opacity: 1;
 }
 
-.pr {
+/* Open source: avatars of every account I have shipped into, then recent PRs in one card. */
+.os-orgs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.os-avatars {
+  display: flex;
+  padding-left: 8px;
+}
+
+.os-avatars a {
+  margin-left: -8px;
+  border-radius: 8px;
+  box-shadow: 0 0 0 2px var(--bg);
+  transition: transform 160ms ease;
+}
+
+.os-avatars a:hover {
+  position: relative;
+  transform: translateY(-2px);
+}
+
+.os-avatars img {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--chip);
+}
+
+.os-caption {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--muted);
+}
+
+.os-name {
+  color: var(--ink);
+}
+
+.os-list {
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.os-row {
   display: grid;
-  grid-template-columns: 16px 1fr auto;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
   column-gap: 12px;
-  padding: 12px 0;
+  align-items: center;
+  padding: 12px;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 160ms ease;
 }
 
-.pr-icon {
-  margin-top: 4px;
+.os-row:hover {
+  background: var(--soft);
 }
 
-.pr-icon.merged {
-  fill: var(--pr-merged);
+.os-owner {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--chip);
 }
 
-.pr-icon.open {
-  fill: var(--pr-open);
-}
-
-.pr-main {
+.os-main {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
 }
 
-.pr-title {
+.os-title {
   font-size: 16px;
   line-height: 24px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: inherit;
-  text-decoration: none;
-  overflow-wrap: anywhere;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.pr-title:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.pr-repo {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 4px;
+.os-meta,
+.os-date,
+.os-all {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 12px;
   line-height: 20px;
   color: var(--muted);
 }
 
-.pr-repo img {
-  border-radius: 4px;
-  background: var(--chip);
+.os-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
-.pr-repo a {
-  color: inherit;
+.os-add {
+  color: var(--diff-add);
+}
+
+.os-del {
+  color: var(--diff-del);
+}
+
+.os-date {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.os-all {
+  display: inline-block;
+  margin-top: 16px;
+  font-family: var(--font-geist), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
   text-decoration: none;
+  transition: color 160ms ease;
 }
 
-.pr-repo a:hover {
+.os-all:hover {
   color: var(--ink);
 }
 
-.pr .when {
-  font-size: 12px;
-  line-height: 24px;
-  color: var(--muted);
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
 @media (max-width: 640px) {
-  .pr {
-    grid-template-columns: 16px 1fr;
+  .os-row {
+    grid-template-columns: 32px minmax(0, 1fr);
+    align-items: start;
   }
 
-  .pr .when {
+  .os-date {
     grid-column: 2;
-    text-align: left;
-    line-height: 20px;
-    margin-top: 4px;
   }
 }
 
