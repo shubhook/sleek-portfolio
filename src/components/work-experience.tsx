@@ -1,4 +1,4 @@
-import { GithubLogo } from "@phosphor-icons/react/dist/ssr";
+import { MarkGithubIcon } from "@primer/octicons-react";
 
 import { SectionLabel } from "@/components/section-label";
 import { getPullRequests } from "@/lib/open-source";
@@ -21,7 +21,7 @@ export async function WorkExperience() {
         rel="noreferrer"
       >
         <span className="row-icon" aria-hidden>
-          <GithubLogo size={16} weight="fill" />
+          <MarkGithubIcon size={20} />
         </span>
         <div>
           <div className="org">

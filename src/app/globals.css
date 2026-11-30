@@ -456,6 +456,10 @@ h1 {
   color: var(--ink);
 }
 
+.row-icon svg {
+  fill: currentColor;
+}
+
 .job:hover .org-name {
   text-decoration: underline;
   text-underline-offset: 3px;
