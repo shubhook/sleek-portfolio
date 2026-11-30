@@ -130,13 +130,13 @@ export const OFF_THE_GRID: Record<GridKey, GridItem[]> = {
     },
   ],
   playing: [
-    { title: "Grand Theft Auto V", image: "gta-v.jpg" },
-    { title: "Rocket League", image: "rocket-league.jpg" },
-    { title: "Minecraft", image: "minecraft.jpg" },
-    { title: "Call of Duty", image: "call-of-duty.jpg" },
-    { title: "Need for Speed: Most Wanted", image: "nfs-most-wanted.jpg" },
-    { title: "Grand Theft Auto: San Andreas", image: "gta-san-andreas.jpg" },
-    { title: "Grand Theft Auto: Vice City", image: "gta-vice-city.jpg" },
+    { title: "Grand Theft Auto V", image: "gta-v-cover.jpg" },
+    { title: "Rocket League", image: "rocket-league-cover.jpg" },
+    { title: "Minecraft", image: "minecraft-cover.jpg" },
+    { title: "Call of Duty", image: "call-of-duty-cover.jpg" },
+    { title: "Need for Speed: Most Wanted", image: "nfs-most-wanted-cover.jpg" },
+    { title: "Grand Theft Auto: San Andreas", image: "gta-san-andreas-cover.jpg" },
+    { title: "Grand Theft Auto: Vice City", image: "gta-vice-city-cover.jpg" },
   ],
 };
 

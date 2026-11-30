@@ -37,11 +37,7 @@ export default async function OffTheGridKindPage({ params }: Props) {
                 src={`/off-the-grid/${item.image}`}
                 alt=""
                 fill
-                sizes={
-                  kind.slug === "games"
-                    ? "(max-width: 640px) 100vw, 360px"
-                    : "(max-width: 640px) 50vw, 180px"
-                }
+                sizes="(max-width: 640px) 50vw, 180px"
                 loading={index < 4 ? "eager" : "lazy"}
               />
             </span>
