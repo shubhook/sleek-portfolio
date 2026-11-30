@@ -1444,6 +1444,14 @@ h1 {
   color: rgb(255 255 255 / 0.7);
 }
 
+/* On small screens the tiles start their slide-in just off the edge of the page; clip that
+   so it never makes the page scroll sideways. */
+@media (max-width: 760px) {
+  .otg-grid {
+    overflow-x: clip;
+  }
+}
+
 @media (max-width: 480px) {
   .otg-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1769,4 +1777,59 @@ h1 {
   mix-blend-mode: normal;
   height: 100%;
   overflow: clip;
+}
+
+/* Phones and small screens only. Nothing in here changes the desktop layout. */
+@media (max-width: 640px) {
+  /* Labels like "contributions / 1,010 in the last year" wrap as whole pieces. */
+  .section-label {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .section-label h2 {
+    white-space: nowrap;
+  }
+
+  /* Work row: the date moves under the text instead of squeezing it. */
+  .job.has-icon {
+    grid-template-columns: 48px 1fr;
+    align-items: start;
+  }
+
+  .job.has-icon .when {
+    grid-column: 2;
+    text-align: left;
+  }
+
+  /* Pull request card: less padding, and the repo name shortens before the line counts wrap. */
+  .os-list {
+    padding: 4px;
+  }
+
+  .os-row {
+    column-gap: 12px;
+    padding: 12px 8px;
+  }
+
+  .os-meta {
+    flex-wrap: nowrap;
+  }
+
+  .os-meta > span:first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .os-meta > span:not(:first-child) {
+    flex-shrink: 0;
+  }
+
+  /* A bigger close button on the project panel for thumbs. */
+  .pcard-close {
+    width: 36px;
+    height: 36px;
+  }
 }
