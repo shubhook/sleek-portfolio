@@ -30,6 +30,11 @@ const SHRINK = {
   duration: 0.1,
   ease: [0.4, 0, 0.2, 1],
 } as const;
+const HOVER = {
+  type: "tween",
+  duration: 0.4,
+  ease: [0.23, 1, 0.32, 1],
+} as const;
 
 type Props = {
   projects: Project[];
@@ -235,6 +240,8 @@ export function ProjectIndex({ projects }: Props) {
                 setReturning((slug) => (slug === project.slug ? null : slug))
               }
               onClick={() => setActive(project.slug)}
+              // The same slight zoom as the off the grid tiles on the home page.
+              whileHover={{ scale: 1.03, transition: HOVER }}
               onPointerEnter={() => preloadPreview(project)}
               onFocus={() => preloadPreview(project)}
             >
