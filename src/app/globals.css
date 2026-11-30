@@ -201,22 +201,26 @@ button:focus-visible {
   flex-shrink: 0;
 }
 
+/* Flat buttons: one solid fill and a same-color border, no shadows or highlights. */
 .pill,
 .btn.soft {
   background: var(--soft);
-  border: 1px solid rgba(0, 0, 0, 0.04);
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  border-color: var(--soft);
   color: var(--muted);
 }
 
-.dark .pill,
-.dark .btn.soft {
-  border-color: rgba(255, 255, 255, 0.04);
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+.search:hover,
+.icon-btn:hover,
+.btn:hover,
+.pill:hover {
+  background: var(--soft);
+  color: var(--ink);
+}
+
+.pill:hover,
+.btn.soft:hover {
+  background: var(--line);
+  border-color: var(--line);
 }
 
 .pill.on,
@@ -226,7 +230,6 @@ button:focus-visible {
   background: var(--accent);
   color: var(--accent-ink);
   border-color: var(--accent);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
 .search {
@@ -265,11 +268,15 @@ button:focus-visible {
   border-radius: 6px;
 }
 
-.btn.solid {
+.btn.solid,
+.btn.solid:hover {
   background: var(--ink);
   color: var(--bg);
   border-color: var(--ink);
-  box-shadow: none;
+}
+
+.btn.solid:hover {
+  opacity: 0.9;
 }
 
 .pills {
@@ -952,15 +959,6 @@ h1 {
 /* Live is the inverted primary (--ink on --bg, so it flips with the theme). Code stays quiet. */
 .pcard-links .btn.solid {
   transition: opacity 150ms ease;
-}
-
-.pcard-links .btn.solid:hover {
-  opacity: 0.9;
-}
-
-.pcard-links .btn.soft {
-  border-color: var(--line);
-  color: var(--muted);
 }
 
 /* A band along the bottom of the screen. Text blurs and fades into the page before it reaches the pill. */
