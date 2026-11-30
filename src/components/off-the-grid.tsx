@@ -1,8 +1,4 @@
-import type * as React from "react";
-import Image from "next/image";
-import { Link } from "next-view-transitions";
-
-import { Reveal } from "@/components/reveal";
+import { OffTheGridTiles } from "@/components/off-the-grid-tiles";
 import { SectionLabel } from "@/components/section-label";
 import { GRID_KINDS, OFF_THE_GRID } from "@/lib/off-the-grid";
 
@@ -12,45 +8,26 @@ import { GRID_KINDS, OFF_THE_GRID } from "@/lib/off-the-grid";
 export function OffTheGrid() {
   const tiles = GRID_KINDS.flatMap((kind) => {
     const item = OFF_THE_GRID[kind.key][0];
-    return item ? [{ kind, item }] : [];
+    if (!item) return [];
+    return [
+      {
+        key: kind.key,
+        href: `/off-the-grid/${kind.slug}`,
+        label: `${item.now ? kind.now : kind.last} / ${OFF_THE_GRID[kind.key].length}`,
+        title: item.title,
+        note: item.note,
+        image: item.image,
+        wide: kind.key === "watching",
+        ariaLabel: `${kind.title}: ${item.title}`,
+      },
+    ];
   });
   if (tiles.length === 0) return null;
 
   return (
     <section className="section">
       <SectionLabel title="Off the grid" />
-      <Reveal className="otg-grid" data-count={tiles.length}>
-        {tiles.map(({ kind, item }, index) => (
-          <Link
-            key={kind.key}
-            className={
-              kind.key === "watching" ? "otg-tile otg-wide" : "otg-tile"
-            }
-            href={`/off-the-grid/${kind.slug}`}
-            style={{ "--i": index } as React.CSSProperties}
-            aria-label={`${kind.title}: ${item.title}`}
-          >
-            <Image
-              src={`/off-the-grid/${item.image}`}
-              alt=""
-              fill
-              sizes={
-                kind.key === "watching"
-                  ? "(max-width: 480px) 100vw, 560px"
-                  : "(max-width: 480px) 50vw, 200px"
-              }
-            />
-            <span className="otg-strip">
-              <span className="otg-label">
-                {item.now ? kind.now : kind.last} /{" "}
-                {OFF_THE_GRID[kind.key].length}
-              </span>
-              <span className="otg-title">{item.title}</span>
-              {item.note ? <span className="otg-note">{item.note}</span> : null}
-            </span>
-          </Link>
-        ))}
-      </Reveal>
+      <OffTheGridTiles tiles={tiles} />
     </section>
   );
 }

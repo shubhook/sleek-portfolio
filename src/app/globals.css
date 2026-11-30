@@ -1393,45 +1393,58 @@ h1 {
   background: var(--heat);
 }
 
-/* Off the grid: a bento grid. Each tile is the entry's image as a full banner, with the
-   title in a dark strip along the bottom. Text on the strip stays light in both themes. */
-/* Watching is the large tile on the left; the book and game covers stack on the right,
-   each shown in full at 2:3. */
+/* Off the grid: a bento grid. Watching is the large tile on the left; the book and game
+   covers stack on the right, each shown in full at 2:3. Each tile is the entry's image with
+   the title in a dark strip along the bottom; text on the strip stays light in both themes.
+   Motion runs the slide-in and the image zoom (components/off-the-grid-tiles.tsx). */
 .otg-grid {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
   gap: 12px;
 }
 
-.otg-tile.otg-wide {
-  grid-row: span 2;
-}
-
 .otg-tile {
   position: relative;
-  display: flex;
-  align-items: flex-end;
   overflow: hidden;
   border-radius: 8px;
   aspect-ratio: 2 / 3;
   border: 1px solid var(--line);
   background: var(--chip);
-  color: #ffffff;
+  transition: border-color 160ms ease;
+}
+
+.otg-tile:hover {
+  border-color: var(--line-strong);
 }
 
 .otg-tile.otg-wide {
+  grid-row: span 2;
   aspect-ratio: auto;
   min-height: 200px;
+}
+
+.otg-link {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  color: #ffffff;
   text-decoration: none;
 }
 
-.otg-tile img {
-  object-fit: cover;
-  transition: scale 400ms cubic-bezier(0.23, 1, 0.32, 1);
+.otg-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: inherit;
 }
 
-.otg-tile:hover img {
-  scale: 1.03;
+.otg-media {
+  position: absolute;
+  inset: 0;
+}
+
+.otg-media img {
+  object-fit: cover;
 }
 
 .otg-strip {
@@ -1462,39 +1475,6 @@ h1 {
   font-size: 12px;
   line-height: 16px;
   color: rgb(255 255 255 / 0.7);
-}
-
-/* Slide and snap in, once, when the grid scrolls into view: watching from the left, the
-   covers from the right, one after another. The curve overshoots slightly, then settles. */
-.otg-tile {
-  opacity: 0;
-  translate: 48px 0;
-  transition:
-    translate 700ms cubic-bezier(0.34, 1.45, 0.64, 1) calc(var(--i, 0) * 90ms),
-    opacity 300ms ease calc(var(--i, 0) * 90ms),
-    border-color 160ms ease;
-}
-
-.otg-tile.otg-wide {
-  translate: -48px 0;
-}
-
-.otg-grid[data-shown="true"] .otg-tile {
-  opacity: 1;
-  translate: 0 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .otg-tile img {
-    transition: none;
-  }
-
-  .otg-tile,
-  .otg-tile.otg-wide {
-    opacity: 1;
-    translate: none;
-    transition: none;
-  }
 }
 
 @media (max-width: 480px) {
