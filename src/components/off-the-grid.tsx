@@ -4,9 +4,9 @@ import { Link } from "next-view-transitions";
 import { SectionLabel } from "@/components/section-label";
 import { GRID_KINDS, OFF_THE_GRID } from "@/lib/off-the-grid";
 
-// Bento grid on the home page: a wide tile for what I'm watching and vertical tiles for the
-// latest book and game, each with its title in a strip along the bottom. Each tile opens
-// that kind's page.
+// Bento grid on the home page: a large tile for what I'm watching, with the latest book and
+// game stacked beside it as vertical covers. Each tile has its title in a strip along the
+// bottom and opens that kind's page.
 export function OffTheGrid() {
   const tiles = GRID_KINDS.flatMap((kind) => {
     const item = OFF_THE_GRID[kind.key][0];
@@ -33,8 +33,8 @@ export function OffTheGrid() {
               fill
               sizes={
                 kind.key === "watching"
-                  ? "(max-width: 480px) 100vw, 400px"
-                  : "(max-width: 480px) 50vw, 160px"
+                  ? "(max-width: 480px) 100vw, 560px"
+                  : "(max-width: 480px) 50vw, 200px"
               }
             />
             <span className="otg-strip">

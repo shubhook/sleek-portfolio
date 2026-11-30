@@ -1410,11 +1410,16 @@ h1 {
 
 /* Off the grid: a bento grid. Each tile is the entry's image as a full banner, with the
    title in a dark strip along the bottom. Text on the strip stays light in both themes. */
-/* Watching is a wide tile; books and games are vertical covers shown in full. */
+/* Watching is the large tile on the left; the book and game covers stack on the right,
+   each shown in full at 2:3. */
 .otg-grid {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) repeat(2, minmax(0, 2fr));
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
   gap: 12px;
+}
+
+.otg-tile.otg-wide {
+  grid-row: span 2;
 }
 
 .otg-tile {
@@ -1487,6 +1492,7 @@ h1 {
 
   .otg-tile.otg-wide {
     grid-column: 1 / -1;
+    grid-row: auto;
     aspect-ratio: 16 / 9;
   }
 }
