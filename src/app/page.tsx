@@ -118,7 +118,7 @@ export default function HomePage() {
           linkLabel="All writing"
         />
         {posts.slice(0, 3).map((post) => (
-          <PostRow post={post} key={post.slug} />
+          <PostRow post={post} key={post.slug} dek={false} />
         ))}
       </section>
       <OpenSource />
