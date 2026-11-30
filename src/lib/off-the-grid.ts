@@ -60,6 +60,7 @@ export const OFF_THE_GRID: Record<GridKey, GridItem[]> = {
       note: "2026",
       image: "spider-man-brand-new-day.jpg",
     },
+    { title: "Oppenheimer", note: "2023", image: "oppenheimer.jpg" },
     {
       title: "Thor: Love and Thunder",
       note: "2022",
@@ -71,6 +72,11 @@ export const OFF_THE_GRID: Record<GridKey, GridItem[]> = {
       image: "spider-man-no-way-home.jpg",
     },
     { title: "Avengers: Endgame", note: "2019", image: "avengers-endgame.jpg" },
+    {
+      title: "Jumanji: The Next Level",
+      note: "2019",
+      image: "jumanji-the-next-level.jpg",
+    },
     {
       title: "Avengers: Infinity War",
       note: "2018",
@@ -93,11 +99,22 @@ export const OFF_THE_GRID: Record<GridKey, GridItem[]> = {
     },
     { title: "Thor: Ragnarok", note: "2017", image: "thor-ragnarok.jpg" },
     {
+      title: "Jumanji: Welcome to the Jungle",
+      note: "2017",
+      image: "jumanji-welcome-to-the-jungle.jpg",
+    },
+    {
       title: "Avengers: Age of Ultron",
       note: "2015",
       image: "avengers-age-of-ultron.jpg",
     },
     { title: "Ant-Man", note: "2015", image: "ant-man.jpg" },
+    { title: "Interstellar", note: "2014", image: "interstellar.jpg" },
+    {
+      title: "The Amazing Spider-Man 2",
+      note: "2014",
+      image: "the-amazing-spider-man-2.jpg",
+    },
     {
       title: "Thor: The Dark World",
       note: "2013",
@@ -109,15 +126,31 @@ export const OFF_THE_GRID: Record<GridKey, GridItem[]> = {
       note: "2012",
       image: "the-dark-knight-rises.jpg",
     },
+    {
+      title: "The Amazing Spider-Man",
+      note: "2012",
+      image: "the-amazing-spider-man.jpg",
+    },
     { title: "Thor", note: "2011", image: "thor.jpg" },
+    { title: "Inception", note: "2010", image: "inception.jpg" },
     { title: "The Dark Knight", note: "2008", image: "the-dark-knight.jpg" },
     {
       title: "The Incredible Hulk",
       note: "2008",
       image: "the-incredible-hulk.jpg",
     },
+    { title: "The Prestige", note: "2006", image: "the-prestige.jpg" },
     { title: "Batman Begins", note: "2005", image: "batman-begins.jpg" },
     { title: "Hulk", note: "2003", image: "hulk.jpg" },
+    { title: "Memento", note: "2000", image: "memento.jpg" },
+    { title: "Fight Club", note: "1999", image: "fight-club.jpg" },
+    { title: "Jumanji", note: "1995", image: "jumanji.jpg" },
+    { title: "The Godfather", note: "1972", image: "the-godfather.jpg" },
+    {
+      title: "Solo Leveling",
+      note: "Series, two seasons",
+      image: "solo-leveling.jpg",
+    },
     { title: "Suits", note: "Series", image: "suits.jpg" },
   ],
   reading: [
@@ -134,8 +167,14 @@ export const OFF_THE_GRID: Record<GridKey, GridItem[]> = {
     { title: "Rocket League", image: "rocket-league-cover.jpg" },
     { title: "Minecraft", image: "minecraft-cover.jpg" },
     { title: "Call of Duty", image: "call-of-duty-cover.jpg" },
-    { title: "Need for Speed: Most Wanted", image: "nfs-most-wanted-cover.jpg" },
-    { title: "Grand Theft Auto: San Andreas", image: "gta-san-andreas-cover.jpg" },
+    {
+      title: "Need for Speed: Most Wanted",
+      image: "nfs-most-wanted-cover.jpg",
+    },
+    {
+      title: "Grand Theft Auto: San Andreas",
+      image: "gta-san-andreas-cover.jpg",
+    },
     { title: "Grand Theft Auto: Vice City", image: "gta-vice-city-cover.jpg" },
   ],
 };
