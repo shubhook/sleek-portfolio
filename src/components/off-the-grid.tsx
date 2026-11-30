@@ -1,6 +1,8 @@
+import type * as React from "react";
 import Image from "next/image";
 import { Link } from "next-view-transitions";
 
+import { Reveal } from "@/components/reveal";
 import { SectionLabel } from "@/components/section-label";
 import { GRID_KINDS, OFF_THE_GRID } from "@/lib/off-the-grid";
 
@@ -17,14 +19,15 @@ export function OffTheGrid() {
   return (
     <section className="section">
       <SectionLabel title="Off the grid" />
-      <div className="otg-grid" data-count={tiles.length}>
-        {tiles.map(({ kind, item }) => (
+      <Reveal className="otg-grid" data-count={tiles.length}>
+        {tiles.map(({ kind, item }, index) => (
           <Link
             key={kind.key}
             className={
               kind.key === "watching" ? "otg-tile otg-wide" : "otg-tile"
             }
             href={`/off-the-grid/${kind.slug}`}
+            style={{ "--i": index } as React.CSSProperties}
             aria-label={`${kind.title}: ${item.title}`}
           >
             <Image
@@ -47,7 +50,7 @@ export function OffTheGrid() {
             </span>
           </Link>
         ))}
-      </div>
+      </Reveal>
     </section>
   );
 }
