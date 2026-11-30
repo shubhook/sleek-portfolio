@@ -24,6 +24,7 @@ export function PostRow({ post, meta = false }: { post: PostMeta; meta?: boolean
           </div>
         ) : null}
       </div>
+      {meta ? null : <span className="when">{post.dateLabel}</span>}
     </Link>
   );
 }

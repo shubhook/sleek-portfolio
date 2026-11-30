@@ -1,6 +1,7 @@
 import { GitMergeIcon, GitPullRequestIcon } from "@primer/octicons-react";
 import Image from "next/image";
 
+import { SectionLabel } from "@/components/section-label";
 import { getPullRequests, type PullRequest } from "@/lib/open-source";
 import { SITE } from "@/lib/site";
 
@@ -27,7 +28,7 @@ export async function OpenSource() {
 
   return (
     <section className="section">
-      <h2>Open source</h2>
+      <SectionLabel title="Open source" count={prs?.length} />
       {prs ? (
         prs.map((pr) => (
           <div className="pr" key={pr.url}>

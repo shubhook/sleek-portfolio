@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { Geist, Geist_Mono } from "next/font/google";
 import { ViewTransitions } from "next-view-transitions";
 
 import { Providers } from "@/components/providers";
@@ -9,11 +9,16 @@ import { getPosts } from "@/lib/posts";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
-const hanken = localFont({
-  src: "../fonts/HankenGrotesk.woff2",
-  variable: "--font-hanken",
+const geist = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist",
   display: "swap",
-  weight: "400 700",
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -39,7 +44,7 @@ const themeScript = `try{if(localStorage.theme==='dark')document.documentElement
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${hanken.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

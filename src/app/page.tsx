@@ -1,33 +1,50 @@
 import {
+  ChatsCircle,
+  Code,
   EnvelopeSimple,
   GithubLogo,
+  Lightbulb,
   LinkedinLogo,
   XLogo,
 } from "@phosphor-icons/react/dist/ssr";
+import type { Icon } from "@phosphor-icons/react";
 import Image from "next/image";
 import { siBuymeacoffee } from "simple-icons";
-import { Link } from "next-view-transitions";
 
 import { Anvil } from "@/components/anvil";
 import { Heatmap } from "@/components/heatmap";
 import { OpenSource } from "@/components/open-source";
 import { PostRow } from "@/components/post-row";
 import { QuoteCard } from "@/components/quote-card";
+import { SectionLabel } from "@/components/section-label";
 import { StatusPill } from "@/components/status-pill";
 import { WORK } from "@/lib/content";
 import { getPosts } from "@/lib/posts";
 import { SITE } from "@/lib/site";
 
+// One icon per work row, keyed by org name.
+const WORK_ICON: Record<string, Icon> = {
+  Helm: Code,
+  Huddle: ChatsCircle,
+  SkillSync: Lightbulb,
+};
+
 export default function HomePage() {
+  const posts = getPosts();
   return (
     <main className="home-page">
       <div className="hero">
-        <Image className="avatar" src="/avatar.jpg" alt="" width={72} height={72} loading="eager" />
+        <Image
+          className="avatar"
+          src="/avatar.jpg"
+          alt=""
+          width={72}
+          height={72}
+          loading="eager"
+        />
         <div>
           <h1>Shubham Khakha</h1>
-          <p className="role">
-            I write software
-          </p>
+          <p className="role">I write software</p>
         </div>
       </div>
       <p className="lede">
@@ -51,56 +68,78 @@ export default function HomePage() {
         <a className="btn" href={SITE.twitter} target="_blank" rel="noreferrer">
           <XLogo size={16} /> Twitter
         </a>
-        <a className="btn" href={SITE.linkedin} target="_blank" rel="noreferrer">
+        <a
+          className="btn"
+          href={SITE.linkedin}
+          target="_blank"
+          rel="noreferrer"
+        >
           <LinkedinLogo size={16} /> LinkedIn
         </a>
-        <a className="btn coffee" href={SITE.buyMeACoffee} target="_blank" rel="noreferrer">
-          <svg width={14} height={14} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+        <a
+          className="btn coffee"
+          href={SITE.buyMeACoffee}
+          target="_blank"
+          rel="noreferrer"
+        >
+          <svg
+            width={14}
+            height={14}
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden
+          >
             <path d={siBuymeacoffee.path} />
           </svg>{" "}
           Buy me a coffee
         </a>
       </div>
       <section className="section">
-        <h2>Work</h2>
-        {WORK.map((job) => (
-          <a
-            className="job"
-            key={job.org}
-            href={job.liveUrl ?? job.codeUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <div>
-              <div className="org">
-                <span className="org-name">{job.org}</span>
-                {job.inDevelopment ? <Anvil /> : null}
+        <SectionLabel
+          title="Work"
+          count={WORK.length}
+          href="/projects"
+          linkLabel="All projects"
+        />
+        {WORK.map((job) => {
+          const JobIcon = WORK_ICON[job.org] ?? Code;
+          return (
+            <a
+              className="job"
+              key={job.org}
+              href={job.liveUrl ?? job.codeUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span className="row-icon" aria-hidden>
+                <JobIcon size={16} />
+              </span>
+              <div>
+                <div className="org">
+                  <span className="org-name">{job.org}</span>
+                  {job.inDevelopment ? <Anvil /> : null}
+                </div>
+                <div className="roleline">{job.role}</div>
               </div>
-              <div className="roleline">{job.role}</div>
-            </div>
-            <div className="when">{job.when}</div>
-          </a>
-        ))}
-        <div className="more">
-          <Link className="btn soft" href="/projects">
-            Show all projects
-          </Link>
-        </div>
+              <div className="when">{job.when}</div>
+            </a>
+          );
+        })}
       </section>
       <section className="section">
-        <h2>Writing</h2>
-        {getPosts().slice(0, 3).map((post) => (
+        <SectionLabel
+          title="Writing"
+          count={posts.length}
+          href="/blog"
+          linkLabel="All writing"
+        />
+        {posts.slice(0, 3).map((post) => (
           <PostRow post={post} key={post.slug} />
         ))}
-        <div className="more">
-          <Link className="btn soft" href="/blog">
-            Show all posts
-          </Link>
-        </div>
       </section>
       <OpenSource />
       <section className="section">
-        <h2>GitHub</h2>
+        <SectionLabel title="GitHub" />
         <Heatmap />
       </section>
       <QuoteCard />

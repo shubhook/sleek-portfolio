@@ -9,6 +9,7 @@ import remarkGfm from "remark-gfm";
 import { PostRow } from "@/components/post-row";
 import { QuoteCard } from "@/components/quote-card";
 import { ReadingProgress } from "@/components/reading-progress";
+import { SectionLabel } from "@/components/section-label";
 import { getNextPost, getPost, getPosts } from "@/lib/posts";
 import { postSlugSchema } from "@/lib/schemas";
 import { SITE } from "@/lib/site";
@@ -100,7 +101,7 @@ export default async function PostPage({ params }: Props) {
       <ReadingProgress />
       {next ? (
         <section className="section next-post">
-          <h2>Next</h2>
+          <SectionLabel title="Next" />
           <PostRow post={next} />
         </section>
       ) : null}
