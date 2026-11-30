@@ -7,7 +7,6 @@ import { notFound } from "next/navigation";
 import remarkGfm from "remark-gfm";
 
 import { PostRow } from "@/components/post-row";
-import { QuoteCard } from "@/components/quote-card";
 import { ReadingProgress } from "@/components/reading-progress";
 import { SectionLabel } from "@/components/section-label";
 import { getNextPost, getPost, getPosts } from "@/lib/posts";
@@ -105,7 +104,6 @@ export default async function PostPage({ params }: Props) {
           <PostRow post={next} />
         </section>
       ) : null}
-      <QuoteCard />
     </>
   );
 }

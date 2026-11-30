@@ -1510,49 +1510,6 @@ h1 {
   color: var(--muted);
 }
 
-.qcard {
-  margin-top: 40px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 24px 20px 20px;
-  position: relative;
-}
-
-.qcard .mark {
-  position: absolute;
-  left: 16px;
-  top: 8px;
-  font-size: 56px;
-  line-height: 1;
-  color: var(--line);
-  font-family: Georgia, serif;
-}
-
-.qcard .doodle {
-  position: absolute;
-  right: 16px;
-  top: 12px;
-  color: var(--faint);
-}
-
-.qcard p {
-  font-size: 16px;
-  line-height: 24px;
-  font-style: italic;
-  color: var(--summary);
-  text-align: center;
-  padding: 8px 28px 0;
-}
-
-.qcard .attr {
-  margin-top: 8px;
-  font-size: 12px;
-  color: var(--faint);
-  text-align: right;
-  font-style: normal;
-}
-
 .dialog-panel,
 .drawer-panel {
   background: var(--paper);

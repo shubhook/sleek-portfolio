@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { BlogIndex, BlogList } from "@/components/blog-index";
-import { QuoteCard } from "@/components/quote-card";
 import { getPosts, getTags } from "@/lib/posts";
 
 export const metadata: Metadata = {
@@ -21,7 +20,6 @@ export default function BlogPage() {
       <Suspense fallback={<BlogList posts={posts} tags={tags} active={null} />}>
         <BlogIndex posts={posts} tags={tags} />
       </Suspense>
-      <QuoteCard />
     </>
   );
 }

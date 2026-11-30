@@ -15,7 +15,6 @@ import { Anvil } from "@/components/anvil";
 import { Heatmap } from "@/components/heatmap";
 import { OpenSource } from "@/components/open-source";
 import { PostRow } from "@/components/post-row";
-import { QuoteCard } from "@/components/quote-card";
 import { SectionLabel } from "@/components/section-label";
 import { StatusPill } from "@/components/status-pill";
 import { WORK } from "@/lib/content";
@@ -142,7 +141,6 @@ export default function HomePage() {
         <SectionLabel title="GitHub" />
         <Heatmap />
       </section>
-      <QuoteCard />
     </main>
   );
 }
