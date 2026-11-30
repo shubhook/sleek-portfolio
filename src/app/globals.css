@@ -440,13 +440,13 @@ h1 {
 }
 
 .job.has-icon {
-  grid-template-columns: 32px 1fr auto;
+  grid-template-columns: 48px 1fr auto;
   column-gap: 12px;
 }
 
 .row-icon {
-  width: 32px;
-  height: 32px;
+  width: 48px;
+  height: 48px;
   border-radius: 8px;
   display: inline-flex;
   align-items: center;

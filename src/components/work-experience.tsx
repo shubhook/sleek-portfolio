@@ -26,7 +26,7 @@ export async function WorkExperience() {
       <SectionLabel title="Work" count={1} />
       <div className="job has-icon">
         <span className="row-icon" aria-hidden>
-          <MarkGithubIcon size={20} />
+          <MarkGithubIcon size={28} />
         </span>
         <div>
           <div className="org">
