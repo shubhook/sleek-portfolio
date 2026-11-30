@@ -122,10 +122,7 @@ export default function HomePage() {
         ))}
       </section>
       <OpenSource />
-      <section className="section">
-        <SectionLabel title="GitHub" />
-        <Heatmap />
-      </section>
+      <Heatmap />
     </main>
   );
 }

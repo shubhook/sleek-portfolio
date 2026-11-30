@@ -7,11 +7,14 @@ export function SectionLabel({
   count,
   href,
   linkLabel,
+  external = false,
 }: {
   title: string;
   count?: number | string;
   href?: string;
   linkLabel?: string;
+  // External links open in a new tab and drop the arrow.
+  external?: boolean;
 }) {
   return (
     <div className="section-label">
@@ -23,7 +26,16 @@ export function SectionLabel({
           </span>
         ) : null}
       </h2>
-      {href && linkLabel ? (
+      {href && linkLabel && external ? (
+        <a
+          className="section-more"
+          href={href}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {linkLabel}
+        </a>
+      ) : href && linkLabel ? (
         <Link className="section-more" href={href}>
           {linkLabel} <ArrowRight size={12} />
         </Link>
