@@ -1,7 +1,7 @@
 import { MarkGithubIcon } from "@primer/octicons-react";
 import Image from "next/image";
 
-import { RepoChip } from "@/components/motion-links";
+import { HoverRow, RepoChip, Underline } from "@/components/motion-links";
 import { SectionLabel } from "@/components/section-label";
 import { getPullRequests } from "@/lib/open-source";
 import { SITE } from "@/lib/site";
@@ -25,7 +25,7 @@ export async function WorkExperience() {
   return (
     <section className="section">
       <SectionLabel title="Work" count={1} />
-      <div className="job has-icon">
+      <HoverRow className="job has-icon">
         <span className="row-icon" aria-hidden>
           <MarkGithubIcon size={28} />
         </span>
@@ -38,6 +38,7 @@ export async function WorkExperience() {
               rel="noreferrer"
             >
               Open Source
+              <Underline />
             </a>
           </div>
           <div className="roleline repo-line">
@@ -63,7 +64,7 @@ export async function WorkExperience() {
           </div>
         </div>
         <div className="when">{since ? `${since} to present` : "Present"}</div>
-      </div>
+      </HoverRow>
     </section>
   );
 }

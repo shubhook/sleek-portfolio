@@ -4,16 +4,17 @@ import {
   LinkedinLogo,
   XLogo,
 } from "@phosphor-icons/react/dist/ssr";
-import Image from "next/image";
 import { siBuymeacoffee } from "simple-icons";
 
 import { Anvil } from "@/components/anvil";
+import { BuildTape } from "@/components/build-tape";
+import { HelmAvatar } from "@/components/helm-egg";
+import { ProjectRow, Underline } from "@/components/motion-links";
 import { Heatmap } from "@/components/heatmap";
 import { OffTheGrid } from "@/components/off-the-grid";
 import { OpenSource } from "@/components/open-source";
 import { PostRow } from "@/components/post-row";
 import { SectionLabel } from "@/components/section-label";
-import { StatusPill } from "@/components/status-pill";
 import { WorkExperience } from "@/components/work-experience";
 import { WORK } from "@/lib/content";
 import { getPosts } from "@/lib/posts";
@@ -24,14 +25,7 @@ export default function HomePage() {
   return (
     <main className="home-page">
       <div className="hero">
-        <Image
-          className="avatar"
-          src="/avatar.jpg"
-          alt=""
-          width={72}
-          height={72}
-          loading="eager"
-        />
+        <HelmAvatar />
         <div>
           <h1>Shubham Khakha</h1>
           <p className="role">I write software</p>
@@ -40,14 +34,6 @@ export default function HomePage() {
       <p className="lede">
         I build things until I understand them. {"I still don't share food."}
       </p>
-      <ul className="facts">
-        <li className="fact-status">
-          <StatusPill status="building" />
-          <span>
-            <strong>Helm</strong> is a Rust code editor for macOS.
-          </span>
-        </li>
-      </ul>
       <div className="cta">
         <a
           className="btn solid icon"
@@ -110,7 +96,7 @@ export default function HomePage() {
         />
         {WORK.map((job) => {
           return (
-            <a
+            <ProjectRow
               className="job"
               key={job.org}
               href={job.liveUrl ?? job.codeUrl}
@@ -119,13 +105,17 @@ export default function HomePage() {
             >
               <div>
                 <div className="org">
-                  <span className="org-name">{job.org}</span>
+                  <span className="org-name">
+                    {job.org}
+                    <Underline />
+                  </span>
                   {job.inDevelopment ? <Anvil /> : null}
+                  {job.inDevelopment ? <BuildTape /> : null}
                 </div>
                 <div className="roleline">{job.role}</div>
               </div>
               <div className="when">{job.when}</div>
-            </a>
+            </ProjectRow>
           );
         })}
       </section>

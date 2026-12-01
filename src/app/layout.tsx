@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Caveat, Geist, Geist_Mono } from "next/font/google";
 import { ViewTransitions } from "next-view-transitions";
 
 import { Providers } from "@/components/providers";
@@ -8,10 +8,18 @@ import { SiteHeader } from "@/components/site-header";
 import { getPosts } from "@/lib/posts";
 import { SITE } from "@/lib/site";
 import "./globals.css";
+import "./helm-egg.css";
 
 const geist = Geist({
   subsets: ["latin"],
   variable: "--font-geist",
+  display: "swap",
+});
+
+// Handwriting for the doodle next to the home page avatar.
+const caveat = Caveat({
+  subsets: ["latin"],
+  variable: "--font-doodle",
   display: "swap",
 });
 
@@ -45,7 +53,7 @@ const themeScript = `try{var t=localStorage.theme;if(t==='dark'||(t!=='light'&&m
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable} ${caveat.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
