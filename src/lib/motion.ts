@@ -3,6 +3,9 @@
 // Fast start, long soft landing. Used for hovers and fades.
 export const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
+// Even start and finish. Used for large, slow changes like the theme spread.
+export const EASE_IN_OUT = [0.45, 0, 0.25, 1] as const;
+
 // Opening and closing panels: settles in about 0.45s with a small, barely visible bounce.
 export const SPRING = {
   type: "spring",

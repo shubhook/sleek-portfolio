@@ -349,36 +349,6 @@ h1 {
   color: var(--summary);
 }
 
-.facts {
-  margin-top: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.facts li {
-  font-size: 16px;
-  line-height: 24px;
-  color: var(--ink);
-}
-
-.facts strong {
-  font-weight: 600;
-}
-
-.facts .fact-status {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-}
-
-/* Tighter than the card pill, so the Helm line fits on one line on 375px phones.
-   The negative margin lines the 24px pill up with the first 22px line when the sentence wraps. */
-.facts .fact-status .status {
-  margin-top: -1px;
-  padding: 4px 8px;
-}
-
 .cta {
   display: flex;
   gap: 8px;
@@ -436,9 +406,14 @@ h1 {
   color: var(--summary);
 }
 
-.post-row:hover h3 {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+/* Animated by Motion (components/motion-links.tsx), which grows background-size on hover.
+   The 3px bottom padding puts the line where a 3px-offset underline would sit. */
+.text-underline {
+  padding-bottom: 3px;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  background-position: 100% 100%;
 }
 
 .job {
@@ -473,8 +448,20 @@ h1 {
 }
 
 .job .org-name {
+  position: relative;
   color: inherit;
   text-decoration: none;
+}
+
+/* Animated by Motion (components/motion-links.tsx). Sits where a 3px-offset underline would. */
+.row-underline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  height: 1px;
+  background: currentColor;
+  pointer-events: none;
 }
 
 /* "Contributed in" followed by repo avatars; each one widens on hover to show the repo name. */
@@ -523,10 +510,6 @@ h1 {
 
 
 
-.job:hover .org-name {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 
 .job:focus-visible {
   outline: 2px solid var(--accent);
@@ -592,6 +575,29 @@ h1 {
 
 .dark .status-archived {
   color: #a1a1aa;
+}
+
+/* A small amber chip, the same color as the anvil, with a short strip of hazard stripes on the left. */
+.build-tape {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 7px 0 15px;
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(
+        -45deg,
+        color-mix(in oklab, var(--warn) 55%, transparent) 0 2px,
+        transparent 2px 4px
+      )
+      0 0 / 8px 100% no-repeat,
+    color-mix(in oklab, var(--warn) 10%, transparent);
+  color: var(--warn);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 .status-dot {
@@ -1770,6 +1776,20 @@ h1 {
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+}
+
+/* Theme switch (components/theme-toggle.tsx). The whole page is one snapshot, so the photo, nav and
+   tools change with the circle instead of ahead of it. Color transitions are off so nothing fades
+   inside the new snapshot while the circle grows. */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  view-transition-name: none !important;
+  transition: none !important;
+}
+
+html.theme-switching::view-transition-new(root) {
+  clip-path: circle(0 at var(--spread-x, 50%) var(--spread-y, 50%));
 }
 
 ::view-transition-group(profile),
