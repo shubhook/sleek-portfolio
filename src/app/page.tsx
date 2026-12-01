@@ -49,39 +49,55 @@ export default function HomePage() {
         </li>
       </ul>
       <div className="cta">
-        <a className="btn solid" href={`mailto:${SITE.email}`}>
-          <EnvelopeSimple size={16} /> Send an email
-        </a>
-        <a className="btn" href={SITE.github} target="_blank" rel="noreferrer">
-          <GithubLogo size={16} /> GitHub
-        </a>
-        <a className="btn" href={SITE.twitter} target="_blank" rel="noreferrer">
-          <XLogo size={16} /> Twitter
+        <a
+          className="btn solid icon"
+          href={`mailto:${SITE.email}`}
+          aria-label="Send an email"
+          title="Send an email"
+        >
+          <EnvelopeSimple />
         </a>
         <a
-          className="btn"
+          className="btn icon"
+          href={SITE.github}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="GitHub"
+          title="GitHub"
+        >
+          <GithubLogo />
+        </a>
+        <a
+          className="btn icon"
+          href={SITE.twitter}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Twitter"
+          title="Twitter"
+        >
+          <XLogo />
+        </a>
+        <a
+          className="btn icon"
           href={SITE.linkedin}
           target="_blank"
           rel="noreferrer"
+          aria-label="LinkedIn"
+          title="LinkedIn"
         >
-          <LinkedinLogo size={16} /> LinkedIn
+          <LinkedinLogo />
         </a>
         <a
-          className="btn"
+          className="btn icon"
           href={SITE.buyMeACoffee}
           target="_blank"
           rel="noreferrer"
+          aria-label="Buy me a coffee"
+          title="Buy me a coffee"
         >
-          <svg
-            width={14}
-            height={14}
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            aria-hidden
-          >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden>
             <path d={siBuymeacoffee.path} />
-          </svg>{" "}
-          Buy me a coffee
+          </svg>
         </a>
       </div>
       <WorkExperience />

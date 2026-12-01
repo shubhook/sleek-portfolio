@@ -60,6 +60,7 @@ export const OFF_THE_GRID: Record<GridKey, GridItem[]> = {
       note: "2026",
       image: "spider-man-brand-new-day.jpg",
     },
+    { title: "The Odyssey", note: "2026", image: "the-odyssey.jpg" },
     { title: "Oppenheimer", note: "2023", image: "oppenheimer.jpg" },
     {
       title: "Thor: Love and Thunder",
@@ -133,6 +134,11 @@ export const OFF_THE_GRID: Record<GridKey, GridItem[]> = {
     },
     { title: "Thor", note: "2011", image: "thor.jpg" },
     { title: "Inception", note: "2010", image: "inception.jpg" },
+    {
+      title: "The Social Network",
+      note: "2010",
+      image: "the-social-network.jpg",
+    },
     { title: "The Dark Knight", note: "2008", image: "the-dark-knight.jpg" },
     {
       title: "The Incredible Hulk",
@@ -163,9 +169,9 @@ export const OFF_THE_GRID: Record<GridKey, GridItem[]> = {
     },
   ],
   playing: [
+    { title: "Minecraft", image: "minecraft-cover.jpg" },
     { title: "Grand Theft Auto V", image: "gta-v-cover.jpg" },
     { title: "Rocket League", image: "rocket-league-cover.jpg" },
-    { title: "Minecraft", image: "minecraft-cover.jpg" },
     { title: "Call of Duty", image: "call-of-duty-cover.jpg" },
     {
       title: "Need for Speed: Most Wanted",

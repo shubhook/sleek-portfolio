@@ -93,7 +93,7 @@ button:focus-visible {
 }
 
 .wrap {
-  width: min(768px, 100%);
+  width: min(704px, 100%);
   margin: 0 auto;
   padding: 12px 16px 0;
 }
@@ -261,6 +261,18 @@ button:focus-visible {
   border-radius: 6px;
 }
 
+/* Icon-only buttons in the home page contact row. The name sits in aria-label and title. */
+.btn.icon {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+}
+
+.btn.icon svg {
+  width: 16px;
+  height: 16px;
+}
+
 .btn.solid,
 .btn.solid:hover {
   background: var(--ink);
@@ -302,7 +314,7 @@ button:focus-visible {
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-top: 36px;
+  margin-top: 32px;
 }
 
 .avatar {
@@ -375,7 +387,7 @@ h1 {
 }
 
 .section {
-  margin-top: 80px;
+  margin-top: 64px;
 }
 
 /* Section labels: small lowercase mono text with a count, e.g. "work / 03". */
@@ -704,7 +716,7 @@ h1 {
 }
 
 .page-head {
-  margin-top: 28px;
+  margin-top: 24px;
 }
 
 .page-head > p {
@@ -1468,8 +1480,8 @@ h1 {
 .otg-covers {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 32px 24px;
-  margin-top: 32px;
+  gap: 24px 20px;
+  margin-top: 24px;
 }
 
 .otg-cover-image {

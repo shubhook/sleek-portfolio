@@ -40,7 +40,8 @@ export const metadata: Metadata = {
   },
 };
 
-const themeScript = `try{if(localStorage.theme==='dark')document.documentElement.classList.add('dark')}catch(e){}`;
+// Runs before the first paint. Uses the theme saved by the toggle; with nothing saved, follows the OS.
+const themeScript = `try{var t=localStorage.theme;if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
