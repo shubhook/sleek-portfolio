@@ -1,9 +1,9 @@
 "use client";
 
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
+// Plain class joining: callers pass site classes, never conflicting Tailwind utilities.
+import { clsx as cn } from "clsx";
 import * as React from "react";
-
-import { cn } from "@/lib/utils";
 
 function DropdownMenu({
   ...props

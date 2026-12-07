@@ -1,5 +1,6 @@
 "use client";
 
+import { clsx as cn } from "clsx";
 import { Check, ListFilter, Rss, X } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 
@@ -12,7 +13,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import type { PostMeta } from "@/lib/posts";
-import { cn } from "@/lib/utils";
 
 type Props = {
   posts: PostMeta[];

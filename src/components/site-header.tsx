@@ -1,5 +1,6 @@
 "use client";
 
+import { clsx as cn } from "clsx";
 import Image from "next/image";
 import { Link } from "next-view-transitions";
 import { usePathname } from "next/navigation";
@@ -8,7 +9,6 @@ import { SearchButton } from "@/components/search-dialog";
 import { ThemeToggle } from "@/components/theme-toggle";
 import type { PostMeta } from "@/lib/posts";
 import { SITE } from "@/lib/site";
-import { cn } from "@/lib/utils";
 
 const NAV = [
   { href: "/", label: "Home" },

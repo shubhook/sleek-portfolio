@@ -1,9 +1,9 @@
 "use client";
 
 import * as TabsPrimitive from "@radix-ui/react-tabs";
+// Plain class joining: these take site classes, never conflicting Tailwind utilities.
+import { clsx as cn } from "clsx";
 import * as React from "react";
-
-import { cn } from "@/lib/utils";
 
 function Tabs({ ...props }: React.ComponentProps<typeof TabsPrimitive.Root>) {
   return <TabsPrimitive.Root data-slot="tabs" {...props} />;

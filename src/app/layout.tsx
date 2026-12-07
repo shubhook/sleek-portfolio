@@ -17,11 +17,13 @@ const geist = Geist({
   display: "swap",
 });
 
-// Handwriting for the doodle next to the home page avatar.
+// Handwriting for the doodle next to the home page avatar. Not preloaded: it is 74 KB and only
+// the home page uses it, and browsers fetch a font only once some text on the page needs it.
 const caveat = Caveat({
   subsets: ["latin"],
   variable: "--font-doodle",
   display: "swap",
+  preload: false,
 });
 
 const geistMono = Geist_Mono({
