@@ -1,9 +1,9 @@
 import { Calendar } from "lucide-react";
 
-import { TextUnderline, UnderlineLink } from "@/components/motion-links";
+import { Link } from "next-view-transitions";
 import type { PostMeta } from "@/lib/posts";
 
-// One post in a list. The whole row is the link, and hovering it draws a line under the title.
+// One post in a list. The whole row is the link; inside a RowList, hovering it dims the others.
 export function PostRow({
   post,
   meta = false,
@@ -15,10 +15,10 @@ export function PostRow({
   dek?: boolean;
 }) {
   return (
-    <UnderlineLink className="card post-row" href={`/blog/${post.slug}`}>
+    <Link className="card post-row" href={`/blog/${post.slug}`}>
       <div>
         <h3>
-          <TextUnderline>{post.title}</TextUnderline>
+          {post.title}
         </h3>
         {dek ? <p className="dek">{post.description}</p> : null}
         {meta ? (
@@ -36,6 +36,6 @@ export function PostRow({
         ) : null}
       </div>
       {meta ? null : <span className="when">{post.dateLabel}</span>}
-    </UnderlineLink>
+    </Link>
   );
 }

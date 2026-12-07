@@ -4,6 +4,7 @@ import { Check, ListFilter, Rss, X } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 
 import { PostRow } from "@/components/post-row";
+import { RowList } from "@/components/row-list";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -80,9 +81,11 @@ export function BlogList({ posts, tags, active }: Props & { active: string | nul
           <Rss size={16} /> RSS
         </a>
       </div>
-      {shown.map((post) => (
-        <PostRow post={post} meta key={post.slug} />
-      ))}
+      <RowList>
+        {shown.map((post) => (
+          <PostRow post={post} meta key={post.slug} />
+        ))}
+      </RowList>
     </>
   );
 }

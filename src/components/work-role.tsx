@@ -6,7 +6,6 @@ import { AnimatePresence, m } from "motion/react";
 import Image from "next/image";
 import { useId, useState } from "react";
 
-import { Underline } from "@/components/motion-links";
 import { EASE_OUT, FADE, HOVER, SPRING } from "@/lib/motion";
 
 export type ContributedRepo = { owner: string; repo: string; merged: number };
@@ -44,19 +43,13 @@ export function OpenSourceRole({
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
-        initial="rest"
-        whileHover="hover"
-        whileFocus="hover"
       >
         <span className="row-icon" aria-hidden>
           <MarkGithubIcon size={28} />
         </span>
         <span>
           <span className="org">
-            <span className="org-name">
-              Open Source
-              <Underline />
-            </span>
+            <span className="org-name">Open Source</span>
           </span>
           <span className="roleline">
             {repos.length > 0

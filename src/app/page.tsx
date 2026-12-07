@@ -9,11 +9,11 @@ import { siBuymeacoffee } from "simple-icons";
 import { Anvil } from "@/components/anvil";
 import { BuildTape } from "@/components/build-tape";
 import { HelmAvatar } from "@/components/helm-egg";
-import { ProjectRow, Underline } from "@/components/motion-links";
 import { Heatmap } from "@/components/heatmap";
 import { OffTheGrid } from "@/components/off-the-grid";
 import { OpenSource } from "@/components/open-source";
 import { PostRow } from "@/components/post-row";
+import { RowList } from "@/components/row-list";
 import { SectionLabel } from "@/components/section-label";
 import { WorkExperience } from "@/components/work-experience";
 import { WORK } from "@/lib/content";
@@ -94,9 +94,9 @@ export default function HomePage() {
           href="/projects"
           linkLabel="All projects"
         />
-        {WORK.map((job) => {
-          return (
-            <ProjectRow
+        <RowList>
+          {WORK.map((job) => (
+            <a
               className="job"
               key={job.org}
               href={job.liveUrl ?? job.codeUrl}
@@ -105,19 +105,16 @@ export default function HomePage() {
             >
               <div>
                 <div className="org">
-                  <span className="org-name">
-                    {job.org}
-                    <Underline />
-                  </span>
+                  <span className="org-name">{job.org}</span>
                   {job.inDevelopment ? <Anvil /> : null}
                   {job.inDevelopment ? <BuildTape /> : null}
                 </div>
                 <div className="roleline">{job.role}</div>
               </div>
               <div className="when">{job.when}</div>
-            </ProjectRow>
-          );
-        })}
+            </a>
+          ))}
+        </RowList>
       </section>
       <section className="section">
         <SectionLabel
@@ -126,9 +123,11 @@ export default function HomePage() {
           href="/blog"
           linkLabel="All writing"
         />
-        {posts.slice(0, 3).map((post) => (
-          <PostRow post={post} key={post.slug} dek={false} />
-        ))}
+        <RowList>
+          {posts.slice(0, 3).map((post) => (
+            <PostRow post={post} key={post.slug} dek={false} />
+          ))}
+        </RowList>
       </section>
       <OpenSource />
       <OffTheGrid />
