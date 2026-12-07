@@ -1,4 +1,9 @@
 // Shared Motion (Framer Motion) settings, so every animation on the site moves the same way.
+//
+// Import `m` as `import * as m from "motion/react-m"`, never `{ m } from "motion/react"`. With the
+// barrel import, Turbopack's scope hoisting drags drag, layout and gesture code into every page,
+// about 100 KB raw, and LazyMotion stops deferring anything. For one-off DOM animations, prefer
+// `useAnimate` from "motion/react-mini": it runs on WAAPI and skips the full animation engine.
 
 // Fast start, long soft landing. Used for hovers and fades.
 export const EASE_OUT = [0.23, 1, 0.32, 1] as const;

@@ -7,7 +7,7 @@ import {
   type Icon,
 } from "@primer/octicons-react";
 import { ArrowUpRight } from "@phosphor-icons/react";
-import { m } from "motion/react";
+import * as m from "motion/react-m";
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
 

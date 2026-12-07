@@ -2,7 +2,8 @@
 
 import { ArrowUpRight, X } from "@phosphor-icons/react";
 import { useLenis } from "lenis/react";
-import { AnimatePresence, m, MotionConfig, useIsPresent } from "motion/react";
+import { AnimatePresence, MotionConfig, useIsPresent } from "motion/react";
+import * as m from "motion/react-m";
 import { preload } from "react-dom";
 import { getImageProps } from "next/image";
 import * as React from "react";

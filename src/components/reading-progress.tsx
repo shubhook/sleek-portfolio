@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, m, useReducedMotion, useSpring } from "motion/react";
+import { AnimatePresence, useReducedMotion, useSpring } from "motion/react";
+import * as m from "motion/react-m";
 import * as React from "react";
 
 import { FADE } from "@/lib/motion";

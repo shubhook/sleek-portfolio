@@ -1,6 +1,6 @@
 "use client";
 
-import { m } from "motion/react";
+import * as m from "motion/react-m";
 import { Children, isValidElement, useState, type ReactNode } from "react";
 
 import { EASE_OUT } from "@/lib/motion";
