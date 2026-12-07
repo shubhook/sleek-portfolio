@@ -5,6 +5,7 @@ import { LazyMotion, MotionConfig } from "motion/react";
 import { usePathname } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 
+import { ThemeSync } from "@/components/theme-toggle";
 import { useMediaQuery } from "@/hooks/use-media-query";
 
 function ScrollReset() {
@@ -53,6 +54,7 @@ export function Providers({ children }: { children: ReactNode }) {
       root
       options={{ lerp: 0.08, duration: 1.1, smoothWheel: !reduced }}
     >
+      <ThemeSync />
       <ViewTransitionGuard />
       <ScrollReset />
       <LazyMotion features={loadFeatures} strict>

@@ -3,9 +3,42 @@
 import { Moon, Sun } from "lucide-react";
 import { startWaapiAnimation } from "motion/react";
 import type * as React from "react";
-import { useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useSyncExternalStore } from "react";
 
 import { EASE_IN_OUT } from "@/lib/motion";
+import {
+  applyTheme,
+  preferredTheme,
+  saveTheme,
+  THEME_KEY,
+  type Theme,
+} from "@/lib/theme";
+
+// Server rendering has no document, so the layout effect only runs in the browser.
+const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+// The <head> script sets the theme before the first paint. If React ever re-renders <html> from
+// scratch (it does after a hydration error), the class it set is lost, so this puts it back. It
+// also follows a toggle in another tab, and the OS setting while nothing is saved.
+export function ThemeSync() {
+  useBrowserLayoutEffect(() => {
+    applyTheme(preferredTheme());
+
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === THEME_KEY || event.key === null) applyTheme(preferredTheme());
+    };
+    const os = matchMedia("(prefers-color-scheme: dark)");
+    const onOsChange = () => applyTheme(preferredTheme());
+    window.addEventListener("storage", onStorage);
+    os.addEventListener("change", onOsChange);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      os.removeEventListener("change", onOsChange);
+    };
+  }, []);
+
+  return null;
+}
 
 function subscribe(onStoreChange: () => void) {
   const observer = new MutationObserver(onStoreChange);
@@ -33,12 +66,11 @@ export function ThemeToggle() {
   const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   function toggle(event: React.MouseEvent<HTMLButtonElement>) {
-    const next = theme === "dark" ? "light" : "dark";
+    const next: Theme = theme === "dark" ? "light" : "dark";
     const root = document.documentElement;
-    const apply = () => {
-      root.classList.toggle("dark", next === "dark");
-      localStorage.setItem("theme", next);
-    };
+    // Saved right away, so a reload during the spread still opens in the new theme.
+    saveTheme(next);
+    const apply = () => applyTheme(next);
 
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!("startViewTransition" in document) || reduced) {
