@@ -1,7 +1,7 @@
 "use client";
 
 import { ReactLenis, useLenis } from "lenis/react";
-import { LazyMotion, MotionConfig } from "motion/react";
+import { LazyMotion, MotionConfig, type FeatureBundle } from "motion/react";
 import { usePathname } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 
@@ -43,9 +43,12 @@ function ViewTransitionGuard() {
   return null;
 }
 
-// Motion's animation code loads after the page, so it never blocks the first paint.
+// Motion's animation code loads after the page, so it never blocks the first paint. The fetch
+// starts as soon as this module runs in the browser, alongside hydration, not after it.
+let features: Promise<FeatureBundle> | undefined;
 const loadFeatures = () =>
-  import("@/components/motion-features").then((mod) => mod.default);
+  (features ??= import("@/components/motion-features").then((mod) => mod.default));
+if (typeof window !== "undefined") void loadFeatures();
 
 export function Providers({ children }: { children: ReactNode }) {
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");

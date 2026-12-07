@@ -1,7 +1,6 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
-import { startWaapiAnimation } from "motion/react";
 import type * as React from "react";
 import { useEffect, useLayoutEffect, useSyncExternalStore } from "react";
 
@@ -57,6 +56,12 @@ function getServerSnapshot() {
   return "light" as const;
 }
 
+// Motion's WAAPI helper loads on its own, once the page is idle or the pointer reaches the button,
+// so the theme switch doesn't put Motion's DOM code on every page's first load.
+let waapi: Promise<typeof import("@/lib/theme-spread")["startWaapiAnimation"]> | undefined;
+const loadWaapi = () =>
+  (waapi ??= import("@/lib/theme-spread").then((mod) => mod.startWaapiAnimation));
+
 // While this class is on <html>, the theme switch owns the view transition (see globals.css).
 const SWITCHING = "theme-switching";
 // Slow enough to match the page's smooth scroll (Lenis runs at about 1.1s).
@@ -64,6 +69,13 @@ const SPREAD_MS = 900;
 
 export function ThemeToggle() {
   const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+
+  useEffect(() => {
+    const id = window.requestIdleCallback?.(() => void loadWaapi(), { timeout: 4000 });
+    return () => {
+      if (id !== undefined) window.cancelIdleCallback(id);
+    };
+  }, []);
 
   function toggle(event: React.MouseEvent<HTMLButtonElement>) {
     const next: Theme = theme === "dark" ? "light" : "dark";
@@ -91,8 +103,8 @@ export function ThemeToggle() {
     root.classList.add(SWITCHING);
     // The new snapshot is live, so the icon swap still shows even though React re-renders it a moment later.
     const transition = document.startViewTransition(apply);
-    transition.ready
-      .then(() => {
+    Promise.all([loadWaapi(), transition.ready])
+      .then(([startWaapiAnimation]) => {
         startWaapiAnimation(
           root,
           "clipPath",
@@ -115,6 +127,8 @@ export function ThemeToggle() {
       type="button"
       className="icon-btn"
       onClick={toggle}
+      onPointerEnter={() => void loadWaapi()}
+      onFocus={() => void loadWaapi()}
       aria-label={theme === "dark" ? "Switch to light" : "Switch to dark"}
     >
       {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
