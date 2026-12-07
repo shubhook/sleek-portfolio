@@ -16,13 +16,18 @@
   border: 0;
 }
 
+/* Type scale: four sizes, one job each.
+   24px page titles · 16px body and row titles · 14px the line under a title · 12px labels,
+   dates and other metadata.
+   Text color follows the same order: --ink for titles, --summary for long-form body text,
+   --muted for secondary lines, --faint for dates and counts. */
 :root {
   --bg: #fafafa;
   --paper: #ffffff;
   --ink: #171717;
-  --muted: #666666;
+  --muted: #525252;
   --summary: #404040;
-  --faint: #8f8f8f;
+  --faint: #737373;
   --line: #e5e5e5;
   --line-strong: #cccccc;
   --chip: #f0f0f0;
@@ -403,10 +408,6 @@ h1 {
   color: var(--ink);
 }
 
-.home-page .job .roleline,
-.post-row .dek {
-  color: var(--summary);
-}
 
 /* Animated by Motion (components/motion-links.tsx), which grows background-size on hover.
    The 3px bottom padding puts the line where a 3px-offset underline would sit. */
@@ -611,15 +612,15 @@ h1 {
 }
 
 .job .roleline {
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 14px;
+  line-height: 20px;
   color: var(--muted);
 }
 
 .job .when {
   font-size: 12px;
   line-height: 24px;
-  color: var(--muted);
+  color: var(--faint);
   text-align: right;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -674,7 +675,7 @@ h1 {
     color-mix(in oklab, var(--warn) 10%, transparent);
   color: var(--warn);
   font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1;
   font-weight: 500;
   white-space: nowrap;
@@ -702,7 +703,7 @@ h1 {
   align-self: start;
   font-size: 12px;
   line-height: 24px;
-  color: var(--muted);
+  color: var(--faint);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -715,8 +716,8 @@ h1 {
 }
 
 .card .dek {
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 14px;
+  line-height: 20px;
   color: var(--muted);
 }
 
@@ -875,18 +876,22 @@ h1 {
   color: var(--faint);
 }
 
+/* Section headings sit at body size; weight, ink color and the space above set them apart.
+   h3 drops to the secondary color so it reads as a step below h2. */
 .article h2 {
-  margin-top: 36px;
-  font-size: 20px;
-  line-height: 28px;
+  margin-top: 40px;
+  font-size: 16px;
+  line-height: 24px;
   font-weight: 600;
+  color: var(--ink);
 }
 
 .article h3 {
   margin-top: 28px;
   font-size: 16px;
   line-height: 24px;
-  font-weight: 600;
+  font-weight: 500;
+  color: var(--muted);
 }
 
 .article a,
@@ -960,7 +965,7 @@ h1 {
 
 .article code {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 16px;
+  font-size: 14px;
   padding: 0 4px;
   border-radius: 4px;
   background: var(--chip);
@@ -1242,8 +1247,8 @@ h1 {
 }
 
 .pcard.pcard-open h3 {
-  font-size: 20px;
-  line-height: 28px;
+  font-size: 24px;
+  line-height: 32px;
   justify-content: flex-start;
 }
 
@@ -1260,8 +1265,8 @@ h1 {
   list-style: disc;
   display: grid;
   gap: 4px;
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 14px;
+  line-height: 20px;
   color: var(--muted);
 }
 
@@ -1362,8 +1367,8 @@ h1 {
 
 .pcard p {
   margin-top: 4px;
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 14px;
+  line-height: 20px;
   color: var(--muted);
 }
 
@@ -1699,6 +1704,10 @@ h1 {
   font-size: 12px;
   line-height: 20px;
   color: var(--muted);
+}
+
+.os-date {
+  color: var(--faint);
 }
 
 .os-meta {
