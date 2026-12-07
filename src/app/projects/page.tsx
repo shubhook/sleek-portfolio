@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 
 import { ProjectIndex } from "@/components/project-index";
 import { PROJECTS } from "@/lib/content";
+import { JsonLd, PERSON_ID, person } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
-import { SITE } from "@/lib/site";
+import { absoluteUrl, SITE } from "@/lib/site";
+import { TECH_NAME } from "@/lib/tech";
 
 export const metadata: Metadata = pageMetadata({
   title: "Projects",
@@ -14,6 +16,34 @@ export const metadata: Metadata = pageMetadata({
 export default function ProjectsPage() {
   return (
     <>
+      <JsonLd
+        graph={[
+          {
+            "@type": "CollectionPage",
+            "@id": absoluteUrl("/projects#page"),
+            url: absoluteUrl("/projects"),
+            name: `Projects · ${SITE.name}`,
+            author: { "@id": PERSON_ID },
+            mainEntity: {
+              "@type": "ItemList",
+              itemListElement: PROJECTS.map((project, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                item: {
+                  "@type": "SoftwareSourceCode",
+                  name: project.name,
+                  description: `${project.dek} ${project.about}`,
+                  codeRepository: project.codeUrl,
+                  url: project.liveUrl ?? project.codeUrl,
+                  programmingLanguage: project.stack.map((key) => TECH_NAME[key]),
+                  author: { "@id": PERSON_ID },
+                },
+              })),
+            },
+          },
+          person(),
+        ]}
+      />
       <div className="page-head">
         <h1>Projects</h1>
       </div>

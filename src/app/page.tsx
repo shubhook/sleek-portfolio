@@ -18,9 +18,10 @@ import { RowList } from "@/components/row-list";
 import { SectionLabel } from "@/components/section-label";
 import { WorkExperience } from "@/components/work-experience";
 import { WORK } from "@/lib/content";
+import { JsonLd, person, PERSON_ID, website } from "@/lib/json-ld";
 import { RSS_ALTERNATE } from "@/lib/metadata";
 import { getPosts } from "@/lib/posts";
-import { SITE } from "@/lib/site";
+import { absoluteUrl, SITE } from "@/lib/site";
 
 // The title and description come from the layout.
 export const metadata: Metadata = {
@@ -31,6 +32,30 @@ export default function HomePage() {
   const posts = getPosts();
   return (
     <main className="home-page">
+      <JsonLd
+        graph={[
+          {
+            "@type": "ProfilePage",
+            "@id": absoluteUrl("/#profile"),
+            url: absoluteUrl("/"),
+            name: `${SITE.name} · ${SITE.jobTitle}`,
+            mainEntity: { "@id": PERSON_ID },
+          },
+          person(),
+          website(),
+          {
+            "@type": "ItemList",
+            name: "Projects",
+            itemListElement: WORK.map((job, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              name: job.org,
+              description: job.role,
+              url: job.liveUrl ?? job.codeUrl,
+            })),
+          },
+        ]}
+      />
       <div className="hero">
         <HelmAvatar />
         <div>

@@ -24,7 +24,7 @@ export function PostRow({
         {meta ? (
           <div className="meta">
             <span className="date">
-              <Calendar size={12} /> {post.dateLabel}
+              <Calendar size={12} /> <time dateTime={post.date}>{post.dateLabel}</time>
             </span>
             <span>{post.minutes} min</span>
             {post.tags.map((tag) => (
@@ -35,7 +35,7 @@ export function PostRow({
           </div>
         ) : null}
       </div>
-      {meta ? null : <span className="when">{post.dateLabel}</span>}
+      {meta ? null : <time className="when" dateTime={post.date}>{post.dateLabel}</time>}
     </Link>
   );
 }

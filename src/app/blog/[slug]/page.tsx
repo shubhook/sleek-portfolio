@@ -9,10 +9,11 @@ import remarkGfm from "remark-gfm";
 import { PostRow } from "@/components/post-row";
 import { ReadingProgress } from "@/components/reading-progress";
 import { SectionLabel } from "@/components/section-label";
+import { breadcrumbs, JsonLd, PERSON_ID, person, WEBSITE_ID } from "@/lib/json-ld";
 import { RSS_ALTERNATE } from "@/lib/metadata";
 import { getNextPost, getPost, getPosts } from "@/lib/posts";
 import { postSlugSchema } from "@/lib/schemas";
-import { SITE } from "@/lib/site";
+import { absoluteUrl, SITE } from "@/lib/site";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -77,9 +78,38 @@ export default async function PostPage({ params }: Props) {
   const post = getPost(parsed.data);
   if (!post) notFound();
   const next = getNextPost(post.slug);
+  const url = absoluteUrl(`/blog/${post.slug}`);
 
   return (
     <>
+      <JsonLd
+        graph={[
+          {
+            "@type": "BlogPosting",
+            "@id": `${url}#post`,
+            mainEntityOfPage: url,
+            url,
+            headline: post.title,
+            description: post.description,
+            datePublished: post.date,
+            dateModified: post.date,
+            image: absoluteUrl(`/blog/${post.slug}/opengraph-image`),
+            keywords: post.tags.join(", "),
+            wordCount: post.words,
+            timeRequired: `PT${post.minutes}M`,
+            inLanguage: "en",
+            author: { "@id": PERSON_ID },
+            publisher: { "@id": PERSON_ID },
+            isPartOf: { "@id": WEBSITE_ID },
+          },
+          person(),
+          breadcrumbs([
+            { name: "Home", path: "/" },
+            { name: "Blog", path: "/blog" },
+            { name: post.title, path: `/blog/${post.slug}` },
+          ]),
+        ]}
+      />
       <div className="page-head">
         <Link className="btn soft" href="/blog">
           <ArrowLeft size={16} /> Blog
@@ -89,7 +119,7 @@ export default async function PostPage({ params }: Props) {
       <article className="article">
         <div className="byline">
           <span className="date">
-            <Calendar size={12} /> {post.dateLabel}
+            <Calendar size={12} /> <time dateTime={post.date}>{post.dateLabel}</time>
           </span>
           <span>{post.minutes} min</span>
           {post.tags.map((tag) => (

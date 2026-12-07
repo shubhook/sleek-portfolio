@@ -21,6 +21,7 @@ export type PostMeta = {
   date: string;
   dateLabel: string;
   minutes: number;
+  words: number;
 };
 
 export type Post = PostMeta & { content: string };
@@ -44,6 +45,7 @@ function read(file: string): Post {
       timeZone: "UTC",
     }),
     minutes: Math.max(1, Math.round(words / 220)),
+    words,
     content,
   };
 }
