@@ -1,8 +1,10 @@
 # Sleek Portfolio
 
-A small, fast personal site: a home page, an MDX blog, and a projects page with expanding cards. One 640px column, light and dark themes, and no template copy to delete.
+A minimal developer portfolio template for Next.js 16: a home page, an MDX blog, and a projects page with expanding cards. One 640px column, light and dark themes, Motion animations, and no template copy to delete.
 
 I built it for myself. It is MIT licensed, so fork it and make it yours.
+
+Live site: [khakha.vercel.app](https://khakha.vercel.app)
 
 ![Sleek Portfolio preview](public/preview.png)
 
@@ -20,6 +22,7 @@ I built it for myself. It is MIT licensed, so fork it and make it yours.
 - **Page transitions.** The header stays mounted between pages, and the hero avatar shrinks into the corner logo using view transitions.
 - **Smooth scrolling** with Lenis, turned off for anyone who prefers reduced motion.
 - **RSS feed** at `/feed.xml`.
+- **Search and AI search ready.** Every page has a canonical URL, Open Graph and X cards, and schema.org JSON-LD (`Person`, `ProfilePage`, `BlogPosting`, `Blog`, `BreadcrumbList`, projects as `SoftwareSourceCode`). `/sitemap.xml` and `/robots.txt` are generated, and `robots.txt` names the AI search crawlers (GPTBot, ClaudeBot, PerplexityBot and others) so they can index the site. `/llms.txt` and `/llms-full.txt` give AI assistants a Markdown summary of the site and the full text of every post, built from the same content as the pages.
 
 ## Tech stack
 
@@ -45,7 +48,7 @@ None are required. The contribution heatmap uses a public GitHub page, so there 
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Optional. Your site's full URL, used for links in the RSS feed. On Vercel it falls back to the production URL, and locally to `http://localhost:3000`. |
+| `NEXT_PUBLIC_SITE_URL` | Recommended. Your site's full URL, such as `https://example.com`. Canonical URLs, the sitemap, structured data, the RSS feed and `llms.txt` all use it. On Vercel it falls back to the production URL, and locally to `http://localhost:3000`. |
 
 ## Getting started
 
@@ -72,7 +75,7 @@ These are the files you will touch, roughly in order:
 
 | File | What it holds |
 | --- | --- |
-| `src/lib/site.ts` | Name, email, GitHub handle, social links, resume link |
+| `src/lib/site.ts` | Name, job title, the description search engines and link previews show, keywords, email, social links, resume link |
 | `src/app/page.tsx` | The intro paragraph on the home page |
 | `src/lib/content.ts` | Projects and the short work list |
 | `content/blog/` | Posts, one `.mdx` file each |
