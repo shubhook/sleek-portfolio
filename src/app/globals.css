@@ -33,6 +33,7 @@
   --heat: #2ea043;
   --pr-merged: #8250df;
   --pr-open: #1a7f37;
+  --pr-closed: #d1242f;
   --diff-add: #1a7f37;
   --diff-del: #d1242f;
   --background: var(--bg);
@@ -56,6 +57,7 @@
   --heat: #39d353;
   --pr-merged: #bc8cff;
   --pr-open: #56d364;
+  --pr-closed: #f85149;
   --diff-add: #3fb950;
   --diff-del: #f85149;
 }
@@ -1520,13 +1522,21 @@ h1 {
   }
 }
 
-/* Open source: avatars of every account I have shipped into, then recent PRs in one card. */
-.os-orgs {
+/* Open source: avatars of every account I have shipped into, then recent PRs in one card per
+   state (merged, open, closed), switched with icon tabs. */
+/* Avatars on the left and state tabs on the right, then the PR card, then the "Shipped into"
+   line under the card. */
+.os-head {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
   margin-bottom: 16px;
+}
+
+.os-head .os-tabs {
+  margin-left: auto;
 }
 
 .os-avatars {
@@ -1552,14 +1562,13 @@ h1 {
   background: var(--chip);
 }
 
+/* Same type and color as the section label above it. */
 .os-caption {
-  font-size: 16px;
-  line-height: 24px;
+  margin-top: 12px;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 16px;
   color: var(--muted);
-}
-
-.os-name {
-  color: var(--ink);
 }
 
 .os-list {
@@ -1607,8 +1616,7 @@ h1 {
 }
 
 .os-meta,
-.os-date,
-.os-all {
+.os-date {
   font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 12px;
   line-height: 20px;
@@ -1629,67 +1637,65 @@ h1 {
   color: var(--diff-del);
 }
 
-.os-side {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  align-self: start;
-}
-
-/* The date sits on the title's line, the status on the repo line below it. */
+/* The date sits on the title's line. */
 .os-date {
+  align-self: start;
   line-height: 24px;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
-.os-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 12px;
-  line-height: 20px;
-  white-space: nowrap;
-}
-
-.os-status.merged {
-  color: var(--pr-merged);
-}
-
-.os-status.open {
-  color: var(--pr-open);
-}
-
-.os-status svg {
+.os-tab svg {
   fill: currentColor;
 }
 
+/* Each state's icon in GitHub's color, until its tab is the active one. */
+.os-tab.merged:not([data-state="active"]) svg {
+  color: var(--pr-merged);
+}
+
+.os-tab.open:not([data-state="active"]) svg {
+  color: var(--pr-open);
+}
+
+.os-tab.closed:not([data-state="active"]) svg {
+  color: var(--pr-closed);
+}
+
+/* The card's last row: a hairline, then a full-width link to the rest on GitHub. */
 .os-all {
-  display: inline-block;
-  margin-top: 16px;
-  font-family: var(--font-geist), system-ui, sans-serif;
-  font-size: 16px;
-  line-height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--muted);
   text-decoration: none;
-  transition: color 160ms ease;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease;
+}
+
+.os-list ul + .os-all {
+  position: relative;
+}
+
+.os-list ul + .os-all::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 12px;
+  right: 12px;
+  height: 1px;
+  background: var(--line);
 }
 
 .os-all:hover {
+  background: var(--soft);
   color: var(--ink);
-}
-
-@media (max-width: 640px) {
-  .os-row {
-    grid-template-columns: 32px minmax(0, 1fr);
-    align-items: start;
-  }
-
-  .os-side {
-    grid-column: 2;
-    flex-direction: row;
-    gap: 8px;
-  }
 }
 
 .heat-caption {
@@ -1834,9 +1840,15 @@ html.theme-switching::view-transition-new(root) {
     padding: 4px;
   }
 
-  .os-row {
+  .os-row,
+  .os-all {
     column-gap: 12px;
     padding: 12px 8px;
+  }
+
+  .os-list ul + .os-all::before {
+    left: 8px;
+    right: 8px;
   }
 
   .os-meta {

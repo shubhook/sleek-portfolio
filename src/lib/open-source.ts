@@ -6,10 +6,21 @@ export const EXCLUDED_OWNERS = ["shubhook", "shiphook", "tushar00045", "shubhamg
 // Entries are "owner/repo" for a whole repo or "owner/repo#123" for one PR. Case does not matter.
 export const HIDDEN: string[] = [];
 
-// Pinned entries are listed first, in this order. The rest follow, merged before open and newest first.
+// Pinned entries are listed first, in this order. The rest follow, merged, then open, then closed, newest first.
 export const PINNED: string[] = [];
 
 const REVALIDATE = 6 * 60 * 60;
+
+export const STATUS_ORDER: PullRequestStatus[] = ["merged", "open", "closed"];
+
+// The GitHub search filters that list every PR in one status, for the "Show all" links.
+export const STATUS_QUERY: Record<PullRequestStatus, string[]> = {
+  merged: ["is:merged"],
+  open: ["is:open", "-is:draft"],
+  closed: ["is:closed", "is:unmerged"],
+};
+
+export type PullRequestStatus = "merged" | "open" | "closed";
 
 export type PullRequest = {
   url: string;
@@ -17,7 +28,7 @@ export type PullRequest = {
   number: number;
   owner: string;
   repo: string;
-  status: "merged" | "open";
+  status: PullRequestStatus;
   date: string;
 };
 
@@ -28,6 +39,7 @@ type SearchItem = {
   state: "open" | "closed";
   draft?: boolean;
   created_at: string;
+  closed_at: string | null;
   repository_url: string;
   pull_request?: { merged_at: string | null };
 };
@@ -46,8 +58,11 @@ function toPullRequest(item: SearchItem): PullRequest | null {
   if (mergedAt) {
     return { url: item.html_url, title: item.title, number: item.number, owner, repo, status: "merged", date: mergedAt };
   }
-  // Drafts are not under review yet, and closed without merging means rejected.
-  if (item.state !== "open" || item.draft) return null;
+  if (item.state === "closed") {
+    return { url: item.html_url, title: item.title, number: item.number, owner, repo, status: "closed", date: item.closed_at ?? item.created_at };
+  }
+  // Drafts are not under review yet.
+  if (item.draft) return null;
   return { url: item.html_url, title: item.title, number: item.number, owner, repo, status: "open", date: item.created_at };
 }
 
@@ -78,7 +93,7 @@ export async function getPullRequests(
     const index = matches(PINNED, `${pr.owner}/${pr.repo}`, pr.number);
     return index === -1 ? PINNED.length : index;
   };
-  const group = (pr: PullRequest) => (pr.status === "merged" ? 0 : 1);
+  const group = (pr: PullRequest) => STATUS_ORDER.indexOf(pr.status);
   return prs.sort(
     (a, b) => rank(a) - rank(b) || group(a) - group(b) || b.date.localeCompare(a.date),
   );

@@ -7,10 +7,13 @@ import { getPullRequests } from "@/lib/open-source";
 import { SITE } from "@/lib/site";
 
 // Work experience. Open source is the only entry for now. Its start year is the year of
-// my oldest PR that GitHub returns, and it lists every repo with a merged PR of mine.
+// my oldest merged or open PR that GitHub returns, and it lists every repo with a merged PR of mine.
 export async function WorkExperience() {
   const prs = await getPullRequests();
-  const years = (prs ?? []).map((pr) => new Date(pr.date).getUTCFullYear());
+  // Closed PRs were never taken in, so they don't count toward the start year.
+  const years = (prs ?? [])
+    .filter((pr) => pr.status !== "closed")
+    .map((pr) => new Date(pr.date).getUTCFullYear());
   const since = years.length > 0 ? Math.min(...years) : null;
 
   const repos = new Map<string, { owner: string; repo: string }>();
