@@ -1318,7 +1318,8 @@ h1 {
   display: flex;
 }
 
-/* Recent weeks stay pinned to the right; on narrow screens the oldest weeks fade out on the left. */
+/* Recent weeks stay pinned to the right. A full year (53 weeks at 13px) is wider than the
+   672px column, so the oldest weeks are always cut off on the left and fade out there. */
 .heat-scroll {
   display: flex;
   justify-content: flex-end;
@@ -1326,17 +1327,11 @@ h1 {
   flex: 1;
   overflow: hidden;
   padding: 3px;
+  mask-image: linear-gradient(to right, transparent, black 32px);
 }
 
 .heat-body {
   flex: 1 0 auto;
-}
-
-/* Below the full width the oldest weeks are cut off, so fade them out. */
-@media (max-width: 760px) {
-  .heat-scroll {
-    mask-image: linear-gradient(to right, transparent, black 32px);
-  }
 }
 
 .heat-grid {
