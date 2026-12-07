@@ -8,6 +8,24 @@ function siteUrl() {
 
 export const SITE = {
   name: "Shubham Khakha",
+  jobTitle: "Software engineer",
+  // Used in search results, link previews, the RSS feed and llms.txt. Keep it to facts.
+  description:
+    "Shubham Khakha is a software engineer building Helm, a Rust code editor for macOS that coding agents write. Other work includes Huddle, SkillSync and open source contributions. The blog covers Rust, AI agents, developer tools and hiring.",
+  keywords: [
+    "Shubham Khakha",
+    "software engineer",
+    "developer portfolio",
+    "Rust",
+    "TypeScript",
+    "Next.js",
+    "AI agents",
+    "code editor",
+    "open source",
+  ],
+  twitterHandle: "@khakha_x",
+  // The repo this site is built from.
+  sourceRepo: "https://github.com/shubhook/sleek-portfolio",
   email: "khakhashubham@gmail.com",
   github: "https://github.com/shubhook",
   githubHandle: "shubhook",
@@ -22,3 +40,10 @@ export const SITE = {
   skillsyncRepo: "https://github.com/shubhook/skillsync.ai",
   skillsyncLive: "https://aiskillsync.vercel.app",
 } as const;
+
+// Profiles that belong to the same person, for structured data.
+export const SAME_AS = [SITE.github, SITE.twitter, SITE.linkedin];
+
+export function absoluteUrl(path = "/") {
+  return `${SITE.url}${path === "/" ? "" : path}`;
+}

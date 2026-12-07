@@ -4,6 +4,7 @@ import {
   LinkedinLogo,
   XLogo,
 } from "@phosphor-icons/react/dist/ssr";
+import type { Metadata } from "next";
 import { siBuymeacoffee } from "simple-icons";
 
 import { Anvil } from "@/components/anvil";
@@ -17,8 +18,14 @@ import { RowList } from "@/components/row-list";
 import { SectionLabel } from "@/components/section-label";
 import { WorkExperience } from "@/components/work-experience";
 import { WORK } from "@/lib/content";
+import { RSS_ALTERNATE } from "@/lib/metadata";
 import { getPosts } from "@/lib/posts";
 import { SITE } from "@/lib/site";
+
+// The title and description come from the layout.
+export const metadata: Metadata = {
+  alternates: { canonical: "/", types: RSS_ALTERNATE },
+};
 
 export default function HomePage() {
   const posts = getPosts();

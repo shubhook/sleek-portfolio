@@ -9,6 +9,7 @@ import remarkGfm from "remark-gfm";
 import { PostRow } from "@/components/post-row";
 import { ReadingProgress } from "@/components/reading-progress";
 import { SectionLabel } from "@/components/section-label";
+import { RSS_ALTERNATE } from "@/lib/metadata";
 import { getNextPost, getPost, getPosts } from "@/lib/posts";
 import { postSlugSchema } from "@/lib/schemas";
 import { SITE } from "@/lib/site";
@@ -44,19 +45,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: post.title,
     description: post.description,
-    alternates: { canonical: `/blog/${post.slug}` },
+    keywords: post.tags,
+    authors: [{ name: SITE.name, url: SITE.url }],
+    alternates: { canonical: `/blog/${post.slug}`, types: RSS_ALTERNATE },
     openGraph: {
       type: "article",
+      locale: "en_US",
       siteName: SITE.name,
       title: post.title,
       description: post.description,
       url: `/blog/${post.slug}`,
       publishedTime: post.date,
-      authors: [SITE.name],
+      authors: [SITE.url],
+      section: "Blog",
       tags: post.tags,
     },
     twitter: {
       card: "summary_large_image",
+      site: SITE.twitterHandle,
+      creator: SITE.twitterHandle,
       title: post.title,
       description: post.description,
     },

@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Caveat, Geist, Geist_Mono } from "next/font/google";
 import { ViewTransitions } from "next-view-transitions";
 
 import { Providers } from "@/components/providers";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { RSS_ALTERNATE } from "@/lib/metadata";
 import { getPosts } from "@/lib/posts";
 import { SITE } from "@/lib/site";
 import { THEME_SCRIPT } from "@/lib/theme";
@@ -33,22 +34,54 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: "Shubham Khakha",
-    template: "%s · Shubham Khakha",
-  },
-  description: "I write software.",
   metadataBase: new URL(SITE.url),
+  title: {
+    default: `${SITE.name} · ${SITE.jobTitle}`,
+    template: `%s · ${SITE.name}`,
+  },
+  description: SITE.description,
+  applicationName: SITE.name,
+  authors: [{ name: SITE.name, url: SITE.url }],
+  creator: SITE.name,
+  publisher: SITE.name,
+  keywords: [...SITE.keywords],
+  category: "technology",
+  // No canonical here: pages inherit it, and each page sets its own through pageMetadata().
+  alternates: { types: RSS_ALTERNATE },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
     type: "website",
+    locale: "en_US",
     siteName: SITE.name,
-    title: SITE.name,
-    description: "I write software.",
+    title: `${SITE.name} · ${SITE.jobTitle}`,
+    description: SITE.description,
     url: "/",
   },
   twitter: {
     card: "summary_large_image",
+    site: SITE.twitterHandle,
+    creator: SITE.twitterHandle,
+    title: `${SITE.name} · ${SITE.jobTitle}`,
+    description: SITE.description,
   },
+};
+
+// Browser chrome follows the page background in each theme.
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
