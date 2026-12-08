@@ -9,7 +9,7 @@ import {
 import { ArrowUpRight } from "@phosphor-icons/react";
 import * as m from "motion/react-m";
 import Image from "next/image";
-import { useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { DiffStat, PullRequest, PullRequestStatus } from "@/lib/open-source";
@@ -84,6 +84,16 @@ function Row({ pr, stat }: { pr: PullRequest; stat: DiffStat | null }) {
   );
 }
 
+// The clip that shows only the active tab of the overlay copy, from the trigger's box inside the
+// tab list.
+function clipFor(wrap: HTMLElement, tab: HTMLElement) {
+  const top = tab.offsetTop;
+  const left = tab.offsetLeft;
+  const right = wrap.clientWidth - left - tab.offsetWidth;
+  const bottom = wrap.clientHeight - top - tab.offsetHeight;
+  return `inset(${top}px ${right}px ${bottom}px ${left}px round 6px)`;
+}
+
 // The avatars sit on the left of the tab row, and the caption goes under the card.
 export function OpenSourceTabs({
   groups,
@@ -97,6 +107,25 @@ export function OpenSourceTabs({
   const [active, setActive] = useState(groups[0]?.status);
   // The first list renders on the server and shows at once; only later switches fade in.
   const [switched, setSwitched] = useState(false);
+  const wrap = useRef<HTMLDivElement>(null);
+  const overlay = useRef<HTMLDivElement>(null);
+
+  // Keep the overlay's clip on the active tab, and follow it when the row reflows.
+  useLayoutEffect(() => {
+    const box = wrap.current;
+    const copy = overlay.current;
+    if (!box || !copy) return;
+    const place = () => {
+      const tab = box.querySelector<HTMLElement>('.os-tabs [data-state="active"]');
+      if (!tab) return;
+      copy.style.clipPath = clipFor(box, tab);
+      box.dataset.ready = "";
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, [active]);
 
   return (
     <Tabs
@@ -107,24 +136,39 @@ export function OpenSourceTabs({
       }}
     >
       <div className="os-head">
-        {avatars}
-        <TabsList className="os-tabs" aria-label="Pull requests by state">
-          {groups.map(({ status, total }) => {
-            const { label, icon: StatusIcon } = TAB[status];
-            return (
-              <TabsTrigger
-                key={status}
-                value={status}
-                className={`os-tab ${status}`}
-                aria-label={`${label}, ${WHOLE.format(total)}`}
-                title={label}
-              >
-                <StatusIcon size={12} aria-hidden />
-                <span className="n">{WHOLE.format(total)}</span>
-              </TabsTrigger>
-            );
-          })}
-        </TabsList>
+        {/* Same as the caption below: a single static child needs no key. */}
+        <>{avatars}</>
+        <div className="os-tabs-wrap" ref={wrap}>
+          <TabsList className="os-tabs" aria-label="Pull requests by state">
+            {groups.map(({ status, total }) => {
+              const { label, icon: StatusIcon } = TAB[status];
+              return (
+                <TabsTrigger
+                  key={status}
+                  value={status}
+                  className={`os-tab ${status}`}
+                  aria-label={`${label}, ${WHOLE.format(total)}`}
+                  title={label}
+                >
+                  <StatusIcon size={12} aria-hidden />
+                  <span className="n">{WHOLE.format(total)}</span>
+                </TabsTrigger>
+              );
+            })}
+          </TabsList>
+          {/* The same tabs, all styled as active and clipped to the active one. */}
+          <div className="pills os-tabs-overlay" ref={overlay} aria-hidden>
+            {groups.map(({ status, total }) => {
+              const { icon: StatusIcon } = TAB[status];
+              return (
+                <span key={status} className={`pill os-tab ${status}`} data-state="active">
+                  <StatusIcon size={12} aria-hidden />
+                  <span className="n">{WHOLE.format(total)}</span>
+                </span>
+              );
+            })}
+          </div>
+        </div>
       </div>
       {groups.map(({ status, total, shown, allUrl }) => (
         <TabsContent key={status} value={status}>

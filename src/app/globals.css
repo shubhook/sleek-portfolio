@@ -1617,7 +1617,45 @@ h1 {
 
 /* Contributions: cells grow and fade in, newest week first, when the graph scrolls into view. */
 .heat {
+  position: relative;
   display: flex;
+}
+
+/* One tooltip for the whole graph, placed over the cell under the pointer. It waits before the
+   first one opens, then moves between cells instantly. */
+.heat-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.heat-tip-body {
+  translate: -50% calc(-100% - 6px);
+  white-space: nowrap;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 12px;
+  line-height: 16px;
+  opacity: 0;
+  scale: 0.97;
+  transform-origin: bottom center;
+  transition:
+    opacity 100ms var(--ease-out),
+    scale 100ms var(--ease-out);
+}
+
+.heat-tip-body[data-open] {
+  opacity: 1;
+  scale: 1;
+  transition-duration: 125ms;
+}
+
+.heat-tip-body[data-instant] {
+  transition-duration: 0ms;
 }
 
 /* Recent weeks stay pinned to the right. A full year (53 weeks at 13px) is wider than the
@@ -1867,8 +1905,56 @@ h1 {
   margin-bottom: 16px;
 }
 
-.os-head .os-tabs {
+.os-head .os-tabs-wrap {
   margin-left: auto;
+}
+
+/* The active tab's color moves with a clipped copy of the tab list laid over the real one, so
+   the color slides across instead of fading out on one tab and in on the next. */
+.os-tabs-wrap {
+  position: relative;
+}
+
+.os-tabs-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: clip-path 200ms var(--ease-out);
+}
+
+.os-tabs-wrap[data-ready] .os-tabs-overlay {
+  visibility: visible;
+}
+
+/* Once the copy is in place, the real tabs all look inactive and keep their state colors. */
+.os-tabs-wrap[data-ready] .os-tabs .pill[data-state="active"] {
+  background: var(--soft);
+  border-color: var(--soft);
+  color: var(--muted);
+}
+
+.os-tabs-wrap[data-ready] .os-tabs .pill[data-state="active"] .n {
+  color: var(--faint);
+  opacity: 1;
+}
+
+.os-tabs-wrap[data-ready] .os-tabs .os-tab.merged svg {
+  color: var(--pr-merged);
+}
+
+.os-tabs-wrap[data-ready] .os-tabs .os-tab.open svg {
+  color: var(--pr-open);
+}
+
+.os-tabs-wrap[data-ready] .os-tabs .os-tab.closed svg {
+  color: var(--pr-closed);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .os-tabs-overlay {
+    transition: none;
+  }
 }
 
 .os-avatars {
