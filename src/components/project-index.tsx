@@ -218,7 +218,7 @@ export function ProjectIndex({ projects }: Props) {
             }
             onClick={() => setActive(project.slug)}
             // The same slight zoom as the off the grid tiles on the home page.
-            whileHover={{ scale: 1.03, transition: HOVER }}
+            whileHover={{ scale: 1.015, transition: HOVER }}
             whileTap={{ scale: 0.98, transition: PRESS }}
             onPointerEnter={() => preloadPreview(project)}
             onFocus={() => preloadPreview(project)}

@@ -23,7 +23,7 @@ type Custom = { wide: boolean; index: number };
 // Watching slides in from the left, the covers from the right, one after another. The spring
 // overshoots a little and settles, so each tile lands with a small snap.
 const tileVariants: Variants = {
-  hidden: ({ wide }: Custom) => ({ opacity: 0, x: wide ? -48 : 48 }),
+  hidden: ({ wide }: Custom) => ({ opacity: 0, x: wide ? -20 : 20 }),
   shown: ({ index }: Custom) => ({
     opacity: 1,
     x: 0,

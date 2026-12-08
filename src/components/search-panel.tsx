@@ -130,9 +130,24 @@ export default function SearchPanel({
     <>
       <input
         className="search-input mt-3"
+        type="search"
         placeholder="Posts, projects"
+        aria-label="Search posts and projects"
         value={query}
         onChange={(event) => setQuery(event.target.value)}
+        onKeyDown={(event) => {
+          // Enter opens the first result.
+          if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
+          const first = items[0];
+          if (!first) return;
+          event.preventDefault();
+          onClose();
+          router.push(first.href);
+        }}
+        enterKeyHint="search"
+        autoCapitalize="none"
+        autoCorrect="off"
+        spellCheck={false}
         autoFocus
       />
       <SearchResults query={query} items={items} platform={platform} onPick={onClose} />

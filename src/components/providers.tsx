@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 
 import { ThemeSync } from "@/components/theme-toggle";
-import { useMediaQuery } from "@/hooks/use-media-query";
 
 function ScrollReset() {
   const pathname = usePathname();
@@ -51,12 +50,10 @@ const loadFeatures = () =>
 if (typeof window !== "undefined") void loadFeatures();
 
 export function Providers({ children }: { children: ReactNode }) {
-  const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
   return (
-    <ReactLenis
-      root
-      options={{ lerp: 0.08, duration: 1.1, smoothWheel: !reduced }}
-    >
+    // Wheel and touch scrolling stay native: the page stops when the hand stops. Lenis is kept
+    // for stopping the page while a panel is open and for programmatic scrolls.
+    <ReactLenis root options={{ smoothWheel: false }}>
       <ThemeSync />
       <ViewTransitionGuard />
       <ScrollReset />

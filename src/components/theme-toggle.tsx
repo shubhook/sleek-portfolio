@@ -4,7 +4,7 @@ import { Moon, Sun } from "lucide-react";
 import type * as React from "react";
 import { useEffect, useLayoutEffect, useSyncExternalStore } from "react";
 
-import { EASE_IN_OUT } from "@/lib/motion";
+import { EASE_OUT } from "@/lib/motion";
 import {
   applyTheme,
   preferredTheme,
@@ -110,7 +110,7 @@ export function ThemeToggle() {
           root,
           "clipPath",
           [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`],
-          { duration: SPREAD_MS, ease: [...EASE_IN_OUT] },
+          { duration: SPREAD_MS, ease: [...EASE_OUT] },
           "::view-transition-new(root)",
         );
       })

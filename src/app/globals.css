@@ -432,6 +432,7 @@ button:focus-visible {
 }
 
 h1 {
+  text-wrap: balance;
   font-size: 24px;
   line-height: 32px;
   font-weight: 700;
@@ -447,6 +448,7 @@ h1 {
 }
 
 .lede {
+  text-wrap: pretty;
   margin-top: 20px;
   font-size: 16px;
   line-height: 28px;
@@ -501,9 +503,18 @@ h1 {
   transition: color 160ms ease;
 }
 
+/* The arrow leans toward where the link goes. */
+.section-more svg {
+  transition: transform 160ms var(--ease-out);
+}
+
 @media (hover: hover) and (pointer: fine) {
   .section-more:hover {
     color: var(--ink);
+  }
+
+  .section-more:hover svg {
+    transform: translateX(2px);
   }
 }
 
@@ -810,6 +821,7 @@ h1 {
 }
 
 .card h3 {
+  text-wrap: balance;
   font-size: 16px;
   line-height: 24px;
   font-weight: 500;
@@ -817,6 +829,7 @@ h1 {
 }
 
 .card .dek {
+  text-wrap: pretty;
   font-size: 14px;
   line-height: 20px;
   color: var(--muted);
@@ -1031,6 +1044,7 @@ h1 {
 
 .article p {
   margin-top: 20px;
+  text-wrap: pretty;
 }
 
 .article ul,
@@ -1552,6 +1566,7 @@ h1 {
 }
 
 .pcard h3 {
+  text-wrap: balance;
   font-size: 16px;
   line-height: 24px;
   font-weight: 600;
@@ -2038,6 +2053,10 @@ h1 {
   border: 1px solid var(--line);
 }
 
+.search-input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
 .search-input {
   width: 100%;
   height: 40px;
@@ -2240,4 +2259,9 @@ html.theme-switching::view-transition-new(root) {
   .nav {
     gap: 10px;
   }
+}
+
+/* Selected text keeps the theme's colors. */
+::selection {
+  background: color-mix(in oklab, var(--ink) 15%, transparent);
 }
