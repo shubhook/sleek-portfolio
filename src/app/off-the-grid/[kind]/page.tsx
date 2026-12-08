@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 
+import { CoverGrid } from "@/components/cover-grid";
 import { pageMetadata } from "@/lib/metadata";
 import { GRID_KINDS, gridKind, OFF_THE_GRID } from "@/lib/off-the-grid";
 import { SITE } from "@/lib/site";
@@ -40,25 +40,7 @@ export default async function OffTheGridKindPage({ params }: Props) {
       <div className="page-head">
         <h1>{kind.title}</h1>
       </div>
-      <ul className="otg-covers" data-kind={kind.slug}>
-        {items.map((item, index) => (
-          <li key={item.image}>
-            <span className="otg-cover-image">
-              <Image
-                src={`/off-the-grid/${item.image}`}
-                alt=""
-                fill
-                sizes="(max-width: 640px) 50vw, 180px"
-                loading={index < 4 ? "eager" : "lazy"}
-              />
-            </span>
-            <span className="otg-cover-title">{item.title}</span>
-            {item.note ? (
-              <span className="otg-cover-note">{item.note}</span>
-            ) : null}
-          </li>
-        ))}
-      </ul>
+      <CoverGrid items={items} kind={kind.slug} />
     </>
   );
 }

@@ -12,6 +12,8 @@ import {
   getPullRequests,
   STATUS_ORDER,
   STATUS_QUERY,
+  type DiffStat,
+  type PullRequest,
   type PullRequestStatus,
 } from "@/lib/open-source";
 import { SITE } from "@/lib/site";
@@ -40,7 +42,16 @@ function searchUrl(status?: PullRequestStatus) {
 }
 
 export async function OpenSource() {
-  const prs = await getPullRequests();
+  return <OpenSourceView prs={await getPullRequests()} />;
+}
+
+export async function OpenSourceView({
+  prs,
+  getStat = getDiffStat,
+}: {
+  prs: PullRequest[] | null;
+  getStat?: (pr: PullRequest) => Promise<DiffStat | null>;
+}) {
   if (prs?.length === 0) return null;
 
   if (!prs) {
@@ -65,7 +76,7 @@ export async function OpenSource() {
       .filter((list) => list.length > 0)
       .map(async (list) => {
         const shown = list.slice(0, SHOWN);
-        const stats = await Promise.all(shown.map(getDiffStat));
+        const stats = await Promise.all(shown.map((pr) => getStat(pr)));
         return {
           status: list[0].status,
           total: list.length,
@@ -77,7 +88,7 @@ export async function OpenSource() {
 
   return (
     <section className="section">
-      <SectionLabel title="Open source" count={`${merged.length} merged`} />
+      <SectionLabel title="Open source" count={`${merged.length.toLocaleString("en-US")} merged`} />
       <OpenSourceTabs
         groups={groups}
         avatars={

@@ -411,7 +411,7 @@ h1 {
 
 .job {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   column-gap: 24px;
   align-items: center;
   padding: 12px 0;
@@ -420,7 +420,7 @@ h1 {
 }
 
 .job.has-icon {
-  grid-template-columns: 48px 1fr auto;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
   column-gap: 12px;
 }
 
@@ -581,8 +581,20 @@ h1 {
   line-height: 24px;
   font-weight: 500;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 0 8px;
+}
+
+/* Names and lines that come from content: a long word or URL breaks instead of pushing the
+   date off the row. */
+.job .org-name,
+.job .roleline,
+.card h3,
+.card .dek,
+.page-head h1,
+.search-hit {
+  overflow-wrap: anywhere;
 }
 
 .anvil {
@@ -591,6 +603,7 @@ h1 {
 }
 
 .job .roleline {
+  display: block;
   font-size: 14px;
   line-height: 20px;
   color: var(--muted);
@@ -670,7 +683,7 @@ h1 {
 
 .card {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   column-gap: 24px;
   align-items: center;
   padding: 12px 0;
@@ -722,6 +735,23 @@ h1 {
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
+}
+
+/* A long tag name shortens in the button instead of pushing RSS off the row. The full name
+   is in the button's title and the menu. */
+.filter .btn {
+  min-width: 0;
+}
+
+.filter-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toolbar > .btn,
+.filter-clear {
+  flex-shrink: 0;
 }
 
 .filter-clear {
@@ -809,6 +839,13 @@ h1 {
 
 .article {
   margin-top: 8px;
+}
+
+.empty-note {
+  padding: 12px 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--muted);
 }
 
 .article .byline {
@@ -1068,7 +1105,7 @@ h1 {
   }
 
   .card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
 }
@@ -1471,6 +1508,15 @@ h1 {
   min-height: 200px;
 }
 
+/* Only one kind has entries: its tile takes the whole row. */
+.otg-grid[data-count="1"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.otg-grid[data-count="1"] .otg-tile {
+  aspect-ratio: 16 / 9;
+}
+
 .otg-link {
   position: absolute;
   inset: 0;
@@ -1512,11 +1558,25 @@ h1 {
   color: rgb(255 255 255 / 0.7);
 }
 
+/* The strip never grows past the cover: the label and note keep one line and the title two.
+   The kind's page shows every title in full. */
+.otg-label,
+.otg-note {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .otg-title {
   margin-top: 4px;
   font-size: 16px;
   line-height: 24px;
   font-weight: 600;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
 .otg-note {
@@ -1542,6 +1602,7 @@ h1 {
     grid-column: 1 / -1;
     grid-row: auto;
     aspect-ratio: 16 / 9;
+    min-height: 0;
   }
 }
 
@@ -1896,7 +1957,7 @@ html.theme-switching::view-transition-new(root) {
 
   /* Work row: the date moves under the text instead of squeezing it. */
   .job.has-icon {
-    grid-template-columns: 48px 1fr;
+    grid-template-columns: 48px minmax(0, 1fr);
     align-items: start;
   }
 
@@ -1941,5 +2002,16 @@ html.theme-switching::view-transition-new(root) {
   .pcard-close {
     width: 36px;
     height: 36px;
+  }
+}
+
+/* On 320px phones the photo, three links and two buttons need tighter gaps to fit. */
+@media (max-width: 359px) {
+  .site-header {
+    gap: 12px;
+  }
+
+  .nav {
+    gap: 10px;
   }
 }

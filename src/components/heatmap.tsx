@@ -1,10 +1,13 @@
 import { HeatGrid } from "@/components/heat-grid";
 import { SectionLabel } from "@/components/section-label";
-import { getContributions } from "@/lib/github";
+import { getContributions, type Contributions } from "@/lib/github";
 import { SITE } from "@/lib/site";
 
 export async function Heatmap() {
-  const data = await getContributions();
+  return <HeatmapView data={await getContributions()} />;
+}
+
+export function HeatmapView({ data }: { data: Contributions | null }) {
   const heading = (
     <SectionLabel
       title="Contributions"

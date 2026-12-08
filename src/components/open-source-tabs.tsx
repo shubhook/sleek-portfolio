@@ -39,11 +39,12 @@ function shortDate(iso: string) {
   return `${month} ${String(date.getUTCFullYear()).slice(2)}`;
 }
 
-// 2000 -> "2K", 2300 -> "2.3K", 584 -> "584".
-function compact(n: number) {
-  if (n < 1000) return String(n);
-  return `${(n / 1000).toFixed(1).replace(/\.0$/, "")}K`;
-}
+// 2000 -> "2K", 2300 -> "2.3K", 584 -> "584", 1284337 -> "1.3M".
+const COMPACT = new Intl.NumberFormat("en-US", {
+  notation: "compact",
+  maximumFractionDigits: 1,
+});
+const WHOLE = new Intl.NumberFormat("en-US");
 
 function avatar(owner: string) {
   return `https://avatars.githubusercontent.com/${owner}?size=80`;
@@ -62,15 +63,17 @@ function Row({ pr, stat }: { pr: PullRequest; stat: DiffStat | null }) {
           unoptimized
         />
         <span className="os-main">
-          <span className="os-title">{pr.title}</span>
+          <span className="os-title" title={pr.title}>
+            {pr.title}
+          </span>
           <span className="os-meta">
-            <span>
+            <span title={`${pr.owner}/${pr.repo}`}>
               {pr.owner}/{pr.repo}
             </span>
             {stat ? (
               <>
-                <span className="os-add">+{compact(stat.additions)}</span>
-                <span className="os-del">-{compact(stat.deletions)}</span>
+                <span className="os-add">+{COMPACT.format(stat.additions)}</span>
+                <span className="os-del">-{COMPACT.format(stat.deletions)}</span>
               </>
             ) : null}
           </span>
@@ -113,11 +116,11 @@ export function OpenSourceTabs({
                 key={status}
                 value={status}
                 className={`os-tab ${status}`}
-                aria-label={`${label}, ${total}`}
+                aria-label={`${label}, ${WHOLE.format(total)}`}
                 title={label}
               >
                 <StatusIcon size={12} aria-hidden />
-                <span className="n">{total}</span>
+                <span className="n">{WHOLE.format(total)}</span>
               </TabsTrigger>
             );
           })}
@@ -138,7 +141,7 @@ export function OpenSourceTabs({
             {/* The rest open on GitHub, from the card's last row. */}
             {total > shown.length ? (
               <a className="os-all" href={allUrl} target="_blank" rel="noreferrer">
-                Show all {total}
+                Show all {WHOLE.format(total)}
                 <ArrowUpRight size={12} weight="bold" aria-hidden />
               </a>
             ) : null}
