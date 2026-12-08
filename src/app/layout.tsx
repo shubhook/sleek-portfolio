@@ -77,7 +77,13 @@ export const metadata: Metadata = {
 };
 
 // Browser chrome follows the page background in each theme.
+// viewport-fit=cover lets the page paint behind the notch and home indicator; the layout pads its
+// content back out with env(safe-area-inset-*). Zoom stays allowed.
 export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#fafafa" },
     { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },

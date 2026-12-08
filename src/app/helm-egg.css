@@ -36,8 +36,10 @@
   flex-shrink: 0;
 }
 
-.helm-avatar:hover .doodle {
-  color: var(--ink);
+@media (hover: hover) and (pointer: fine) {
+  .helm-avatar:hover .doodle {
+    color: var(--ink);
+  }
 }
 
 .doodle-arrow-up {
@@ -166,16 +168,22 @@
   cursor: pointer;
 }
 
-.helm-titlebar:hover .helm-light.close {
-  background: #ff5f57;
+@media (hover: hover) and (pointer: fine) {
+  .helm-titlebar:hover .helm-light.close {
+    background: #ff5f57;
+  }
 }
 
-.helm-titlebar:hover .helm-light.min {
-  background: #febc2e;
+@media (hover: hover) and (pointer: fine) {
+  .helm-titlebar:hover .helm-light.min {
+    background: #febc2e;
+  }
 }
 
-.helm-titlebar:hover .helm-light.max {
-  background: #28c840;
+@media (hover: hover) and (pointer: fine) {
+  .helm-titlebar:hover .helm-light.max {
+    background: #28c840;
+  }
 }
 
 .helm-title {
@@ -218,8 +226,10 @@
   transition: color 160ms ease;
 }
 
-.helm-tab:hover {
-  color: var(--ink);
+@media (hover: hover) and (pointer: fine) {
+  .helm-tab:hover {
+    color: var(--ink);
+  }
 }
 
 .helm-tab[aria-selected="true"] {
@@ -254,6 +264,8 @@
   flex: 1;
   min-height: 0;
   overflow: auto;
+  /* Scrolling past the end of the code doesn't scroll the page behind the window. */
+  overscroll-behavior: contain;
   font-size: 12px;
   line-height: 20px;
 }

@@ -22,6 +22,9 @@
    Text color follows the same order: --ink for titles, --summary for long-form body text,
    --muted for secondary lines, --faint for dates and counts. */
 :root {
+  color-scheme: light;
+  /* EASE_OUT in lib/motion.ts, for CSS transitions. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --bg: #fafafa;
   --paper: #ffffff;
   --ink: #171717;
@@ -46,6 +49,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --bg: #0a0a0a;
   --paper: #141414;
   --ink: #ededed;
@@ -93,6 +97,66 @@ body {
   min-height: 100%;
 }
 
+/* Link rows on touch screens: a pressed tint stands in for the tap flash removed below. Rows
+   with no side padding (projects, posts, the work row) dim instead, since a tint would stop at
+   the text's edge. */
+@media (hover: none) {
+  .os-row:active,
+  .job-repo:active,
+  .search-hit:active,
+  .os-all:active {
+    background: var(--soft);
+  }
+
+  .job,
+  .card {
+    transition: opacity 160ms var(--ease-out);
+  }
+
+  .job:active,
+  .card:active {
+    opacity: 0.6;
+  }
+}
+
+/* Phones: no gray flash over tapped links (each control has its own pressed state below), and
+   no font inflation when the phone turns to landscape. */
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Nothing on the site zooms on double-tap, so taps fire at once instead of waiting 300ms. */
+a,
+button,
+[role="button"],
+[role="tab"],
+[role="menuitem"] {
+  touch-action: manipulation;
+}
+
+/* A long press on a control doesn't select its label. Links in text stay selectable. */
+button,
+[role="button"],
+[role="tab"],
+[role="menuitem"],
+.btn,
+.nav a,
+.tag {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Cards and tiles that are links: a long press doesn't open the link preview callout. */
+.otg-link,
+.os-row,
+.job,
+.card,
+.pcard {
+  -webkit-touch-callout: none;
+}
+
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--accent);
@@ -102,7 +166,7 @@ button:focus-visible {
 .wrap {
   width: min(704px, 100%);
   margin: 0 auto;
-  padding: 12px 16px 0;
+  padding: 12px max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
 }
 
 .site-header {
@@ -190,7 +254,32 @@ button:focus-visible {
   transition:
     color 160ms ease,
     background-color 160ms ease,
-    border-color 160ms ease;
+    border-color 160ms ease,
+    transform 160ms var(--ease-out);
+}
+
+/* Pressed state, on touch and mouse alike: the control gives under the finger the moment it
+   lands, not when it lifts. */
+.search:active,
+.icon-btn:active,
+.btn:active,
+.pill:active,
+.filter-clear:active,
+.footer-social a:active,
+.pcard-close:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search:active,
+  .icon-btn:active,
+  .btn:active,
+  .pill:active,
+  .filter-clear:active,
+  .footer-social a:active,
+  .pcard-close:active {
+    transform: none;
+  }
 }
 
 .btn svg,
@@ -209,18 +298,22 @@ button:focus-visible {
   color: var(--muted);
 }
 
-.search:hover,
-.icon-btn:hover,
-.btn:hover,
-.pill:hover {
-  background: var(--soft);
-  color: var(--ink);
+@media (hover: hover) and (pointer: fine) {
+  .search:hover,
+  .icon-btn:hover,
+  .btn:hover,
+  .pill:hover {
+    background: var(--soft);
+    color: var(--ink);
+  }
 }
 
-.pill:hover,
-.btn.soft:hover {
-  background: var(--line);
-  border-color: var(--line);
+@media (hover: hover) and (pointer: fine) {
+  .pill:hover,
+  .btn.soft:hover {
+    background: var(--line);
+    border-color: var(--line);
+  }
 }
 
 .pill.on,
@@ -280,15 +373,19 @@ button:focus-visible {
   height: 16px;
 }
 
-.btn.solid,
-.btn.solid:hover {
+.btn.solid {
   background: var(--ink);
   color: var(--bg);
   border-color: var(--ink);
 }
 
-.btn.solid:hover {
-  opacity: 0.9;
+@media (hover: hover) and (pointer: fine) {
+  .btn.solid:hover {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+    opacity: 0.9;
+  }
 }
 
 .pills {
@@ -404,8 +501,10 @@ h1 {
   transition: color 160ms ease;
 }
 
-.section-more:hover {
-  color: var(--ink);
+@media (hover: hover) and (pointer: fine) {
+  .section-more:hover {
+    color: var(--ink);
+  }
 }
 
 
@@ -475,9 +574,14 @@ h1 {
   transition: color 160ms ease;
 }
 
-.job-toggle:hover .job-chevron,
 .job-toggle:focus-visible .job-chevron {
   color: var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .job-toggle:hover .job-chevron {
+    color: var(--ink);
+  }
 }
 
 .job-panel {
@@ -526,9 +630,14 @@ h1 {
   transition: background-color 160ms ease;
 }
 
-.job-repo:hover,
 .job-repo:focus-visible {
   background: var(--soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .job-repo:hover {
+    background: var(--soft);
+  }
 }
 
 .job-repo img {
@@ -755,6 +864,7 @@ h1 {
 }
 
 .filter-clear {
+  transition: transform 160ms var(--ease-out);
   width: 24px;
   height: 24px;
   border-radius: 6px;
@@ -764,9 +874,11 @@ h1 {
   color: var(--muted);
 }
 
-.filter-clear:hover {
-  color: var(--ink);
-  background: var(--soft);
+@media (hover: hover) and (pointer: fine) {
+  .filter-clear:hover {
+    color: var(--ink);
+    background: var(--soft);
+  }
 }
 
 .filter-menu {
@@ -807,8 +919,10 @@ h1 {
   transition: color 160ms ease;
 }
 
-.article .byline .tag:hover {
-  color: var(--ink);
+@media (hover: hover) and (pointer: fine) {
+  .article .byline .tag:hover {
+    color: var(--ink);
+  }
 }
 
 .page-head {
@@ -920,9 +1034,11 @@ h1 {
   transition: text-decoration-color 160ms ease;
 }
 
-.article a:hover,
-.lede a:hover {
-  text-decoration-color: var(--ink);
+@media (hover: hover) and (pointer: fine) {
+  .article a:hover,
+  .lede a:hover {
+    text-decoration-color: var(--ink);
+  }
 }
 
 .article blockquote {
@@ -1012,7 +1128,7 @@ h1 {
 
 .site-footer {
   margin-top: 32px;
-  padding-bottom: 32px;
+  padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--line);
 }
 
@@ -1042,12 +1158,15 @@ h1 {
   color: var(--muted);
   transition:
     color 150ms ease,
-    border-color 150ms ease;
+    border-color 150ms ease,
+    transform 160ms var(--ease-out);
 }
 
-.footer-social a:hover {
-  color: var(--ink);
-  border-color: color-mix(in oklab, var(--line), var(--ink) 20%);
+@media (hover: hover) and (pointer: fine) {
+  .footer-social a:hover {
+    color: var(--ink);
+    border-color: color-mix(in oklab, var(--line), var(--ink) 20%);
+  }
 }
 
 .footer-copy {
@@ -1143,7 +1262,9 @@ h1 {
 
 /* Live is the inverted primary (--ink on --bg, so it flips with the theme). Code stays quiet. */
 .pcard-links .btn.solid {
-  transition: opacity 150ms ease;
+  transition:
+    opacity 150ms ease,
+    transform 160ms var(--ease-out);
 }
 
 /* A band along the bottom of the screen. Text blurs and fades into the page before it reaches the pill. */
@@ -1232,7 +1353,9 @@ h1 {
   z-index: 61;
   display: grid;
   place-items: center;
-  padding: 24px 16px;
+  padding:
+    max(24px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px))
+    max(24px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
 }
 
 .pcard.pcard-open {
@@ -1246,7 +1369,7 @@ h1 {
 }
 
 .pcard-scroll {
-  max-height: calc(100dvh - 64px);
+  max-height: calc(100dvh - 64px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -1338,6 +1461,7 @@ h1 {
   backdrop-filter: blur(6px);
   border: 1px solid var(--line);
   color: var(--ink);
+  transition: transform 160ms var(--ease-out);
 }
 
 .pcard-close:focus-visible {
@@ -1453,9 +1577,11 @@ h1 {
   opacity: 0;
 }
 
-.heat-cell:hover {
-  outline: 1px solid color-mix(in oklab, var(--ink) 50%, transparent);
-  outline-offset: 1px;
+@media (hover: hover) and (pointer: fine) {
+  .heat-cell:hover {
+    outline: 1px solid color-mix(in oklab, var(--ink) 50%, transparent);
+    outline-offset: 1px;
+  }
 }
 
 
@@ -1499,8 +1625,10 @@ h1 {
   transition: border-color 160ms ease;
 }
 
-.otg-tile:hover {
-  border-color: var(--line-strong);
+@media (hover: hover) and (pointer: fine) {
+  .otg-tile:hover {
+    border-color: var(--line-strong);
+  }
 }
 
 .otg-tile.otg-wide {
@@ -1678,8 +1806,10 @@ h1 {
   box-shadow: 0 0 0 2px var(--bg);
 }
 
-.os-avatars a:hover {
-  position: relative;
+@media (hover: hover) and (pointer: fine) {
+  .os-avatars a:hover {
+    position: relative;
+  }
 }
 
 .os-avatars img {
@@ -1718,8 +1848,10 @@ h1 {
   transition: background-color 160ms ease;
 }
 
-.os-row:hover {
-  background: var(--soft);
+@media (hover: hover) and (pointer: fine) {
+  .os-row:hover {
+    background: var(--soft);
+  }
 }
 
 .os-owner {
@@ -1825,9 +1957,11 @@ h1 {
   background: var(--line);
 }
 
-.os-all:hover {
-  background: var(--soft);
-  color: var(--ink);
+@media (hover: hover) and (pointer: fine) {
+  .os-all:hover {
+    background: var(--soft);
+    color: var(--ink);
+  }
 }
 
 .heat-caption {
@@ -1882,9 +2016,14 @@ h1 {
   color: inherit;
 }
 
-.search-hit:hover,
 .search-hit:focus-visible {
   background: var(--soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .search-hit:hover {
+    background: var(--soft);
+  }
 }
 
 .search-hit .kicker {

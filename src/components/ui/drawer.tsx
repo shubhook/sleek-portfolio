@@ -45,7 +45,7 @@ function DrawerContent({
       <DrawerOverlay />
       <DrawerPrimitive.Content
         className={cn(
-          "drawer-panel fixed inset-x-0 bottom-0 z-50 mt-24 flex max-h-[85vh] flex-col rounded-t-lg p-4",
+          "drawer-panel fixed inset-x-0 bottom-0 z-50 mt-24 flex max-h-[85dvh] flex-col rounded-t-lg p-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))]",
           className,
         )}
         {...props}
