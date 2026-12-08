@@ -7,6 +7,7 @@ import {
 import type { Metadata } from "next";
 import { siBuymeacoffee } from "simple-icons";
 
+import { CopyEmail } from "@/components/copy-email";
 import { HelmAvatar } from "@/components/helm-egg";
 import { Heatmap } from "@/components/heatmap";
 import { OffTheGrid } from "@/components/off-the-grid";
@@ -74,6 +75,7 @@ export default function HomePage() {
         >
           <EnvelopeSimple />
         </a>
+        <CopyEmail email={SITE.email} />
         <a
           className="btn icon"
           href={SITE.github}

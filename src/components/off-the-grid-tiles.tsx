@@ -2,9 +2,9 @@
 
 import type { Variants } from "motion/react";
 import * as m from "motion/react-m";
-import Image from "next/image";
 import { Link } from "next-view-transitions";
 
+import { FadeImage } from "@/components/fade-image";
 import { HOVER, PRESS, SNAP } from "@/lib/motion";
 
 export type GridTile = {
@@ -63,7 +63,7 @@ export function OffTheGridTiles({ tiles }: { tiles: GridTile[] }) {
             aria-label={tile.ariaLabel}
           >
             <m.span className="otg-media" variants={mediaVariants}>
-              <Image
+              <FadeImage
                 src={`/off-the-grid/${tile.image}`}
                 alt=""
                 fill

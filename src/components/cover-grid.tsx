@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { FadeImage } from "@/components/fade-image";
 
 import type { GridItem } from "@/lib/off-the-grid";
 
@@ -9,7 +9,7 @@ export function CoverGrid({ items, kind }: { items: GridItem[]; kind: string }) 
       {items.map((item, index) => (
         <li key={item.image}>
           <span className="otg-cover-image">
-            <Image
+            <FadeImage
               src={`/off-the-grid/${item.image}`}
               alt=""
               fill

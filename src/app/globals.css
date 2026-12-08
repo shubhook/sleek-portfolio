@@ -2351,3 +2351,51 @@ html.theme-switching::view-transition-new(root) {
 ::selection {
   background: color-mix(in oklab, var(--ink) 15%, transparent);
 }
+
+/* Images fade in once they have loaded instead of painting in top to bottom. */
+.fade-image {
+  transition: opacity 200ms var(--ease-out);
+}
+
+.fade-image:not([data-loaded]) {
+  opacity: 0;
+}
+
+/* Copy email: the two icons sit in one spot and swap with a blur, so it reads as one icon
+   changing instead of two crossfading. */
+.copy-email-icons {
+  display: grid;
+}
+
+.copy-email-icons > svg {
+  grid-area: 1 / 1;
+  transition:
+    opacity 200ms var(--ease-out),
+    scale 200ms var(--ease-out),
+    filter 200ms var(--ease-out);
+}
+
+.copy-email-check,
+.copy-email[data-copied] .copy-email-copy {
+  opacity: 0;
+  scale: 0.5;
+  filter: blur(2px);
+}
+
+.copy-email[data-copied] .copy-email-check {
+  opacity: 1;
+  scale: 1;
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-email-icons > svg {
+    transition: opacity 200ms ease;
+  }
+
+  .copy-email-check,
+  .copy-email[data-copied] .copy-email-copy {
+    scale: 1;
+    filter: none;
+  }
+}
