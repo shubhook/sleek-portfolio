@@ -169,10 +169,15 @@ export function ProjectIndex({ projects }: Props) {
     if (!open) return;
     lenis?.stop();
     const root = document.documentElement;
+    // Hiding the scrollbar widens the page by its width. Pad that back so nothing behind the
+    // panel moves sideways (only classic scrollbars take up width; overlay ones give 0).
+    const gap = window.innerWidth - root.clientWidth;
     root.style.overflow = "hidden";
+    if (gap > 0) root.style.paddingRight = `${gap}px`;
     return () => {
       lenis?.start();
       root.style.overflow = "";
+      root.style.paddingRight = "";
     };
   }, [open, lenis]);
 

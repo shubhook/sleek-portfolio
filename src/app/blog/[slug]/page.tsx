@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import path from "node:path";
+
 import { ArrowLeft, Calendar } from "lucide-react";
 import type { Metadata } from "next";
 import { MDXRemote } from "next-mdx-remote/rsc";
@@ -32,7 +35,30 @@ function Cell({ children, className, ...props }: ComponentProps<"td">) {
   );
 }
 
-const MDX_COMPONENTS = { td: Cell };
+// The intrinsic size of an SVG in public/, from its width and height or its viewBox.
+function svgSize(src: string): { width: number; height: number } | null {
+  if (!src.startsWith("/") || !src.endsWith(".svg")) return null;
+  const file = path.join(process.cwd(), "public", src);
+  if (!file.startsWith(path.join(process.cwd(), "public")) || !fs.existsSync(file)) return null;
+  const tag = fs.readFileSync(file, "utf8").match(/<svg\b[^>]*>/)?.[0];
+  if (!tag) return null;
+  const attr = (name: string) => Number(tag.match(new RegExp(`\\s${name}="([\\d.]+)`))?.[1]);
+  const width = attr("width");
+  const height = attr("height");
+  if (width > 0 && height > 0) return { width, height };
+  const box = tag.match(/viewBox="[\d.-]+[\s,]+[\d.-]+[\s,]+([\d.]+)[\s,]+([\d.]+)"/);
+  return box ? { width: Number(box[1]), height: Number(box[2]) } : null;
+}
+
+// Images in posts get their width and height, so the browser reserves their space before they
+// load and the text below them doesn't jump.
+function Img({ src, alt, ...props }: ComponentProps<"img">) {
+  const size = typeof src === "string" ? svgSize(src) : null;
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={src} alt={alt ?? ""} {...size} decoding="async" {...props} />;
+}
+
+const MDX_COMPONENTS = { td: Cell, img: Img };
 
 export function generateStaticParams() {
   return getPosts().map((post) => ({ slug: post.slug }));
