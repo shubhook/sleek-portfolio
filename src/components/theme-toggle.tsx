@@ -4,7 +4,7 @@ import { Moon, Sun } from "lucide-react";
 import type * as React from "react";
 import { useEffect, useLayoutEffect, useSyncExternalStore } from "react";
 
-import { EASE_IN_OUT } from "@/lib/motion";
+import { EASE_OUT } from "@/lib/motion";
 import {
   applyTheme,
   preferredTheme,
@@ -64,8 +64,9 @@ const loadWaapi = () =>
 
 // While this class is on <html>, the theme switch owns the view transition (see globals.css).
 const SWITCHING = "theme-switching";
-// Slow enough to match the page's smooth scroll (Lenis runs at about 1.1s).
-const SPREAD_MS = 900;
+// Long enough to follow the circle across the page, short enough that the toggle still feels like
+// a response to the click.
+const SPREAD_MS = 500;
 
 export function ThemeToggle() {
   const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
@@ -109,7 +110,7 @@ export function ThemeToggle() {
           root,
           "clipPath",
           [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`],
-          { duration: SPREAD_MS, ease: [...EASE_IN_OUT] },
+          { duration: SPREAD_MS, ease: [...EASE_OUT] },
           "::view-transition-new(root)",
         );
       })

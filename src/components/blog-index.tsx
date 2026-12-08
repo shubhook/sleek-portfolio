@@ -45,8 +45,10 @@ export function BlogList({ posts, tags, active }: Props & { active: string | nul
                 type="button"
                 className={cn("btn soft", active && "accent")}
                 aria-label={active ? `Filtered by ${active}. Change filter` : "Filter by tag"}
+                title={active ? `#${active}` : undefined}
               >
-                <ListFilter size={16} /> {active ? `#${active}` : "Filter"}
+                <ListFilter size={16} />
+                <span className="filter-label">{active ? `#${active}` : "Filter"}</span>
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="filter-menu">
@@ -81,11 +83,15 @@ export function BlogList({ posts, tags, active }: Props & { active: string | nul
           <Rss size={16} /> RSS
         </a>
       </div>
-      <RowList>
-        {shown.map((post) => (
-          <PostRow post={post} meta key={post.slug} />
-        ))}
-      </RowList>
+      {shown.length > 0 ? (
+        <RowList>
+          {shown.map((post) => (
+            <PostRow post={post} meta key={post.slug} />
+          ))}
+        </RowList>
+      ) : (
+        <p className="empty-note">No posts yet.</p>
+      )}
     </>
   );
 }

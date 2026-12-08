@@ -9,7 +9,7 @@ import {
 import { ArrowUpRight } from "@phosphor-icons/react";
 import * as m from "motion/react-m";
 import Image from "next/image";
-import { useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { DiffStat, PullRequest, PullRequestStatus } from "@/lib/open-source";
@@ -39,11 +39,12 @@ function shortDate(iso: string) {
   return `${month} ${String(date.getUTCFullYear()).slice(2)}`;
 }
 
-// 2000 -> "2K", 2300 -> "2.3K", 584 -> "584".
-function compact(n: number) {
-  if (n < 1000) return String(n);
-  return `${(n / 1000).toFixed(1).replace(/\.0$/, "")}K`;
-}
+// 2000 -> "2K", 2300 -> "2.3K", 584 -> "584", 1284337 -> "1.3M".
+const COMPACT = new Intl.NumberFormat("en-US", {
+  notation: "compact",
+  maximumFractionDigits: 1,
+});
+const WHOLE = new Intl.NumberFormat("en-US");
 
 function avatar(owner: string) {
   return `https://avatars.githubusercontent.com/${owner}?size=80`;
@@ -62,15 +63,17 @@ function Row({ pr, stat }: { pr: PullRequest; stat: DiffStat | null }) {
           unoptimized
         />
         <span className="os-main">
-          <span className="os-title">{pr.title}</span>
+          <span className="os-title" title={pr.title}>
+            {pr.title}
+          </span>
           <span className="os-meta">
-            <span>
+            <span title={`${pr.owner}/${pr.repo}`}>
               {pr.owner}/{pr.repo}
             </span>
             {stat ? (
               <>
-                <span className="os-add">+{compact(stat.additions)}</span>
-                <span className="os-del">-{compact(stat.deletions)}</span>
+                <span className="os-add">+{COMPACT.format(stat.additions)}</span>
+                <span className="os-del">-{COMPACT.format(stat.deletions)}</span>
               </>
             ) : null}
           </span>
@@ -79,6 +82,16 @@ function Row({ pr, stat }: { pr: PullRequest; stat: DiffStat | null }) {
       </a>
     </li>
   );
+}
+
+// The clip that shows only the active tab of the overlay copy, from the trigger's box inside the
+// tab list.
+function clipFor(wrap: HTMLElement, tab: HTMLElement) {
+  const top = tab.offsetTop;
+  const left = tab.offsetLeft;
+  const right = wrap.clientWidth - left - tab.offsetWidth;
+  const bottom = wrap.clientHeight - top - tab.offsetHeight;
+  return `inset(${top}px ${right}px ${bottom}px ${left}px round 6px)`;
 }
 
 // The avatars sit on the left of the tab row, and the caption goes under the card.
@@ -94,6 +107,25 @@ export function OpenSourceTabs({
   const [active, setActive] = useState(groups[0]?.status);
   // The first list renders on the server and shows at once; only later switches fade in.
   const [switched, setSwitched] = useState(false);
+  const wrap = useRef<HTMLDivElement>(null);
+  const overlay = useRef<HTMLDivElement>(null);
+
+  // Keep the overlay's clip on the active tab, and follow it when the row reflows.
+  useLayoutEffect(() => {
+    const box = wrap.current;
+    const copy = overlay.current;
+    if (!box || !copy) return;
+    const place = () => {
+      const tab = box.querySelector<HTMLElement>('.os-tabs [data-state="active"]');
+      if (!tab) return;
+      copy.style.clipPath = clipFor(box, tab);
+      box.dataset.ready = "";
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, [active]);
 
   return (
     <Tabs
@@ -104,24 +136,39 @@ export function OpenSourceTabs({
       }}
     >
       <div className="os-head">
-        {avatars}
-        <TabsList className="os-tabs" aria-label="Pull requests by state">
-          {groups.map(({ status, total }) => {
-            const { label, icon: StatusIcon } = TAB[status];
-            return (
-              <TabsTrigger
-                key={status}
-                value={status}
-                className={`os-tab ${status}`}
-                aria-label={`${label}, ${total}`}
-                title={label}
-              >
-                <StatusIcon size={12} aria-hidden />
-                <span className="n">{total}</span>
-              </TabsTrigger>
-            );
-          })}
-        </TabsList>
+        {/* Same as the caption below: a single static child needs no key. */}
+        <>{avatars}</>
+        <div className="os-tabs-wrap" ref={wrap}>
+          <TabsList className="os-tabs" aria-label="Pull requests by state">
+            {groups.map(({ status, total }) => {
+              const { label, icon: StatusIcon } = TAB[status];
+              return (
+                <TabsTrigger
+                  key={status}
+                  value={status}
+                  className={`os-tab ${status}`}
+                  aria-label={`${label}, ${WHOLE.format(total)}`}
+                  title={label}
+                >
+                  <StatusIcon size={12} aria-hidden />
+                  <span className="n">{WHOLE.format(total)}</span>
+                </TabsTrigger>
+              );
+            })}
+          </TabsList>
+          {/* The same tabs, all styled as active and clipped to the active one. */}
+          <div className="pills os-tabs-overlay" ref={overlay} aria-hidden>
+            {groups.map(({ status, total }) => {
+              const { icon: StatusIcon } = TAB[status];
+              return (
+                <span key={status} className={`pill os-tab ${status}`} data-state="active">
+                  <StatusIcon size={12} aria-hidden />
+                  <span className="n">{WHOLE.format(total)}</span>
+                </span>
+              );
+            })}
+          </div>
+        </div>
       </div>
       {groups.map(({ status, total, shown, allUrl }) => (
         <TabsContent key={status} value={status}>
@@ -138,7 +185,7 @@ export function OpenSourceTabs({
             {/* The rest open on GitHub, from the card's last row. */}
             {total > shown.length ? (
               <a className="os-all" href={allUrl} target="_blank" rel="noreferrer">
-                Show all {total}
+                Show all {WHOLE.format(total)}
                 <ArrowUpRight size={12} weight="bold" aria-hidden />
               </a>
             ) : null}

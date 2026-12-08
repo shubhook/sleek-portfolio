@@ -2,10 +2,10 @@
 
 import type { Variants } from "motion/react";
 import * as m from "motion/react-m";
-import Image from "next/image";
 import { Link } from "next-view-transitions";
 
-import { HOVER, SNAP } from "@/lib/motion";
+import { FadeImage } from "@/components/fade-image";
+import { HOVER, PRESS, SNAP } from "@/lib/motion";
 
 export type GridTile = {
   key: string;
@@ -23,13 +23,13 @@ type Custom = { wide: boolean; index: number };
 // Watching slides in from the left, the covers from the right, one after another. The spring
 // overshoots a little and settles, so each tile lands with a small snap.
 const tileVariants: Variants = {
-  hidden: ({ wide }: Custom) => ({ opacity: 0, x: wide ? -48 : 48 }),
+  hidden: ({ wide }: Custom) => ({ opacity: 0, x: wide ? -20 : 20 }),
   shown: ({ index }: Custom) => ({
     opacity: 1,
     x: 0,
     transition: {
-      x: { ...SNAP, delay: index * 0.09 },
-      opacity: { duration: 0.3, delay: index * 0.09 },
+      x: { ...SNAP, delay: index * 0.06 },
+      opacity: { duration: 0.3, delay: index * 0.06 },
     },
   }),
   hover: {},
@@ -54,6 +54,7 @@ export function OffTheGridTiles({ tiles }: { tiles: GridTile[] }) {
           initial="hidden"
           whileInView="shown"
           whileHover="hover"
+          whileTap={{ scale: 0.98, transition: PRESS }}
           viewport={{ once: true, amount: 0.25 }}
         >
           <Link
@@ -62,7 +63,7 @@ export function OffTheGridTiles({ tiles }: { tiles: GridTile[] }) {
             aria-label={tile.ariaLabel}
           >
             <m.span className="otg-media" variants={mediaVariants}>
-              <Image
+              <FadeImage
                 src={`/off-the-grid/${tile.image}`}
                 alt=""
                 fill

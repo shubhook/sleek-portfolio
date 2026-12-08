@@ -1,11 +1,14 @@
 import { SectionLabel } from "@/components/section-label";
 import { OpenSourceRole, type ContributedRepo } from "@/components/work-role";
-import { getPullRequests } from "@/lib/open-source";
+import { getPullRequests, type PullRequest } from "@/lib/open-source";
 
 // Work experience. Open source is the only entry for now. Its start year is the year of
 // my oldest merged or open PR that GitHub returns, and it lists every repo with a merged PR of mine.
 export async function WorkExperience() {
-  const prs = await getPullRequests();
+  return <WorkExperienceView prs={await getPullRequests()} />;
+}
+
+export function WorkExperienceView({ prs }: { prs: PullRequest[] | null }) {
   // Closed PRs were never taken in, so they don't count toward the start year.
   const years = (prs ?? [])
     .filter((pr) => pr.status !== "closed")

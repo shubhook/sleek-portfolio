@@ -12,7 +12,7 @@ import { Anvil } from "@/components/anvil";
 import { StatusPill } from "@/components/status-pill";
 import { TechList, TechRow } from "@/components/tech";
 import type { Project } from "@/lib/content";
-import { FADE, HOVER, SPRING } from "@/lib/motion";
+import { FADE, HOVER, PRESS, SPRING } from "@/lib/motion";
 import type { TechKey } from "@/lib/tech";
 
 type Props = {
@@ -169,10 +169,15 @@ export function ProjectIndex({ projects }: Props) {
     if (!open) return;
     lenis?.stop();
     const root = document.documentElement;
+    // Hiding the scrollbar widens the page by its width. Pad that back so nothing behind the
+    // panel moves sideways (only classic scrollbars take up width; overlay ones give 0).
+    const gap = window.innerWidth - root.clientWidth;
     root.style.overflow = "hidden";
+    if (gap > 0) root.style.paddingRight = `${gap}px`;
     return () => {
       lenis?.start();
       root.style.overflow = "";
+      root.style.paddingRight = "";
     };
   }, [open, lenis]);
 
@@ -213,7 +218,8 @@ export function ProjectIndex({ projects }: Props) {
             }
             onClick={() => setActive(project.slug)}
             // The same slight zoom as the off the grid tiles on the home page.
-            whileHover={{ scale: 1.03, transition: HOVER }}
+            whileHover={{ scale: 1.015, transition: HOVER }}
+            whileTap={{ scale: 0.98, transition: PRESS }}
             onPointerEnter={() => preloadPreview(project)}
             onFocus={() => preloadPreview(project)}
           >

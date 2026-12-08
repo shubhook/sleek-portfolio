@@ -24,6 +24,26 @@ export function OpenSourceRole({
   const [open, setOpen] = useState(false);
   const panelId = useId();
 
+  // With no merged repos there is nothing to open, so the row is not a button.
+  if (repos.length === 0) {
+    return (
+      <div className="job-item">
+        <div className="job has-icon">
+          <span className="row-icon" aria-hidden>
+            <MarkGithubIcon size={28} />
+          </span>
+          <span>
+            <span className="org">
+              <span className="org-name">Open Source</span>
+            </span>
+            <span className="roleline">Contributor</span>
+          </span>
+          <span className="when">{when}</span>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="job-item">
       <AnimatePresence initial={false}>
@@ -53,9 +73,7 @@ export function OpenSourceRole({
             <span className="org-name">Open Source</span>
           </span>
           <span className="roleline">
-            {repos.length > 0
-              ? `Merged into ${repos.length} ${repos.length === 1 ? "repo" : "repos"}`
-              : "Contributor"}
+            {`Merged into ${repos.length} ${repos.length === 1 ? "repo" : "repos"}`}
           </span>
         </span>
         <span className="when">
@@ -71,7 +89,7 @@ export function OpenSourceRole({
         </span>
       </m.button>
       <AnimatePresence initial={false}>
-        {open && repos.length > 0 ? (
+        {open ? (
           <m.div
             key="panel"
             id={panelId}
@@ -102,7 +120,7 @@ export function OpenSourceRole({
                         height={20}
                         unoptimized
                       />
-                      <span className="job-repo-main">
+                      <span className="job-repo-main" title={`${owner}/${repo}`}>
                         <span className="job-repo-owner">{owner}</span>
                         <span className="job-repo-name">{repo}</span>
                       </span>

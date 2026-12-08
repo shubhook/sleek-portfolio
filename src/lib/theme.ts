@@ -26,8 +26,16 @@ export function preferredTheme(): Theme {
   return savedTheme() ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 }
 
+// The page background in each theme (globals.css), which the phone's status bar should match.
+const THEME_COLOR: Record<Theme, string> = { light: "#fafafa", dark: "#0a0a0a" };
+
 export function applyTheme(theme: Theme) {
   document.documentElement.classList.toggle("dark", theme === "dark");
+  // The theme-color tags follow the OS setting. A theme picked with the toggle can differ from it,
+  // so point both tags at the theme in use.
+  for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+    meta.setAttribute("content", THEME_COLOR[theme]);
+  }
 }
 
 // Inlined in <head> so the page paints in the right theme before any script loads.

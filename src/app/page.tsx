@@ -7,13 +7,13 @@ import {
 import type { Metadata } from "next";
 import { siBuymeacoffee } from "simple-icons";
 
-import { Anvil } from "@/components/anvil";
-import { BuildTape } from "@/components/build-tape";
+import { CopyEmail } from "@/components/copy-email";
 import { HelmAvatar } from "@/components/helm-egg";
 import { Heatmap } from "@/components/heatmap";
 import { OffTheGrid } from "@/components/off-the-grid";
 import { OpenSource } from "@/components/open-source";
 import { PostRow } from "@/components/post-row";
+import { ProjectRows } from "@/components/project-rows";
 import { RowList } from "@/components/row-list";
 import { SectionLabel } from "@/components/section-label";
 import { WorkExperience } from "@/components/work-experience";
@@ -75,6 +75,7 @@ export default function HomePage() {
         >
           <EnvelopeSimple />
         </a>
+        <CopyEmail email={SITE.email} />
         <a
           className="btn icon"
           href={SITE.github}
@@ -119,48 +120,32 @@ export default function HomePage() {
         </a>
       </div>
       <WorkExperience />
-      <section className="section">
-        <SectionLabel
-          title="Projects"
-          count={WORK.length}
-          href="/projects"
-          linkLabel="All projects"
-        />
-        <RowList>
-          {WORK.map((job) => (
-            <a
-              className="job"
-              key={job.org}
-              href={job.liveUrl ?? job.codeUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <div>
-                <div className="org">
-                  <span className="org-name">{job.org}</span>
-                  {job.inDevelopment ? <Anvil /> : null}
-                  {job.inDevelopment ? <BuildTape /> : null}
-                </div>
-                <div className="roleline">{job.role}</div>
-              </div>
-              <div className="when">{job.when}</div>
-            </a>
-          ))}
-        </RowList>
-      </section>
-      <section className="section">
-        <SectionLabel
-          title="Writing"
-          count={posts.length}
-          href="/blog"
-          linkLabel="All writing"
-        />
-        <RowList>
-          {posts.slice(0, 3).map((post) => (
-            <PostRow post={post} key={post.slug} dek={false} />
-          ))}
-        </RowList>
-      </section>
+      {WORK.length > 0 ? (
+        <section className="section">
+          <SectionLabel
+            title="Projects"
+            count={WORK.length}
+            href="/projects"
+            linkLabel="All projects"
+          />
+          <ProjectRows work={WORK} />
+        </section>
+      ) : null}
+      {posts.length > 0 ? (
+        <section className="section">
+          <SectionLabel
+            title="Writing"
+            count={posts.length}
+            href="/blog"
+            linkLabel="All writing"
+          />
+          <RowList>
+            {posts.slice(0, 3).map((post) => (
+              <PostRow post={post} key={post.slug} dek={false} />
+            ))}
+          </RowList>
+        </section>
+      ) : null}
       <OpenSource />
       <OffTheGrid />
       <Heatmap />

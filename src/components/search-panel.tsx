@@ -75,7 +75,7 @@ function SearchResults({
     return <p className="mt-4 text-base text-[var(--muted)]">Nothing matches.</p>;
   }
   return (
-    <div className="mt-3 flex flex-col">
+    <div className="search-results mt-3 flex flex-col">
       {items.map((item, index) => (
         <Link key={item.href + item.title} href={item.href} className="search-hit" onClick={onPick}>
           <span className="kicker">{item.kicker}</span>
@@ -130,9 +130,24 @@ export default function SearchPanel({
     <>
       <input
         className="search-input mt-3"
+        type="search"
         placeholder="Posts, projects"
+        aria-label="Search posts and projects"
         value={query}
         onChange={(event) => setQuery(event.target.value)}
+        onKeyDown={(event) => {
+          // Enter opens the first result.
+          if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
+          const first = items[0];
+          if (!first) return;
+          event.preventDefault();
+          onClose();
+          router.push(first.href);
+        }}
+        enterKeyHint="search"
+        autoCapitalize="none"
+        autoCorrect="off"
+        spellCheck={false}
         autoFocus
       />
       <SearchResults query={query} items={items} platform={platform} onPick={onClose} />
@@ -141,14 +156,16 @@ export default function SearchPanel({
 
   return wide ? (
     <Dialog open onOpenChange={onOpenChange}>
-      <DialogContent>
+      {/* Pinned near the top instead of centered, so the input stays put as results change. */}
+      <DialogContent className="top-[12vh] translate-y-0">
         <DialogTitle>Search</DialogTitle>
         {body}
       </DialogContent>
     </Dialog>
   ) : (
     <Drawer open onOpenChange={onOpenChange}>
-      <DrawerContent>
+      {/* A fixed height, so the input doesn't ride up and down with the number of results. */}
+      <DrawerContent className="h-[85dvh]">
         <DrawerTitle>Search</DrawerTitle>
         {body}
       </DrawerContent>
