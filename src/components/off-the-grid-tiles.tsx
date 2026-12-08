@@ -5,7 +5,7 @@ import * as m from "motion/react-m";
 import Image from "next/image";
 import { Link } from "next-view-transitions";
 
-import { HOVER, SNAP } from "@/lib/motion";
+import { HOVER, PRESS, SNAP } from "@/lib/motion";
 
 export type GridTile = {
   key: string;
@@ -28,8 +28,8 @@ const tileVariants: Variants = {
     opacity: 1,
     x: 0,
     transition: {
-      x: { ...SNAP, delay: index * 0.09 },
-      opacity: { duration: 0.3, delay: index * 0.09 },
+      x: { ...SNAP, delay: index * 0.06 },
+      opacity: { duration: 0.3, delay: index * 0.06 },
     },
   }),
   hover: {},
@@ -54,6 +54,7 @@ export function OffTheGridTiles({ tiles }: { tiles: GridTile[] }) {
           initial="hidden"
           whileInView="shown"
           whileHover="hover"
+          whileTap={{ scale: 0.98, transition: PRESS }}
           viewport={{ once: true, amount: 0.25 }}
         >
           <Link

@@ -7,8 +7,8 @@ import { EASE_OUT } from "@/lib/motion";
 
 const DIMMED = 0.4;
 // Rows fading back take a little longer than the row you point at takes to come forward.
-const DIM = { type: "tween", duration: 0.35, ease: EASE_OUT } as const;
-const LIGHT = { type: "tween", duration: 0.25, ease: EASE_OUT } as const;
+const DIM = { type: "tween", duration: 0.25, ease: EASE_OUT } as const;
+const LIGHT = { type: "tween", duration: 0.15, ease: EASE_OUT } as const;
 // The first dim waits a moment, so a pointer just passing over the list doesn't flicker it.
 const ENTER_DELAY = 0.08;
 

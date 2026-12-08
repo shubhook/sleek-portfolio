@@ -64,8 +64,9 @@ const loadWaapi = () =>
 
 // While this class is on <html>, the theme switch owns the view transition (see globals.css).
 const SWITCHING = "theme-switching";
-// Slow enough to match the page's smooth scroll (Lenis runs at about 1.1s).
-const SPREAD_MS = 900;
+// Long enough to follow the circle across the page, short enough that the toggle still feels like
+// a response to the click.
+const SPREAD_MS = 500;
 
 export function ThemeToggle() {
   const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);

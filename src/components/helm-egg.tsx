@@ -6,7 +6,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-import { EASE_OUT, FADE, HOVER } from "@/lib/motion";
+import { EASE_OUT, FADE, HOVER, PRESS } from "@/lib/motion";
 
 const loadWindow = () => import("@/components/helm-window");
 const HelmDialog = dynamic(() => loadWindow().then((mod) => mod.HelmDialog), { ssr: false });
@@ -53,7 +53,7 @@ export function HelmAvatar() {
         onPointerEnter={() => void loadWindow()}
         onFocus={() => void loadWindow()}
         whileHover={{ rotate: -4, scale: 1.04, transition: HOVER }}
-        whileTap={{ scale: 0.96, transition: FADE }}
+        whileTap={{ scale: 0.97, transition: PRESS }}
       >
         <Image
           className="avatar"

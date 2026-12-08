@@ -885,6 +885,55 @@ h1 {
   min-width: 200px;
 }
 
+/* Menus grow out of the button that opened them, and close faster than they open. */
+[data-slot="dropdown-menu-content"] {
+  transform-origin: var(--radix-dropdown-menu-content-transform-origin);
+}
+
+[data-slot="dropdown-menu-content"][data-state="open"] {
+  animation: menu-in 150ms var(--ease-out);
+}
+
+[data-slot="dropdown-menu-content"][data-state="closed"] {
+  animation: menu-out 100ms var(--ease-out);
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@keyframes menu-out {
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="dropdown-menu-content"][data-state="open"] {
+    animation-name: menu-fade-in;
+  }
+
+  [data-slot="dropdown-menu-content"][data-state="closed"] {
+    animation-name: menu-fade-out;
+  }
+}
+
+@keyframes menu-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes menu-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
 .filter-menu [data-slot="dropdown-menu-item"] {
   gap: 8px;
 }
@@ -1236,7 +1285,19 @@ h1 {
   border-radius: 8px;
   padding: 8px;
   cursor: pointer;
-  transition: box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The hover shadow sits on its own layer and fades in with opacity, so the browser doesn't
+   repaint the shadow on every frame. */
+.pcard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 14px 32px -16px rgb(0 0 0 / 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms var(--ease-out);
 }
 
 .pcard-trigger {
@@ -1484,9 +1545,9 @@ h1 {
   padding: 8px;
 }
 
-@media (hover: hover) {
-  .pcard:hover {
-    box-shadow: 0 14px 32px -16px rgb(0 0 0 / 0.35);
+@media (hover: hover) and (pointer: fine) {
+  .pcard:not(.pcard-open):hover::after {
+    opacity: 1;
   }
 }
 
@@ -2083,8 +2144,17 @@ html.theme-switching::view-transition-new(root) {
 ::view-transition-group(profile),
 ::view-transition-group(site-nav),
 ::view-transition-group(site-tools) {
-  animation-duration: 420ms;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-duration: 300ms;
+  animation-timing-function: var(--ease-out);
+}
+
+/* Reduced motion: the photo, nav and tools swap in place between pages instead of sliding. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(profile),
+  ::view-transition-group(site-nav),
+  ::view-transition-group(site-tools) {
+    animation-duration: 0s;
+  }
 }
 
 ::view-transition-old(profile),

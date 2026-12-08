@@ -25,8 +25,11 @@ export const SNAP = {
   bounce: 0.3,
 } as const;
 
-// Hover zooms and lifts.
-export const HOVER = { type: "tween", duration: 0.4, ease: EASE_OUT } as const;
+// Hover zooms and lifts. Hovers happen often, so they stay short.
+export const HOVER = { type: "tween", duration: 0.25, ease: EASE_OUT } as const;
+
+// Press feedback: the element gives under the pointer as soon as it lands.
+export const PRESS = { type: "tween", duration: 0.16, ease: EASE_OUT } as const;
 
 // Quick fades for things that appear and disappear.
 export const FADE = { type: "tween", duration: 0.2, ease: EASE_OUT } as const;
