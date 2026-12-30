@@ -10,6 +10,7 @@ export const HIDDEN: string[] = [];
 export const PINNED: string[] = [];
 
 const REVALIDATE = 6 * 60 * 60;
+const PAGE_SIZE = 100;
 
 export const STATUS_ORDER: PullRequestStatus[] = ["merged", "open", "closed"];
 
@@ -76,15 +77,28 @@ export async function getPullRequests(
   };
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 
-  const res = await fetch(
-    `https://api.github.com/search/issues?q=${encodeURIComponent(query)}&sort=created&order=desc&per_page=100`,
-    { headers, next: { revalidate: REVALIDATE }, signal: AbortSignal.timeout(5000) },
-  ).catch(() => null);
-  if (!res?.ok) return null;
-  const data = (await res.json().catch(() => null)) as { items?: SearchItem[] } | null;
-  if (!Array.isArray(data?.items)) return null;
+  const items = new Map<string, SearchItem>();
+  for (const page of [1, 2]) {
+    const res = await fetch(
+      `https://api.github.com/search/issues?q=${encodeURIComponent(query)}&sort=created&order=desc&per_page=${PAGE_SIZE}&page=${page}`,
+      { headers, next: { revalidate: REVALIDATE }, signal: AbortSignal.timeout(5000) },
+    ).catch(() => null);
+    const data: { items?: SearchItem[]; total_count?: number } | null = res?.ok
+      ? await res.json().catch(() => null)
+      : null;
+    if (!Array.isArray(data?.items)) {
+      if (page === 1) return null;
+      break;
+    }
 
-  const prs = data.items
+    // A new PR can move the last result from page one onto page two between requests.
+    for (const item of data.items) {
+      if (!items.has(item.html_url)) items.set(item.html_url, item);
+    }
+    if (data.items.length < PAGE_SIZE || (data.total_count ?? Infinity) <= page * PAGE_SIZE) break;
+  }
+
+  const prs = [...items.values()]
     .map(toPullRequest)
     .filter((pr): pr is PullRequest => pr !== null)
     .filter((pr) => matches(HIDDEN, `${pr.owner}/${pr.repo}`, pr.number) === -1);
