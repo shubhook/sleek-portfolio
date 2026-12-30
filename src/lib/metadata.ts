@@ -17,10 +17,12 @@ export function pageMetadata({
   title,
   description,
   path,
+  image = SHARE_IMAGE,
 }: {
   title: string;
   description: string;
   path: string;
+  image?: { url: string; width: number; height: number; alt: string };
 }): Metadata {
   const fullTitle = `${title} · ${SITE.name}`;
   return {
@@ -34,7 +36,7 @@ export function pageMetadata({
       title: fullTitle,
       description,
       url: path,
-      images: [SHARE_IMAGE],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
@@ -42,7 +44,7 @@ export function pageMetadata({
       creator: SITE.twitterHandle,
       title: fullTitle,
       description,
-      images: [SHARE_IMAGE.url],
+      images: [{ url: image.url, alt: image.alt }],
     },
   };
 }

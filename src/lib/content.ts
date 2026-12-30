@@ -1,6 +1,7 @@
 import type { StaticImageData } from "next/image";
 
 import huddlePreview from "@/assets/projects/huddle.png";
+import nookPreview from "@/assets/projects/nook.png";
 import skillsyncPreview from "@/assets/projects/skillsync.png";
 import { SITE } from "@/lib/site";
 import type { TechKey } from "@/lib/tech";
@@ -39,6 +40,13 @@ export const WORK: Work[] = [
     codeUrl: SITE.helmRepo,
   },
   {
+    org: "Nook",
+    role: "React component library",
+    when: "2026",
+    codeUrl: SITE.nookRepo,
+    liveUrl: SITE.nookLive,
+  },
+  {
     org: "Huddle",
     role: "Temporary group chat",
     when: "2026",
@@ -55,6 +63,23 @@ export const WORK: Work[] = [
 ];
 
 export const PROJECTS: Project[] = [
+  {
+    slug: "nook",
+    name: "Nook",
+    status: "live",
+    dek: "React components you can try live and install with shadcn.",
+    about:
+      "A collection of React components for portfolios, chat, and web tools. Try them in the showcase, then use shadcn to add the source to your own project.",
+    highlights: [
+      "Interactive demos with light and dark themes",
+      "Install individual components with the shadcn CLI",
+      "Component guides with examples and setup requirements",
+    ],
+    stack: ["react", "typescript", "tailwind", "vite", "bun"],
+    codeUrl: SITE.nookRepo,
+    liveUrl: SITE.nookLive,
+    previewImage: nookPreview,
+  },
   {
     slug: "huddle",
     name: "Huddle",

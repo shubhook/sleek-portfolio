@@ -11,7 +11,7 @@ export const SITE = {
   jobTitle: "Software engineer",
   // Used in search results, link previews, the RSS feed and llms.txt. Keep it to facts.
   description:
-    "Shubham Khakha is a software engineer building Helm, a Rust code editor for macOS that coding agents write. Other work includes Huddle, SkillSync and open source contributions. The blog covers Rust, AI agents, developer tools and hiring.",
+    "Shubham Khakha is a software engineer building Helm, a Rust code editor for macOS that coding agents write. Other work includes Nook, Huddle, SkillSync and open source contributions. The blog covers Rust, AI agents, developer tools and hiring.",
   keywords: [
     "Shubham Khakha",
     "software engineer",
@@ -35,6 +35,8 @@ export const SITE = {
   resume: "https://drive.google.com/file/d/1w1IkEKSGNM2adiIW4-t81JbhPeFBevcr/view?usp=sharing",
   url: siteUrl(),
   helmRepo: "https://github.com/shubhook/helm",
+  nookRepo: "https://github.com/shubhook/nook",
+  nookLive: "https://nook-showcase.vercel.app/",
   huddleRepo: "https://github.com/shubhook/huddle",
   huddleLive: "https://chatonhuddle.vercel.app",
   skillsyncRepo: "https://github.com/shubhook/skillsync.ai",
