@@ -11,6 +11,12 @@ export const metadata: Metadata = pageMetadata({
   title: "Projects",
   description: `Software ${SITE.name} has built and shipped. ${PROJECTS.map((p) => `${p.name}: ${p.dek}`).join(" ")}`,
   path: "/projects",
+  image: {
+    url: "/nook-og.png",
+    width: 1200,
+    height: 630,
+    alt: "Nook, a collection of React components installable with shadcn",
+  },
 });
 
 export default function ProjectsPage() {
